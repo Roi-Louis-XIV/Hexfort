@@ -8,4 +8,8 @@
     <!-- La simulation doit rester déterministe : pas de vérification de débordement qui changerait le comportement. -->
     <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Les tests console ont leur propre projet : on les exclut du jeu. -->
+    <Compile Remove="tests/**" />
+  </ItemGroup>
 </Project>

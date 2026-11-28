@@ -23,7 +23,7 @@ public partial class Hud : CanvasLayer
         Help.AnchorTop = 1f;
         Help.AnchorBottom = 1f;
         Help.OffsetLeft = 12f;
-        Help.OffsetTop = -64f;
+        Help.OffsetTop = -100f;
         AddChild(Help);
 
         Banner = MakeLabel(34);

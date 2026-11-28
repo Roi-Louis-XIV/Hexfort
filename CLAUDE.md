@@ -27,19 +27,23 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 
 - `src/Sim/SimMath.cs` : `ISqrt`, `Clamp`, générateur `DetRng`.
 - `src/Sim/UnitDefs.cs` : types d'unités et leurs stats (issues du doc de conception).
-- `src/Sim/Grid.cs` : grille 1 case = 1 m (vide, rocher, mur, centre-ville), points de vie des murs,
+- `src/Sim/Grid.cs` : grille 1 case = 1 m (vide, rocher, mur, centre-ville, baies, arbre, pierre, or),
+  points de vie des murs, quantités de ressources,
   `FlowField` (Dijkstra entier ; la horde peut traverser un mur en le détruisant, avec un coût).
 - `src/Sim/Commands.cs` : ordres des joueurs (déplacement, murs, apparitions, vagues, test de performance).
-- `src/Sim/Simulation.cs` : boucle de tick, unités en tableaux, grille spatiale, combat, vagues, empreinte d'état.
+- `src/Sim/Simulation.cs` : boucle de tick, unités en tableaux, grille spatiale, combat, vagues, économie
+  (paysans : aller à la ressource, récolter, rapporter au centre-ville, se réaffecter), coûts, empreinte d'état.
+- `tests/Hexfort.SimTests` : tests console (`dotnet run --project tests/Hexfort.SimTests -c Release`).
+  À lancer après chaque modification de `src/Sim` : le test de déterminisme doit toujours passer.
 - `src/Game/Main.cs` : boucle à pas fixe + interpolation, entrées, sélection, construction, interface.
 - `src/Game/UnitRenderer.cs`, `WorldRenderer.cs` : rendu MultiMesh des unités, murs, rochers, flèches.
 - `src/Game/RtsCamera.cs`, `Hud.cs` : caméra RTS, textes d'interface, cadre de sélection.
 
 ## Prochaines étapes prévues
 
-1. Faire compiler et tourner le prototype, mesurer 50 000 unités (touche F9 et vagues ×2).
-2. Projet de test console de la simulation (déterminisme : deux simulations, mêmes commandes, même empreinte).
-3. Stats en fichiers de données ; économie (paysans, bois, pierre, nourriture, or) ; bâtiments de production.
-4. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
-5. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement
+1. Faire compiler le jeu et les tests (le code a été écrit sans compilateur), mesurer 50 000 unités.
+2. Stats en fichiers de données ; bâtiments de production avec file d'attente (aujourd'hui l'achat est instantané) ;
+   fermes ; maisons et population.
+3. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
+4. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement
    et plafond d'unités fixé par le PC le plus lent.

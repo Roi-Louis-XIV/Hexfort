@@ -8,6 +8,19 @@ public enum CellType : byte
     Rock = 1,
     Wall = 2,
     Core = 3,
+    Berries = 4, // nourriture
+    Tree = 5,    // bois
+    Stone = 6,   // pierre
+    Gold = 7,    // or
+}
+
+/// <summary>Les quatre ressources du jeu, dans l'ordre des tableaux de ressources.</summary>
+public enum ResourceKind : byte
+{
+    Food = 0,
+    Wood = 1,
+    Stone = 2,
+    Gold = 3,
 }
 
 /// <summary>
@@ -22,6 +35,7 @@ public sealed class Grid
     public readonly int Height;
     public readonly CellType[] Cells;
     public readonly int[] StructureHp;
+    public readonly int[] Resource; // quantité restante dans une case de ressource
 
     /// <summary>Incrémenté à chaque changement de mur (pour le rendu et les champs de flux).</summary>
     public int Version;
@@ -32,6 +46,39 @@ public sealed class Grid
         Height = height;
         Cells = new CellType[width * height];
         StructureHp = new int[width * height];
+        Resource = new int[width * height];
+    }
+
+    public static bool IsResourceType(CellType t) => t >= CellType.Berries && t <= CellType.Gold;
+    public bool IsResource(int index) => index >= 0 && IsResourceType(Cells[index]);
+
+    /// <summary>Case infranchissable pour tout le monde (rocher ou ressource).</summary>
+    public static bool IsSolid(CellType t) => t == CellType.Rock || IsResourceType(t);
+
+    public static ResourceKind ResourceKindOf(CellType t)
+    {
+        switch (t)
+        {
+            case CellType.Berries: return ResourceKind.Food;
+            case CellType.Tree: return ResourceKind.Wood;
+            case CellType.Stone: return ResourceKind.Stone;
+            default: return ResourceKind.Gold;
+        }
+    }
+
+    public void PlaceResource(int index, CellType type, int amount)
+    {
+        if (Cells[index] != CellType.Empty) return;
+        Cells[index] = type;
+        Resource[index] = amount;
+    }
+
+    public void DepleteResource(int index)
+    {
+        if (!IsResource(index)) return;
+        Cells[index] = CellType.Empty;
+        Resource[index] = 0;
+        Version++;
     }
 
     public int Index(int cx, int cy) => cy * Width + cx;
@@ -96,7 +143,12 @@ public sealed class FlowField
     {
         switch (_grid.Cells[index])
         {
-            case CellType.Rock: return -1;
+            case CellType.Rock:
+            case CellType.Berries:
+            case CellType.Tree:
+            case CellType.Stone:
+            case CellType.Gold:
+                return -1;
             case CellType.Wall:
                 // La horde peut « traverser » un mur en le détruisant : coût proportionnel à sa solidité.
                 // Les unités du joueur montent sur leurs murs (escaliers, chemin de ronde).
@@ -108,7 +160,7 @@ public sealed class FlowField
     private bool BlocksCorner(int index)
     {
         CellType t = _grid.Cells[index];
-        if (t == CellType.Rock) return true;
+        if (Grid.IsSolid(t)) return true;
         return _forHorde && (t == CellType.Wall || t == CellType.Core);
     }
 

@@ -186,10 +186,19 @@ public partial class Main : Node3D
                 else { _selected.Clear(); _selectedGen.Clear(); }
                 break;
             case Key.H:
-                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.ManAtArms, Count = 50 });
+                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.ManAtArms, Count = e.ShiftPressed ? 50 : 10 });
                 break;
             case Key.J:
-                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Archer, Count = 50 });
+                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Archer, Count = e.ShiftPressed ? 50 : 10 });
+                break;
+            case Key.K:
+                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Peasant, Count = e.ShiftPressed ? 25 : 5 });
+                break;
+            case Key.F8:
+                _sim.Enqueue(new AddResourcesCommand { Amount = 1000 });
+                break;
+            case Key.Tab:
+                SelectAllOfKind(UnitKind.Peasant, idleOnly: true);
                 break;
             case Key.N:
                 _sim.Enqueue(new NextWaveCommand());
@@ -245,17 +254,65 @@ public partial class Main : Node3D
         }
     }
 
+    /// <summary>
+    /// Clic droit : sur une ressource, les paysans sélectionnés vont la récolter (les soldats s'y rendent) ;
+    /// ailleurs, toute la sélection se déplace.
+    /// </summary>
     private void IssueMoveOrder(Vector2 screenPos)
     {
         if (_selected.Count == 0) return;
         if (!_camera.ScreenToGround(screenPos, out Vector3 hit)) return;
-        _sim.Enqueue(new MoveCommand
+        int cell = CellUnderMouse(screenPos);
+
+        var movers = new List<int>();
+        var moversGen = new List<int>();
+        var harvesters = new List<int>();
+        var harvestersGen = new List<int>();
+        bool onResource = cell >= 0 && _sim.Grid.IsResource(cell);
+        for (int k = 0; k < _selected.Count; k++)
         {
-            Units = _selected.ToArray(),
-            Generations = _selectedGen.ToArray(),
-            TargetXMm = (int)(hit.X * 1000f),
-            TargetYMm = (int)(hit.Z * 1000f),
-        });
+            int i = _selected[k];
+            if (!_sim.IsValidPlayerUnit(i, _selectedGen[k])) continue;
+            if (onResource && _sim.Kind[i] == (byte)UnitKind.Peasant)
+            {
+                harvesters.Add(i);
+                harvestersGen.Add(_selectedGen[k]);
+            }
+            else
+            {
+                movers.Add(i);
+                moversGen.Add(_selectedGen[k]);
+            }
+        }
+
+        if (harvesters.Count > 0)
+        {
+            _sim.Enqueue(new HarvestCommand { Units = harvesters.ToArray(), Generations = harvestersGen.ToArray(), Cell = cell });
+        }
+        if (movers.Count > 0)
+        {
+            _sim.Enqueue(new MoveCommand
+            {
+                Units = movers.ToArray(),
+                Generations = moversGen.ToArray(),
+                TargetXMm = (int)(hit.X * 1000f),
+                TargetYMm = (int)(hit.Z * 1000f),
+            });
+        }
+    }
+
+    /// <summary>Sélectionne toutes les unités d'un type (par exemple les paysans inactifs).</summary>
+    private void SelectAllOfKind(UnitKind kind, bool idleOnly)
+    {
+        _selected.Clear();
+        _selectedGen.Clear();
+        for (int i = 0; i < _sim.HighWater; i++)
+        {
+            if (!_sim.Alive[i] || _sim.Kind[i] != (byte)kind) continue;
+            if (idleOnly && _sim.WorkState[i] != 0) continue;
+            _selected.Add(i);
+            _selectedGen.Add(_sim.Generation[i]);
+        }
     }
 
     // ------------------------------------------------------------------ Construction de murs
@@ -338,7 +395,9 @@ public partial class Main : Node3D
     {
         int secondsToWave = Mathf.Max(0, _sim.TicksUntilNextWave / Simulation.TicksPerSecond);
         string lastWave = _sim.Wave > 0 ? $"{_sim.LastWaveSize} ennemis par le {_sim.LastWaveSides}" : "aucune";
+        long[] res = _sim.Resources;
         _hud.Info.Text =
+            $"Nourriture {res[0]}   Bois {res[1]}   Pierre {res[2]}   Or {res[3]}\n" +
             $"Vague {_sim.Wave}  —  prochaine dans {secondsToWave} s   (taille des vagues : {_sim.WaveScalePercent} %)\n" +
             $"Dernière vague : {lastWave}\n" +
             $"Centre-ville : {_sim.CoreHp} / {_sim.CoreMaxHp} PV\n" +
@@ -351,7 +410,9 @@ public partial class Main : Node3D
         _hud.Help.Text =
             "Caméra : ZQSD / WASD ou flèches · molette = zoom · A/E (Q/E en QWERTY) = rotation\n" +
             "Clic gauche + glisser = sélectionner · clic droit = déplacer · Ctrl+1..9 = créer un groupe · 1..9 = rappeler\n" +
-            "B = construire des murs · H / J = +50 hommes d'armes / archers · N = vague suivante · Pg.Préc / Pg.Suiv = vagues ×2 / ÷2 · F9 = test 20 000 ennemis · Ctrl+R = recommencer";
+            "Clic droit sur un arbre, des baies, de la pierre ou de l'or avec des paysans = récolter · Tab = paysans inactifs\n" +
+            $"B = murs ({Simulation.WallWoodCost} bois/case) · H = homme d'armes (50 nourr., 20 or) · J = archer (30 nourr., 40 bois) · K = paysan (50 nourr.) · Maj = ×5\n" +
+            "N = vague suivante · Pg.Préc / Pg.Suiv = vagues ×2 / ÷2 · F8 = +1000 ressources · F9 = test 20 000 ennemis · Ctrl+R = recommencer";
 
         _hud.Banner.Text = _sim.GameOver
             ? $"Le centre-ville est tombé à la vague {_sim.Wave}.\n{_sim.Kills} ennemis tués. Appuie sur R pour recommencer."

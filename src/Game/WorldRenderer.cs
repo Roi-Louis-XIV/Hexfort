@@ -13,6 +13,8 @@ public partial class WorldRenderer : Node3D
     private float[] _wallBuffer = new float[0];
     private int _wallVersion = -1;
     private MultiMesh _ghost;
+    private readonly MultiMesh[] _resources = new MultiMesh[4]; // nourriture, bois, pierre, or
+    private int _resourceVersion = -1;
     private MeshInstance3D _core;
 
     public void Build(Simulation sim)
@@ -56,6 +58,12 @@ public partial class WorldRenderer : Node3D
             var basis = Basis.Identity.Scaled(new Vector3(1f, h, 1f));
             rocks.SetInstanceTransform(k, new Transform3D(basis, new Vector3(grid.CellX(c) + 0.5f, 0.7f * h, grid.CellY(c) + 0.5f)));
         }
+
+        // Ressources : baies, arbres, pierre, or.
+        _resources[(int)ResourceKind.Food] = CreateMultiMesh(new SphereMesh { Radius = 0.45f, Height = 0.8f, RadialSegments = 6, Rings = 3 }, new Color(0.62f, 0.15f, 0.25f), false, false);
+        _resources[(int)ResourceKind.Wood] = CreateMultiMesh(new CylinderMesh { TopRadius = 0f, BottomRadius = 0.7f, Height = 2.8f, RadialSegments = 5, Rings = 1 }, new Color(0.16f, 0.36f, 0.18f), false, false);
+        _resources[(int)ResourceKind.Stone] = CreateMultiMesh(new BoxMesh { Size = new Vector3(0.95f, 1.1f, 0.95f) }, new Color(0.66f, 0.65f, 0.62f), false, false);
+        _resources[(int)ResourceKind.Gold] = CreateMultiMesh(new BoxMesh { Size = new Vector3(0.9f, 0.9f, 0.9f) }, new Color(0.93f, 0.75f, 0.2f), false, false);
 
         // Murs : la couleur d'instance indique leur état.
         _walls = CreateMultiMesh(new BoxMesh { Size = new Vector3(1f, 2.2f, 1f) }, Colors.White, true, false);
@@ -102,10 +110,15 @@ public partial class WorldRenderer : Node3D
         return multiMesh;
     }
 
-    /// <summary>Reconstruit l'affichage des murs quand ils changent (construction ou destruction).</summary>
+    /// <summary>Reconstruit l'affichage des murs et des ressources quand ils changent.</summary>
     public void Render(Simulation sim)
     {
         Grid grid = sim.Grid;
+        if (grid.Version != _resourceVersion)
+        {
+            _resourceVersion = grid.Version;
+            RenderResources(grid);
+        }
         if (grid.Version == _wallVersion && (sim.Tick % 10) != 0) return; // état des murs rafraîchi 2 fois par seconde
         _wallVersion = grid.Version;
 
@@ -135,6 +148,30 @@ public partial class WorldRenderer : Node3D
             o += 16;
         }
         RenderingServer.MultimeshSetBuffer(_walls.GetRid(), _wallBuffer);
+    }
+
+    private void RenderResources(Grid grid)
+    {
+        var lists = new List<int>[4];
+        for (int r = 0; r < 4; r++) lists[r] = new List<int>();
+        for (int i = 0; i < grid.Cells.Length; i++)
+        {
+            if (Grid.IsResourceType(grid.Cells[i])) lists[(int)Grid.ResourceKindOf(grid.Cells[i])].Add(i);
+        }
+        float[] heights = { 0.4f, 1.4f, 0.55f, 0.45f };
+        for (int r = 0; r < 4; r++)
+        {
+            MultiMesh mm = _resources[r];
+            List<int> cells = lists[r];
+            mm.InstanceCount = cells.Count;
+            for (int k = 0; k < cells.Count; k++)
+            {
+                int c = cells[k];
+                float jitter = (c * 2654435761u % 1000) / 1000f; // variation fixe par case
+                var basis = Basis.Identity.Rotated(Vector3.Up, jitter * 6.28f).Scaled(new Vector3(0.85f + jitter * 0.3f, 0.8f + jitter * 0.5f, 0.85f + jitter * 0.3f));
+                mm.SetInstanceTransform(k, new Transform3D(basis, new Vector3(grid.CellX(c) + 0.5f, heights[r] * (0.8f + jitter * 0.5f), grid.CellY(c) + 0.5f)));
+            }
+        }
     }
 
     /// <summary>Affiche l'aperçu des murs qu'on est en train de tracer.</summary>

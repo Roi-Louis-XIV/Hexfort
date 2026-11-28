@@ -17,6 +17,8 @@ Objectif : vérifier les fondations avant tout le reste.
 - Ennemis : gobelins, orques (dès la vague 4), trolls (dès la vague 8) ; ils contournent les rochers et
   **défoncent les murs** quand c'est le chemin le plus court (champs de flux).
 - Unités du joueur : hommes d'armes et archers ; les archers postés **sur un mur** gagnent 2 m de portée.
+- **Économie** : baies, arbres, pierre et or sur la carte ; les **paysans** récoltent, rapportent au centre-ville
+  et repartent tout seuls vers la ressource la plus proche. Les unités et les murs coûtent des ressources.
 - Contrôle RTS : sélection au cadre, ordres de déplacement, groupes Ctrl+1..9, construction de murs à la souris.
 - Rendu en formes géométriques simples par **MultiMesh** (des dizaines de milliers d'unités).
 - Mesure des performances en direct, et un **test à 20 000 ennemis** (touche F9).
@@ -42,11 +44,23 @@ par la version exacte de Godot installée (par exemple `4.5.1`).
 | Déplacer la sélection | Clic droit |
 | Créer / rappeler un groupe | Ctrl + 1..9 / 1..9 |
 | Construire des murs | B, puis glisser au sol ; Échap pour sortir |
-| Ajouter 50 hommes d'armes / archers | H / J |
+| Récolter | Sélectionner des paysans, clic droit sur un arbre, des baies, de la pierre ou de l'or |
+| Sélectionner les paysans inactifs | Tab |
+| Acheter 10 hommes d'armes / 10 archers / 5 paysans | H / J / K (avec Maj : ×5) |
+| +1 000 de chaque ressource (test) | F8 |
 | Lancer la vague suivante | N |
 | Vagues deux fois plus grosses / plus petites | Page précédente / Page suivante |
 | Test de performance (20 000 ennemis) | F9 |
 | Recommencer | Ctrl + R (ou R en fin de partie) |
+
+## Tests de la simulation (sans Godot)
+
+```
+dotnet run --project tests/Hexfort.SimTests -c Release
+```
+
+Vérifie la racine carrée entière, le **déterminisme** (deux simulations avec les mêmes ordres donnent exactement
+la même empreinte), les vagues, l'économie, et mesure les performances avec 50 000 ennemis.
 
 ## Organisation du code
 
@@ -54,6 +68,7 @@ par la version exacte de Godot installée (par exemple `4.5.1`).
 src/Sim/    Simulation pure C#, sans Godot : grille, champs de flux, unités, combat, vagues, commandes.
 src/Game/   Couche Godot : rendu MultiMesh, caméra, entrées, interface.
 scenes/     Scène principale (presque vide : tout est créé par le code).
+tests/      Tests console de la simulation (déterminisme, économie, performances).
 ```
 
 Les règles d'architecture (déterminisme, données, rendu) sont détaillées dans [CLAUDE.md](CLAUDE.md).

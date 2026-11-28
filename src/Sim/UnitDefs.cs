@@ -7,6 +7,7 @@ public enum UnitKind : byte
     Goblin = 2,
     Orc = 3,
     Troll = 4,
+    Peasant = 5,
 }
 
 public static class Teams
@@ -32,6 +33,7 @@ public sealed class UnitDef
     public int StructureDamageMult; // multiplicateur contre les murs et le centre-ville
     public bool Ranged;
     public int ResearchPoints;      // points de recherche gagnés en tuant cette unité
+    public int[] Cost = new int[4]; // nourriture, bois, pierre, or (voir ResourceKind)
 }
 
 /// <summary>
@@ -40,7 +42,7 @@ public sealed class UnitDef
 /// </summary>
 public static class UnitDefs
 {
-    public const int Count = 5;
+    public const int Count = 6;
 
     // Facteur global appliqué aux vitesses du doc (cases par seconde) pour un rendu lisible.
     private const int SpeedPercent = 60;
@@ -52,11 +54,12 @@ public static class UnitDefs
 
     public static readonly UnitDef[] All =
     {
-        new UnitDef { Name = "Homme d'armes", Team = Teams.Player, MaxHp = 100, Damage = 10, CooldownTicks = Ticks(15), RangeMm = 1200, SpeedMmPerTick = Speed(4), RadiusMm = 400, StructureDamageMult = 1, Ranged = false, ResearchPoints = 0 },
-        new UnitDef { Name = "Archer",        Team = Teams.Player, MaxHp = 60,  Damage = 7,  CooldownTicks = Ticks(15), RangeMm = 7000, SpeedMmPerTick = Speed(4), RadiusMm = 400, StructureDamageMult = 1, Ranged = true,  ResearchPoints = 0 },
+        new UnitDef { Name = "Homme d'armes", Team = Teams.Player, MaxHp = 100, Damage = 10, CooldownTicks = Ticks(15), RangeMm = 1200, SpeedMmPerTick = Speed(4), RadiusMm = 400, StructureDamageMult = 1, Ranged = false, ResearchPoints = 0, Cost = new[] { 50, 0, 0, 20 } },
+        new UnitDef { Name = "Archer",        Team = Teams.Player, MaxHp = 60,  Damage = 7,  CooldownTicks = Ticks(15), RangeMm = 7000, SpeedMmPerTick = Speed(4), RadiusMm = 400, StructureDamageMult = 1, Ranged = true,  ResearchPoints = 0, Cost = new[] { 30, 40, 0, 0 } },
         new UnitDef { Name = "Gobelin",       Team = Teams.Horde,  MaxHp = 40,  Damage = 5,  CooldownTicks = Ticks(12), RangeMm = 1000, SpeedMmPerTick = Speed(5), RadiusMm = 300, StructureDamageMult = 1, Ranged = false, ResearchPoints = 1 },
         new UnitDef { Name = "Orque",         Team = Teams.Horde,  MaxHp = 150, Damage = 14, CooldownTicks = Ticks(15), RangeMm = 1200, SpeedMmPerTick = Speed(4), RadiusMm = 450, StructureDamageMult = 1, Ranged = false, ResearchPoints = 3 },
         new UnitDef { Name = "Troll",         Team = Teams.Horde,  MaxHp = 1200, Damage = 60, CooldownTicks = Ticks(30), RangeMm = 1800, SpeedMmPerTick = Speed(3), RadiusMm = 1100, StructureDamageMult = 4, Ranged = false, ResearchPoints = 10 },
+        new UnitDef { Name = "Paysan",        Team = Teams.Player, MaxHp = 40,  Damage = 3,  CooldownTicks = Ticks(15), RangeMm = 1000, SpeedMmPerTick = Speed(4), RadiusMm = 350, StructureDamageMult = 1, Ranged = false, ResearchPoints = 0, Cost = new[] { 50, 0, 0, 0 } },
     };
 
     public static UnitDef Get(UnitKind kind) => All[(int)kind];

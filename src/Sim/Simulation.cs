@@ -33,6 +33,17 @@ public sealed class Simulation
     private const int AggroRangeMm = 8000;
     private const int HeightRangeBonusMm = 2000;
 
+    // Économie.
+    public const int WallWoodCost = 20;
+    private const int GatherTicks = 10;          // un paysan récolte 1 ressource toutes les 0,5 s
+    private const int CarryCapacity = 10;
+    private const int HarvestSearchRadius = 14;  // cases, pour retrouver une ressource du même type
+    private const int MaxResourceFields = 64;
+    private static readonly int[] ResourceAmountByType = { 0, 0, 0, 0, 150, 100, 400, 400 };
+
+    /// <summary>États de travail d'un paysan.</summary>
+    private const byte WorkIdle = 0, WorkToResource = 1, WorkGathering = 2, WorkToCore = 3;
+
     private static readonly string[] SideNames = { "nord", "sud", "ouest", "est" };
 
     public readonly Grid Grid;
@@ -51,6 +62,11 @@ public sealed class Simulation
     private readonly int[] _targetGen = new int[MaxUnits];
     private readonly int[] _chase = new int[MaxUnits];
     private readonly int[] _chaseGen = new int[MaxUnits];
+    public readonly int[] Carry = new int[MaxUnits];
+    public readonly byte[] CarryKind = new byte[MaxUnits];
+    public readonly byte[] WorkState = new byte[MaxUnits];
+    private readonly int[] _harvestCell = new int[MaxUnits];
+    private readonly byte[] _harvestKind = new byte[MaxUnits];
     public readonly byte[] Kind = new byte[MaxUnits];
     public readonly bool[] Alive = new bool[MaxUnits];
     public int HighWater;
@@ -74,6 +90,9 @@ public sealed class Simulation
     public int LastWaveSize;
     public string LastWaveSides = "";
     public long StateHash;
+
+    /// <summary>Stock de ressources du joueur : nourriture, bois, pierre, or.</summary>
+    public readonly long[] Resources = { 400, 300, 200, 200 };
 
     public readonly List<Shot> Shots = new List<Shot>();
 
@@ -116,6 +135,14 @@ public sealed class Simulation
 
     private int _lastFirstSide = -1;
 
+    // Champ de flux des paysans vers le centre-ville, et un champ par case de ressource exploitée.
+    private readonly FlowField _coreField;
+    private readonly List<int> _coreApproachCells = new List<int>();
+    private int _coreFieldVersion = -1;
+    private int _coreFieldTick = -1000;
+    private readonly Dictionary<int, FlowField> _resourceFields = new Dictionary<int, FlowField>();
+    private readonly Queue<int> _resourceFieldOrder = new Queue<int>();
+
     public Simulation(ulong seed)
     {
         _rng = new DetRng(seed);
@@ -128,12 +155,15 @@ public sealed class Simulation
         GenerateMap();
         _hordeField = new FlowField(Grid, true);
         UpdateHordeField(force: true);
+        _coreField = new FlowField(Grid, false);
+        UpdateCoreField(force: true);
 
         CoreHp = CoreMaxHp;
         NextWaveTick = FirstWaveDelayTicks;
 
-        SpawnNearCore(UnitKind.ManAtArms, 120);
-        SpawnNearCore(UnitKind.Archer, 120);
+        SpawnNearCore(UnitKind.ManAtArms, 100);
+        SpawnNearCore(UnitKind.Archer, 100);
+        SpawnNearCore(UnitKind.Peasant, 20);
     }
 
     // ------------------------------------------------------------------ API
@@ -162,6 +192,7 @@ public sealed class Simulation
         if (Tick >= NextWaveTick) StartWave();
         ProcessPendingSpawns();
         UpdateHordeField(force: false);
+        UpdateCoreField(force: false);
         BuildBuckets();
 
         for (int i = 0; i < HighWater; i++)
@@ -210,6 +241,21 @@ public sealed class Simulation
             }
         }
 
+        // Ressources : bosquets et baies dans l'enceinte, forêts, carrières et filons d'or au-dehors.
+        PlaceCluster(c - 12, c - 12, 2, CellType.Tree);
+        PlaceCluster(c + 11, c + 12, 2, CellType.Tree);
+        PlaceCluster(c + 12, c - 11, 1, CellType.Berries);
+        PlaceCluster(c - 11, c + 11, 1, CellType.Berries);
+        for (int k = 0; k < 45; k++)
+        {
+            int fx = _rng.Range(6, MapSize - 6), fy = _rng.Range(6, MapSize - 6);
+            if (SimMath.Abs(fx - c) < 26 && SimMath.Abs(fy - c) < 26) continue;
+            PlaceCluster(fx, fy, _rng.Range(3, 8), CellType.Tree);
+        }
+        for (int k = 0; k < 10; k++) PlaceClusterAround(c, 26, 70, _rng.Range(1, 3), CellType.Berries);
+        for (int k = 0; k < 8; k++) PlaceClusterAround(c, 26, 80, _rng.Range(1, 3), CellType.Stone);
+        for (int k = 0; k < 5; k++) PlaceClusterAround(c, 30, 90, 1, CellType.Gold);
+
         // Enceinte de départ : un carré de murs autour du centre-ville.
         for (int i = -WallRingHalfCells; i < WallRingHalfCells; i++)
         {
@@ -217,6 +263,33 @@ public sealed class Simulation
             Grid.TryPlaceWall(Grid.Index(c + i, c + WallRingHalfCells - 1));
             Grid.TryPlaceWall(Grid.Index(c - WallRingHalfCells, c + i));
             Grid.TryPlaceWall(Grid.Index(c + WallRingHalfCells - 1, c + i));
+        }
+    }
+
+    private void PlaceCluster(int cx, int cy, int radius, CellType type)
+    {
+        for (int dy = -radius; dy <= radius; dy++)
+        for (int dx = -radius; dx <= radius; dx++)
+        {
+            if (dx * dx + dy * dy > radius * radius + _rng.Range(0, 3)) continue;
+            int x = cx + dx, y = cy + dy;
+            if (!Grid.InBounds(x, y)) continue;
+            if (type == CellType.Tree && _rng.Range(0, 100) < 25) continue; // forêts clairsemées
+            Grid.PlaceResource(Grid.Index(x, y), type, ResourceAmountByType[(int)type]);
+        }
+    }
+
+    /// <summary>Place un amas à une distance aléatoire du centre, comprise entre minDist et maxDist cases.</summary>
+    private void PlaceClusterAround(int c, int minDist, int maxDist, int radius, CellType type)
+    {
+        for (int tries = 0; tries < 20; tries++)
+        {
+            int x = c + _rng.Range(-maxDist, maxDist);
+            int y = c + _rng.Range(-maxDist, maxDist);
+            if (SimMath.Abs(x - c) < minDist && SimMath.Abs(y - c) < minDist) continue;
+            if (!Grid.InBounds(x, y)) continue;
+            PlaceCluster(x, y, radius, type);
+            return;
         }
     }
 
@@ -231,9 +304,17 @@ public sealed class Simulation
             {
                 case MoveCommand move: ApplyMove(move); break;
                 case BuildWallsCommand build:
-                    foreach (int cell in build.Cells) Grid.TryPlaceWall(cell);
+                    foreach (int cell in build.Cells)
+                    {
+                        if (Resources[(int)ResourceKind.Wood] < WallWoodCost) break;
+                        if (Grid.TryPlaceWall(cell)) Resources[(int)ResourceKind.Wood] -= WallWoodCost;
+                    }
                     break;
-                case SpawnUnitsCommand spawn: SpawnNearCore(spawn.Kind, spawn.Count); break;
+                case SpawnUnitsCommand spawn: BuyUnits(spawn.Kind, spawn.Count); break;
+                case HarvestCommand harvest: ApplyHarvest(harvest); break;
+                case AddResourcesCommand add:
+                    for (int r = 0; r < Resources.Length; r++) Resources[r] += add.Amount;
+                    break;
                 case NextWaveCommand _: NextWaveTick = Tick; break;
                 case SetWaveScaleCommand scale: WaveScalePercent = SimMath.Clamp(scale.Percent, 10, 100000); break;
                 case BenchmarkCommand bench: QueueBenchmark(bench.EnemyCount); break;
@@ -276,7 +357,40 @@ public sealed class Simulation
         for (int k = 0; k < move.Units.Length; k++)
         {
             int i = move.Units[k];
-            if (IsValidPlayerUnit(i, move.Generations[k])) Order[i] = order.Id;
+            if (IsValidPlayerUnit(i, move.Generations[k]))
+            {
+                Order[i] = order.Id;
+                WorkState[i] = WorkIdle; // un ordre de déplacement interrompt la récolte
+            }
+        }
+    }
+
+    /// <summary>Achète autant d'unités que possible (jusqu'à count) avec le stock actuel.</summary>
+    private void BuyUnits(UnitKind kind, int count)
+    {
+        int[] cost = UnitDefs.Get(kind).Cost;
+        for (int n = 0; n < count; n++)
+        {
+            bool affordable = true;
+            for (int r = 0; r < 4; r++) if (Resources[r] < cost[r]) affordable = false;
+            if (!affordable) return;
+            for (int r = 0; r < 4; r++) Resources[r] -= cost[r];
+            SpawnNearCore(kind, 1);
+        }
+    }
+
+    private void ApplyHarvest(HarvestCommand harvest)
+    {
+        if (!Grid.IsResource(harvest.Cell)) return;
+        byte kind = (byte)Grid.ResourceKindOf(Grid.Cells[harvest.Cell]);
+        for (int k = 0; k < harvest.Units.Length; k++)
+        {
+            int i = harvest.Units[k];
+            if (!IsValidPlayerUnit(i, harvest.Generations[k]) || Kind[i] != (byte)UnitKind.Peasant) continue;
+            _harvestCell[i] = harvest.Cell;
+            _harvestKind[i] = kind;
+            WorkState[i] = WorkToResource;
+            Order[i] = 0;
         }
     }
 
@@ -288,7 +402,7 @@ public sealed class Simulation
 
     private int NearestNonRock(int index)
     {
-        if (Grid.Cells[index] != CellType.Rock) return index;
+        if (!Grid.IsSolid(Grid.Cells[index])) return index;
         int cx = Grid.CellX(index), cy = Grid.CellY(index);
         for (int r = 1; r < 10; r++)
         for (int dy = -r; dy <= r; dy++)
@@ -297,7 +411,7 @@ public sealed class Simulation
             int x = cx + dx, y = cy + dy;
             if (!Grid.InBounds(x, y)) continue;
             int idx = Grid.Index(x, y);
-            if (Grid.Cells[idx] != CellType.Rock) return idx;
+            if (!Grid.IsSolid(Grid.Cells[idx])) return idx;
         }
         return index;
     }
@@ -316,6 +430,9 @@ public sealed class Simulation
         Hp[i] = def.MaxHp;
         Cooldown[i] = 0;
         Order[i] = 0;
+        Carry[i] = 0;
+        WorkState[i] = WorkIdle;
+        _harvestCell[i] = -1;
         _target[i] = -1;
         _chase[i] = -1;
         Generation[i]++;
@@ -512,6 +629,14 @@ public sealed class Simulation
         int team = def.Team;
         int cell = Grid.CellIndexAtMm(X[i], Y[i]);
 
+        // 0. Les paysans au travail ne se battent pas : ils récoltent et rapportent.
+        if (WorkState[i] != WorkIdle)
+        {
+            UpdatePeasantWork(i, def, cell);
+            Separate(i, def);
+            return;
+        }
+
         // 1. Combat : attaquer l'ennemi le plus proche à portée.
         int range = def.RangeMm;
         if (def.Ranged && Grid.Cells[cell] == CellType.Wall) range += HeightRangeBonusMm;
@@ -587,7 +712,7 @@ public sealed class Simulation
             else
             {
                 Order[i] = 0;
-                if (!def.Ranged)
+                if (!def.Ranged && Kind[i] != (byte)UnitKind.Peasant)
                 {
                     // Attitude agressive : l'infanterie au repos va au-devant des ennemis proches.
                     int foe = _chase[i];
@@ -608,6 +733,151 @@ public sealed class Simulation
 
         if (hasDest) MoveToward(i, def, destX, destY);
         Separate(i, def);
+    }
+
+    // ------------------------------------------------------------------ Économie
+
+    private void UpdatePeasantWork(int i, UnitDef def, int cell)
+    {
+        int hc = _harvestCell[i];
+        bool resourceLeft = hc >= 0 && Grid.IsResource(hc);
+
+        switch (WorkState[i])
+        {
+            case WorkToResource:
+                if (!resourceLeft && !RetargetHarvest(i)) { WorkState[i] = Carry[i] > 0 ? WorkToCore : WorkIdle; return; }
+                hc = _harvestCell[i];
+                if (IsNearCell(i, hc, 1600)) { WorkState[i] = WorkGathering; Cooldown[i] = GatherTicks; return; }
+                int next = GetResourceField(hc).Next[cell];
+                if (next >= 0) MoveToward(i, def, Grid.CenterMmX(next), Grid.CenterMmY(next));
+                else MoveToward(i, def, Grid.CenterMmX(hc), Grid.CenterMmY(hc));
+                return;
+
+            case WorkGathering:
+                if (!resourceLeft)
+                {
+                    if (Carry[i] > 0) WorkState[i] = WorkToCore;
+                    else WorkState[i] = RetargetHarvest(i) ? WorkToResource : WorkIdle;
+                    return;
+                }
+                if (Cooldown[i] > 0) return;
+                byte kind = (byte)Grid.ResourceKindOf(Grid.Cells[hc]);
+                if (Carry[i] > 0 && CarryKind[i] != kind) Carry[i] = 0;
+                CarryKind[i] = kind;
+                Carry[i]++;
+                Cooldown[i] = GatherTicks;
+                Grid.Resource[hc]--;
+                if (Grid.Resource[hc] <= 0)
+                {
+                    Grid.DepleteResource(hc);
+                    ForgetResourceField(hc);
+                }
+                if (Carry[i] >= CarryCapacity) WorkState[i] = WorkToCore;
+                return;
+
+            case WorkToCore:
+                if (_coreField.Dist[cell] <= 14)
+                {
+                    Resources[CarryKind[i]] += Carry[i];
+                    Carry[i] = 0;
+                    if (resourceLeft || RetargetHarvest(i)) WorkState[i] = WorkToResource;
+                    else WorkState[i] = WorkIdle;
+                    return;
+                }
+                int toCore = _coreField.Next[cell];
+                if (toCore >= 0) MoveToward(i, def, Grid.CenterMmX(toCore), Grid.CenterMmY(toCore));
+                else MoveToward(i, def, CoreCenterXMm, CoreCenterYMm);
+                return;
+        }
+    }
+
+    private bool IsNearCell(int i, int cell, int distanceMm)
+    {
+        long dx = Grid.CenterMmX(cell) - X[i];
+        long dy = Grid.CenterMmY(cell) - Y[i];
+        return dx * dx + dy * dy <= (long)distanceMm * distanceMm;
+    }
+
+    /// <summary>Cherche, en anneaux autour du paysan, la ressource du même type la plus proche.</summary>
+    private bool RetargetHarvest(int i)
+    {
+        int cell = Grid.CellIndexAtMm(X[i], Y[i]);
+        int cx = Grid.CellX(cell), cy = Grid.CellY(cell);
+        byte wanted = _harvestKind[i];
+        for (int r = 1; r <= HarvestSearchRadius; r++)
+        for (int dy = -r; dy <= r; dy++)
+        for (int dx = -r; dx <= r; dx++)
+        {
+            if (SimMath.Abs(dx) != r && SimMath.Abs(dy) != r) continue; // seulement le bord de l'anneau
+            int x = cx + dx, y = cy + dy;
+            if (!Grid.InBounds(x, y)) continue;
+            int idx = Grid.Index(x, y);
+            if (!Grid.IsResource(idx) || (byte)Grid.ResourceKindOf(Grid.Cells[idx]) != wanted) continue;
+            _harvestCell[i] = idx;
+            return true;
+        }
+        _harvestCell[i] = -1;
+        return false;
+    }
+
+    /// <summary>Champ de flux vers les cases libres qui entourent une ressource (partagé par ses récolteurs).</summary>
+    private FlowField GetResourceField(int resourceCell)
+    {
+        if (_resourceFields.TryGetValue(resourceCell, out FlowField field)) return field;
+
+        var goals = new List<int>();
+        int cx = Grid.CellX(resourceCell), cy = Grid.CellY(resourceCell);
+        for (int dy = -1; dy <= 1; dy++)
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            int x = cx + dx, y = cy + dy;
+            if ((dx == 0 && dy == 0) || !Grid.InBounds(x, y)) continue;
+            int idx = Grid.Index(x, y);
+            if (!Grid.IsSolid(Grid.Cells[idx]) && Grid.Cells[idx] != CellType.Core) goals.Add(idx);
+        }
+        if (goals.Count == 0) goals.Add(resourceCell);
+
+        field = _fieldPool.Count > 0 ? _fieldPool.Pop() : new FlowField(Grid, false);
+        field.Build(goals);
+        _resourceFields[resourceCell] = field;
+        _resourceFieldOrder.Enqueue(resourceCell);
+        while (_resourceFieldOrder.Count > MaxResourceFields)
+        {
+            int old = _resourceFieldOrder.Dequeue();
+            ForgetResourceField(old);
+        }
+        return field;
+    }
+
+    private void ForgetResourceField(int resourceCell)
+    {
+        if (_resourceFields.TryGetValue(resourceCell, out FlowField field))
+        {
+            _resourceFields.Remove(resourceCell);
+            _fieldPool.Push(field);
+        }
+    }
+
+    private void UpdateCoreField(bool force)
+    {
+        if (Grid.Version == _coreFieldVersion) return;
+        if (!force && Tick - _coreFieldTick < 20) return;
+        _coreApproachCells.Clear();
+        foreach (int core in _coreCells)
+        {
+            int cx = Grid.CellX(core), cy = Grid.CellY(core);
+            for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                int x = cx + dx, y = cy + dy;
+                if (!Grid.InBounds(x, y)) continue;
+                int idx = Grid.Index(x, y);
+                if (Grid.Cells[idx] == CellType.Empty && !_coreApproachCells.Contains(idx)) _coreApproachCells.Add(idx);
+            }
+        }
+        _coreField.Build(_coreApproachCells);
+        _coreFieldVersion = Grid.Version;
+        _coreFieldTick = Tick;
     }
 
     private bool IsAliveTarget(int j, int generation) => Alive[j] && Hp[j] > 0 && Generation[j] == generation;
@@ -654,7 +924,7 @@ public sealed class Simulation
 
     private bool IsBlocked(int team, CellType type)
     {
-        if (type == CellType.Rock) return true;
+        if (Grid.IsSolid(type)) return true;
         if (team == Teams.Horde && (type == CellType.Wall || type == CellType.Core)) return true;
         return false;
     }

@@ -41,3 +41,17 @@ public sealed class BenchmarkCommand : Command
 {
     public int EnemyCount;
 }
+
+/// <summary>Envoie des paysans récolter une case de ressource (arbre, baies, pierre, or).</summary>
+public sealed class HarvestCommand : Command
+{
+    public int[] Units;
+    public int[] Generations;
+    public int Cell;
+}
+
+/// <summary>Ajoute des ressources (outil de test du prototype).</summary>
+public sealed class AddResourcesCommand : Command
+{
+    public int Amount;
+}

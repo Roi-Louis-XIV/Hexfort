@@ -48,6 +48,7 @@ public partial class UnitRenderer : Node3D
         _layers[(int)UnitKind.Goblin] = CreateLayer(new CylinderMesh { TopRadius = 0f, BottomRadius = 0.38f, Height = 0.8f, RadialSegments = 3, Rings = 1 }, black, 0.4f, false);
         _layers[(int)UnitKind.Orc] = CreateLayer(new BoxMesh { Size = new Vector3(1.0f, 1.2f, 1.0f) }, black, 0.6f, false);
         _layers[(int)UnitKind.Troll] = CreateLayer(new BoxMesh { Size = new Vector3(2.4f, 3.2f, 2.4f) }, new Color(0.05f, 0.05f, 0.05f), 1.6f, false);
+        _layers[(int)UnitKind.Peasant] = CreateLayer(new CylinderMesh { TopRadius = 0.25f, BottomRadius = 0.32f, Height = 0.9f, RadialSegments = 6, Rings = 1 }, new Color(0.86f, 0.74f, 0.48f), 0.45f, false);
         _selection = CreateLayer(new CylinderMesh { TopRadius = 0.55f, BottomRadius = 0.55f, Height = 0.04f, RadialSegments = 12, Rings = 1 }, new Color(0.45f, 1f, 0.35f), 0.03f, true);
 
         _arrowMesh = new ImmediateMesh();
