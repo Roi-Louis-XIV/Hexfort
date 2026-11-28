@@ -12,16 +12,25 @@ namespace Hexfort.SimTests;
 public static class Program
 {
     private static int _failures;
+    private static GameData _data;
 
     public static int Main(string[] args)
     {
         Console.WriteLine("=== Tests de la simulation Hexfort ===");
+
+        string dir = GameData.FindDataDirectory();
+        Check(dir != null, "dossier data/ trouvé");
+        if (dir == null) return 1;
+        _data = GameData.Load(dir);
+        Check(_data.Units.Length == 58 && _data.Techs.Count >= 205 && _data.Buildings.Count > 20,
+            $"données chargées : {_data.Units.Length} unités, {_data.Techs.Count} recherches, {_data.Buildings.Count} bâtiments");
 
         TestIntegerSqrt();
         TestDeterminism();
         TestDifferentSeedsDiffer();
         TestWavesArrive();
         TestEconomy();
+        TestKingdom();
         Benchmark(50000, 200);
 
         Console.WriteLine(_failures == 0 ? "\nTOUS LES TESTS PASSENT" : $"\n{_failures} TEST(S) EN ÉCHEC");
@@ -81,8 +90,8 @@ public static class Program
     private static void TestDeterminism()
     {
         Console.WriteLine("\nDéterminisme (lockstep)");
-        var a = new Simulation(12345);
-        var b = new Simulation(12345);
+        var a = new Simulation(12345, _data);
+        var b = new Simulation(12345, _data);
         bool same = true;
         int firstDiff = -1;
         for (int t = 0; t < 1200; t++)
@@ -106,8 +115,8 @@ public static class Program
     private static void TestDifferentSeedsDiffer()
     {
         Console.WriteLine("\nGraines différentes");
-        var a = new Simulation(1);
-        var b = new Simulation(2);
+        var a = new Simulation(1, _data);
+        var b = new Simulation(2, _data);
         for (int t = 0; t < 100; t++) { a.Step(); b.Step(); }
         Check(a.StateHash != b.StateHash, "deux graines différentes donnent deux parties différentes");
     }
@@ -115,7 +124,7 @@ public static class Program
     private static void TestWavesArrive()
     {
         Console.WriteLine("\nVagues");
-        var sim = new Simulation(7);
+        var sim = new Simulation(7, _data);
         sim.Enqueue(new NextWaveCommand());
         for (int t = 0; t < 200; t++) sim.Step();
         Check(sim.Wave == 1, "la vague 1 démarre sur commande");
@@ -130,7 +139,7 @@ public static class Program
     private static void TestEconomy()
     {
         Console.WriteLine("\nÉconomie");
-        var sim = new Simulation(99);
+        var sim = new Simulation(99, _data);
 
         // Envoie tous les paysans sur l'arbre le plus proche du centre-ville.
         int tree = -1;
@@ -168,6 +177,61 @@ public static class Program
             "acheter 2 paysans coûte 100 de nourriture");
     }
 
+    private static void TestKingdom()
+    {
+        Console.WriteLine("\nBâtiments, production, recherche, âges");
+        var sim = new Simulation(5, _data);
+        int caserne = _data.BuildingIndexOf("caserne");
+        int maison = _data.BuildingIndexOf("maison");
+        int techCaserne = _data.TechIndexOf("caserne");
+        int cx = sim.CoreCenterXMm / 1000 + 6, cy = sim.CoreCenterYMm / 1000 - 2;
+
+        sim.Enqueue(new PlaceBuildingCommand { BuildingType = caserne, CellX = cx, CellY = cy });
+        sim.Step();
+        Check(sim.Buildings.Count == 0, "la caserne est verrouillée tant que sa technologie n'est pas recherchée");
+
+        sim.Enqueue(new AddResourcesCommand { Amount = 5000, ResearchPoints = 5000 });
+        sim.Enqueue(new StartResearchCommand { Tech = techCaserne });
+        sim.Step();
+        Check(sim.ActiveTech == techCaserne, "la recherche de la caserne démarre");
+        for (int t = 0; t < 20 * 60 && sim.ActiveTech >= 0; t++) sim.Step();
+        Check(sim.IsTechDone(techCaserne), "la recherche se termine");
+
+        sim.Enqueue(new PlaceBuildingCommand { BuildingType = caserne, CellX = cx, CellY = cy });
+        sim.Enqueue(new PlaceBuildingCommand { BuildingType = maison, CellX = cx, CellY = cy + 6 });
+        sim.Step();
+        Check(sim.Buildings.Count == 2, $"caserne et maison posées ({sim.Buildings.Count})");
+        for (int t = 0; t < 20 * 60 && !sim.Buildings[0].Built; t++) sim.Step();
+        Check(sim.Buildings[0].Built, "la caserne se construit");
+
+        int milicien = UnitDefs.IndexOf("milicien");
+        int before = CountKind(sim, (UnitKind)milicien);
+        sim.Enqueue(new TrainUnitsCommand { Building = 0, Kind = milicien, Count = 3 });
+        for (int t = 0; t < 20 * 40; t++) sim.Step();
+        Check(CountKind(sim, (UnitKind)milicien) == before + 3, $"3 miliciens formés à la caserne ({CountKind(sim, (UnitKind)milicien) - before})");
+
+        int hpBefore = sim.Buildings[0].MaxHp;
+        sim.Enqueue(new StartResearchCommand { Tech = _data.TechIndexOf("caserne_niveau_2") });
+        sim.Step();
+        Check(sim.ActiveTech < 0 || sim.Age < 3, "le niveau 2 de la caserne attend l'âge III");
+        while (sim.ActiveTech >= 0) sim.Step();
+        for (int a = 0; a < 2; a++)
+        {
+            sim.Enqueue(new AddResourcesCommand { Amount = 20000 });
+            sim.Enqueue(new AdvanceAgeCommand());
+            for (int t = 0; t < 20 * 400 && sim.AgeRemainingTicks >= 0; t++) { sim.Step(); if (sim.AgeRemainingTicks == 0) break; }
+        }
+        Check(sim.Age == 3, $"passage aux âges II puis III ({sim.Age})");
+        sim.Enqueue(new StartResearchCommand { Tech = _data.TechIndexOf("caserne_niveau_2") });
+        sim.Step();
+        while (sim.ActiveTech >= 0) sim.Step();
+        Check(sim.Buildings[0].Level == 2 && sim.Buildings[0].MaxHp > hpBefore,
+            $"la recherche améliore la caserne existante ({hpBefore} -> {sim.Buildings[0].MaxHp} PV)");
+        sim.Enqueue(new PlaceBuildingCommand { BuildingType = caserne, CellX = cx, CellY = cy - 6 });
+        sim.Step();
+        Check(sim.Buildings.Count == 3 && sim.Buildings[2].Level == 2, "une nouvelle caserne naît au niveau 2");
+    }
+
     private static int CountKind(Simulation sim, UnitKind kind)
     {
         int n = 0;
@@ -178,7 +242,7 @@ public static class Program
     private static void Benchmark(int enemies, int ticks)
     {
         Console.WriteLine($"\nPerformances : {enemies} ennemis, {ticks} ticks");
-        var sim = new Simulation(42);
+        var sim = new Simulation(42, _data);
         sim.Enqueue(new BenchmarkCommand { EnemyCount = enemies });
         for (int t = 0; t < 2 * Simulation.TicksPerSecond + 1; t++) sim.Step(); // laisser tout apparaître
 

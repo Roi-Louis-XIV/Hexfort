@@ -17,7 +17,9 @@
       "points_de_recherche": 1,
       "forme": "Petits tétraèdres",
       "apparition": "Premières vagues",
-      "premiere_vague": 1
+      "premiere_vague": 1,
+      "rayon_cases": 0.3,
+      "degats_structures_mult": 1
     },
     {
       "id": "loup_geant",
@@ -34,7 +36,9 @@
       "points_de_recherche": 2,
       "forme": "Prismes allongés",
       "apparition": "Premières vagues",
-      "premiere_vague": 1
+      "premiere_vague": 1,
+      "rayon_cases": 0.45,
+      "degats_structures_mult": 1
     },
     {
       "id": "orque",
@@ -51,7 +55,9 @@
       "points_de_recherche": 3,
       "forme": "Cubes hérissés de pointes",
       "apparition": "Vagues intermédiaires",
-      "premiere_vague": 4
+      "premiere_vague": 4,
+      "rayon_cases": 0.45,
+      "degats_structures_mult": 1
     },
     {
       "id": "archer_orque",
@@ -68,7 +74,9 @@
       "points_de_recherche": 3,
       "forme": "Cônes à pointes",
       "apparition": "Vagues intermédiaires",
-      "premiere_vague": 6
+      "premiere_vague": 6,
+      "rayon_cases": 0.4,
+      "degats_structures_mult": 1
     },
     {
       "id": "belier",
@@ -85,7 +93,9 @@
       "points_de_recherche": 5,
       "forme": "Tronc sur roues",
       "apparition": "Vagues intermédiaires",
-      "premiere_vague": 10
+      "premiere_vague": 10,
+      "rayon_cases": 0.9,
+      "degats_structures_mult": 1
     },
     {
       "id": "echelle",
@@ -102,7 +112,9 @@
       "points_de_recherche": 5,
       "forme": "Primitive allongée",
       "apparition": "Vagues intermédiaires",
-      "premiere_vague": 10
+      "premiere_vague": 10,
+      "rayon_cases": 0.5,
+      "degats_structures_mult": 1
     },
     {
       "id": "troll",
@@ -119,7 +131,9 @@
       "points_de_recherche": 10,
       "forme": "Gros bloc irrégulier",
       "apparition": "Vagues intermédiaires",
-      "premiere_vague": 8
+      "premiere_vague": 8,
+      "rayon_cases": 1.1,
+      "degats_structures_mult": 4
     },
     {
       "id": "chef_de_guerre",
@@ -136,7 +150,9 @@
       "points_de_recherche": 25,
       "forme": "Grand cube couronné",
       "apparition": "Vagues avancées",
-      "premiere_vague": 21
+      "premiere_vague": 21,
+      "rayon_cases": 0.6,
+      "degats_structures_mult": 1
     },
     {
       "id": "demon",
@@ -153,7 +169,9 @@
       "points_de_recherche": 30,
       "forme": "Forme anguleuse aux arêtes rouges",
       "apparition": "Vagues avancées",
-      "premiere_vague": 30
+      "premiere_vague": 30,
+      "rayon_cases": 0.7,
+      "degats_structures_mult": 2
     },
     {
       "id": "seigneur_demon",
@@ -170,7 +188,9 @@
       "points_de_recherche": 200,
       "forme": "Forme géante",
       "apparition": "Vagues de boss",
-      "premiere_vague": 30
+      "premiere_vague": 30,
+      "rayon_cases": 2.0,
+      "degats_structures_mult": 4
     }
   ]
 }

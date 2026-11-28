@@ -16,7 +16,7 @@ public struct Shot
 /// - les joueurs n'agissent que par des Command, appliquées au début d'un tick.
 /// Aucune dépendance à Godot : ce code peut être testé seul et tourner à l'identique sur chaque PC (lockstep).
 /// </summary>
-public sealed class Simulation
+public sealed partial class Simulation
 {
     public const int TicksPerSecond = 20;
     public const int MaxUnits = 120000;
@@ -83,7 +83,7 @@ public sealed class Simulation
     public long Kills;
     public long ResearchPoints;
     public int CoreHp;
-    public readonly int CoreMaxHp = 20000;
+    public int CoreMaxHp = 20000;
     public bool GameOver;
     public int CoreCenterXMm;
     public int CoreCenterYMm;
@@ -143,8 +143,10 @@ public sealed class Simulation
     private readonly Dictionary<int, FlowField> _resourceFields = new Dictionary<int, FlowField>();
     private readonly Queue<int> _resourceFieldOrder = new Queue<int>();
 
-    public Simulation(ulong seed)
+    /// <param name="data">Données du jeu (data/*.json). Sans données, le prototype utilise sa petite table intégrée.</param>
+    public Simulation(ulong seed, GameData data = null)
     {
+        if (data != null) UnitDefs.Use(data);
         _rng = new DetRng(seed);
         Grid = new Grid(MapSize, MapSize);
         _bucketsW = MapMm / BucketMm;
@@ -160,10 +162,19 @@ public sealed class Simulation
 
         CoreHp = CoreMaxHp;
         NextWaveTick = FirstWaveDelayTicks;
+        InitKingdom(data);
 
-        SpawnNearCore(UnitKind.ManAtArms, 100);
-        SpawnNearCore(UnitKind.Archer, 100);
-        SpawnNearCore(UnitKind.Peasant, 20);
+        if (data != null)
+        {
+            for (int r = 0; r < 4; r++) Resources[r] = data.StartResources[r];
+            foreach ((int kind, int count) in data.StartUnits) SpawnNearCore((UnitKind)kind, count);
+        }
+        else
+        {
+            SpawnNearCore(UnitKind.ManAtArms, 100);
+            SpawnNearCore(UnitKind.Archer, 100);
+            SpawnNearCore(UnitKind.Peasant, 20);
+        }
     }
 
     // ------------------------------------------------------------------ API
@@ -191,6 +202,7 @@ public sealed class Simulation
 
         if (Tick >= NextWaveTick) StartWave();
         ProcessPendingSpawns();
+        UpdateKingdom();
         UpdateHordeField(force: false);
         UpdateCoreField(force: false);
         BuildBuckets();
@@ -314,10 +326,15 @@ public sealed class Simulation
                 case HarvestCommand harvest: ApplyHarvest(harvest); break;
                 case AddResourcesCommand add:
                     for (int r = 0; r < Resources.Length; r++) Resources[r] += add.Amount;
+                    ResearchPoints += add.ResearchPoints;
                     break;
                 case NextWaveCommand _: NextWaveTick = Tick; break;
                 case SetWaveScaleCommand scale: WaveScalePercent = SimMath.Clamp(scale.Percent, 10, 100000); break;
                 case BenchmarkCommand bench: QueueBenchmark(bench.EnemyCount); break;
+                case PlaceBuildingCommand place: ApplyPlaceBuilding(place); break;
+                case TrainUnitsCommand train: ApplyTrainUnits(train); break;
+                case StartResearchCommand research: ApplyStartResearch(research); break;
+                case AdvanceAgeCommand _: ApplyAdvanceAge(); break;
             }
         }
     }
@@ -402,7 +419,7 @@ public sealed class Simulation
 
     private int NearestNonRock(int index)
     {
-        if (!Grid.IsSolid(Grid.Cells[index])) return index;
+        if (!Grid.IsSolid(Grid.Cells[index]) && Grid.Cells[index] != CellType.Building) return index;
         int cx = Grid.CellX(index), cy = Grid.CellY(index);
         for (int r = 1; r < 10; r++)
         for (int dy = -r; dy <= r; dy++)
@@ -411,7 +428,7 @@ public sealed class Simulation
             int x = cx + dx, y = cy + dy;
             if (!Grid.InBounds(x, y)) continue;
             int idx = Grid.Index(x, y);
-            if (!Grid.IsSolid(Grid.Cells[idx])) return idx;
+            if (!Grid.IsSolid(Grid.Cells[idx]) && Grid.Cells[idx] != CellType.Building) return idx;
         }
         return index;
     }
@@ -438,7 +455,7 @@ public sealed class Simulation
         Generation[i]++;
         Kind[i] = (byte)kind;
         Alive[i] = true;
-        if (def.Team == Teams.Player) PlayerUnitCount++; else HordeCount++;
+        if (def.Team == Teams.Player) { PlayerUnitCount++; PopulationUsed += def.Population; } else HordeCount++;
         return i;
     }
 
@@ -655,7 +672,7 @@ public sealed class Simulation
         {
             if (Cooldown[i] == 0)
             {
-                Hp[target] -= def.Damage;
+                Hp[target] -= DamageAgainst(def, Kind[target]);
                 Cooldown[i] = def.CooldownTicks;
                 if (def.Ranged && Shots.Count < 3000)
                     Shots.Add(new Shot { FromX = X[i], FromY = Y[i], ToX = X[target], ToY = Y[target] });
@@ -681,7 +698,7 @@ public sealed class Simulation
             else
             {
                 CellType nt = Grid.Cells[next];
-                if (nt == CellType.Wall || nt == CellType.Core)
+                if (nt == CellType.Wall || nt == CellType.Core || nt == CellType.Building)
                 {
                     long dx = Grid.CenterMmX(next) - X[i];
                     long dy = Grid.CenterMmY(next) - Y[i];
@@ -903,6 +920,22 @@ public sealed class Simulation
             Grid.StructureHp[cell] -= damage;
             if (Grid.StructureHp[cell] <= 0) Grid.DestroyWall(cell);
         }
+        else if (Grid.Cells[cell] == CellType.Building)
+        {
+            DamageBuilding(Grid.BuildingAt[cell], damage);
+        }
+    }
+
+    /// <summary>Dégâts après armure : chaque point d'armure (mêlée ou distance selon l'attaquant) retire un pourcentage, plafonné.</summary>
+    private int DamageAgainst(UnitDef attacker, int targetKind)
+    {
+        UnitDef target = UnitDefs.All[targetKind];
+        int armor = attacker.Ranged ? target.ArmorRanged : target.ArmorMelee;
+        int perPoint = Data != null ? Data.ArmorPercentPerPoint : 8;
+        int max = Data != null ? Data.ArmorMaxPercent : 80;
+        int reduction = SimMath.Clamp(armor * perPoint, 0, max);
+        int damage = attacker.Damage * (100 - reduction) / 100;
+        return attacker.Damage > 0 ? System.Math.Max(1, damage) : 0;
     }
 
     private void MoveToward(int i, UnitDef def, int destX, int destY)
@@ -924,7 +957,7 @@ public sealed class Simulation
 
     private bool IsBlocked(int team, CellType type)
     {
-        if (Grid.IsSolid(type)) return true;
+        if (Grid.IsSolid(type) || type == CellType.Building) return true;
         if (team == Teams.Horde && (type == CellType.Wall || type == CellType.Core)) return true;
         return false;
     }
@@ -933,7 +966,9 @@ public sealed class Simulation
     {
         nx = SimMath.Clamp(nx, 0, MapMm - 1);
         ny = SimMath.Clamp(ny, 0, MapMm - 1);
-        if (!IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(nx, ny)])) { X[i] = nx; Y[i] = ny; return; }
+        // Une unité coincée dans un obstacle (bâtiment posé sur elle…) peut toujours en sortir.
+        bool stuck = IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(X[i], Y[i])]);
+        if (stuck || !IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(nx, ny)])) { X[i] = nx; Y[i] = ny; return; }
         // Glisser le long de l'obstacle, un axe à la fois.
         if (!IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(nx, Y[i])])) { X[i] = nx; return; }
         if (!IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(X[i], ny)])) { Y[i] = ny; }
@@ -978,6 +1013,7 @@ public sealed class Simulation
             else
             {
                 PlayerUnitCount--;
+                PopulationUsed -= def.Population;
             }
             _free.Push(i);
         }
@@ -995,6 +1031,7 @@ public sealed class Simulation
             h = h * 31 + Hp[i];
         }
         h = h * 31 + CoreHp;
+        h = KingdomHash(h);
         StateHash = h;
     }
 }

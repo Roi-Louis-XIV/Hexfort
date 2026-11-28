@@ -1,0 +1,28 @@
+{
+  "_note": "Réglages de début de partie et règles générales de la simulation.",
+  "ressources_depart": {
+    "nourriture": 400,
+    "bois": 300,
+    "pierre": 200,
+    "or": 200
+  },
+  "unites_depart": [
+    {
+      "unite": "homme_d_armes",
+      "nombre": 100
+    },
+    {
+      "unite": "archer",
+      "nombre": 100
+    },
+    {
+      "unite": "paysan",
+      "nombre": 20
+    }
+  ],
+  "population_offerte_au_depart": 250,
+  "facteur_vitesse_pourcent": 60,
+  "portee_melee_en_plus_du_rayon_cases": 0.8,
+  "portee_minimale_tir_cases": 3,
+  "file_production_max": 20
+}

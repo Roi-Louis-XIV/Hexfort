@@ -28,7 +28,13 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 ## Architecture actuelle
 
 - `src/Sim/SimMath.cs` : `ISqrt`, `Clamp`, générateur `DetRng`.
-- `src/Sim/UnitDefs.cs` : types d'unités et leurs stats (issues du doc de conception).
+- `src/Sim/GameData.cs` : chargement de `data/*.json` (unités, ennemis, bâtiments, technologies, âges, réglages),
+  conversion en entiers (mm, ticks) via `decimal`. Les 6 premiers types d'unités gardent l'ordre de `UnitKind`.
+- `src/Sim/UnitDefs.cs` : table des types d'unités (remplie par `GameData`, petite table intégrée en secours).
+- `src/Sim/Simulation.Kingdom.cs` : bâtiments posés (cases `CellType.Building`, `Grid.BuildingAt`), chantiers,
+  files de production payées à l'ajout, population (maisons + centre-ville + bonus de départ), recherche
+  (une à la fois, payée en points de recherche, choix exclusifs ×5 ou ×2 avec Archives royales),
+  niveaux de bâtiments appliqués à tous les bâtiments du type, passage d'âge, dégâts de la horde sur les bâtiments.
 - `src/Sim/Grid.cs` : grille 1 case = 1 m (vide, rocher, mur, centre-ville, baies, arbre, pierre, or),
   points de vie des murs, quantités de ressources,
   `FlowField` (Dijkstra entier ; la horde peut traverser un mur en le détruisant, avec un coût).
@@ -39,20 +45,22 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
   À lancer après chaque modification de `src/Sim` : le test de déterminisme doit toujours passer.
 - `src/Game/Main.cs` : boucle à pas fixe + interpolation, entrées, sélection, construction, interface.
 - `src/Game/UnitRenderer.cs`, `WorldRenderer.cs` : rendu MultiMesh des unités, murs, rochers, flèches.
-- `src/Game/RtsCamera.cs`, `Hud.cs` : caméra RTS, textes d'interface, cadre de sélection.
+- `src/Game/RtsCamera.cs`, `Hud.cs` : caméra RTS, zones de texte, cadre de sélection.
+- `src/Game/Textes.cs` : textes de l'interface lus dans `data/textes/fr.json` (`Textes.T("cle", valeurs)`).
 
 ## Prochaines étapes prévues
 
 1. Faire compiler le jeu et les tests (le code a été écrit sans compilateur), mesurer 50 000 unités.
-2. Stats en fichiers de données ; bâtiments de production avec file d'attente (aujourd'hui l'achat est instantané) ;
-   fermes ; maisons et population.
+2. Code écrit sans compilateur à vérifier : chargement des données, bâtiments, production, recherche, âges (test `TestKingdom`).
+   À faire ensuite : effets chiffrés des technologies (aujourd'hui seul leur texte existe), paysans qui construisent,
+   fermes et points de dépôt, emplacement d'apparition et point de ralliement, interface en boutons.
 3. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
 4. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement
    et plafond d'unités fixé par le PC le plus lent.
 
 ## Données (`data/`)
 
-Fichiers JSON tirés du doc de conception, pas encore lus par le code :
+Fichiers JSON tirés du doc de conception, lus par `GameData` (le jeu les lit dans `res://data`) :
 `units.json` (48 unités), `enemies.json` (10 ennemis), `techs.json` (205 technologies, choix exclusifs reliés),
 `research.json`, `waves.json`, `buildings.json` (bâtiments, fortifications, aménagements, règles) et `ages.json` (coûts de passage).
-Prochaine étape : un chargeur dans `src/Sim` (sans Godot, valeurs converties en entiers : mm, ticks) qui remplace `UnitDefs`.
+`partie.json` : ressources et unités de départ, réglages généraux. `textes/fr.json` : tous les textes de l'interface.

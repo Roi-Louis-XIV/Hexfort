@@ -46,8 +46,13 @@ par la version exacte de Godot installée (par exemple `4.5.1`).
 | Construire des murs | B, puis glisser au sol ; Échap pour sortir |
 | Récolter | Sélectionner des paysans, clic droit sur un arbre, des baies, de la pierre ou de l'or |
 | Sélectionner les paysans inactifs | Tab |
-| Acheter 10 hommes d'armes / 10 archers / 5 paysans | H / J / K (avec Maj : ×5) |
-| +1 000 de chaque ressource (test) | F8 |
+| Poser un bâtiment | V, puis F1 / F2 pour choisir, clic gauche pour poser ; Échap pour sortir |
+| Sélectionner un bâtiment | Clic gauche dessus (sans unité dessous) |
+| Produire dans le bâtiment sélectionné | Alt + 1..9 (avec Maj : ×5) |
+| Recherches | G pour ouvrir, Alt + 1..9 pour lancer, F3 / F4 pour changer de page |
+| Passer à l'âge suivant | X |
+| Achat direct de test : 10 hommes d'armes / 10 archers / 5 paysans | H / J / K (avec Maj : ×5) |
+| +1 000 de chaque ressource et 1 000 points de recherche (test) | F8 |
 | Lancer la vague suivante | N |
 | Vagues deux fois plus grosses / plus petites | Page précédente / Page suivante |
 | Test de performance (20 000 ennemis) | F9 |

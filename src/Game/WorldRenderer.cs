@@ -16,6 +16,8 @@ public partial class WorldRenderer : Node3D
     private readonly MultiMesh[] _resources = new MultiMesh[4]; // nourriture, bois, pierre, or
     private int _resourceVersion = -1;
     private MeshInstance3D _core;
+    private MultiMesh _buildings;
+    private float[] _buildingBuffer = new float[0];
 
     public void Build(Simulation sim)
     {
@@ -110,9 +112,49 @@ public partial class WorldRenderer : Node3D
         return multiMesh;
     }
 
+    /// <summary>
+    /// Bâtiments : un bloc par bâtiment, haut de 2 à 4 m selon sa taille. Couleur bois pendant la construction,
+    /// pierre ensuite, qui rougit avec les dégâts. (Remplacé plus tard par les modèles Blender.)
+    /// </summary>
+    private void RenderBuildings(Simulation sim)
+    {
+        if (_buildings == null)
+        {
+            var mesh = new BoxMesh { Size = Vector3.One };
+            mesh.Material = new StandardMaterial3D { VertexColorUseAsAlbedo = true };
+            _buildings = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh };
+            AddChild(new MultiMeshInstance3D { Multimesh = _buildings });
+        }
+        int count = 0;
+        foreach (Building b in sim.Buildings) if (b.Alive) count++;
+        if (_buildings.InstanceCount != count)
+        {
+            _buildings.InstanceCount = count;
+            _buildingBuffer = new float[count * 16];
+        }
+        if (count == 0) return;
+        int o = 0;
+        foreach (Building b in sim.Buildings)
+        {
+            if (!b.Alive) continue;
+            float size = b.Size - 0.2f;
+            float height = b.Built ? Mathf.Clamp(b.Size * 0.7f, 2f, 4f) : 0.8f;
+            float health = b.Hp / (float)Mathf.Max(1, b.MaxHp);
+            float[] f = _buildingBuffer;
+            f[o + 0] = size; f[o + 1] = 0f; f[o + 2] = 0f; f[o + 3] = b.CellX + b.Size / 2f;
+            f[o + 4] = 0f; f[o + 5] = height; f[o + 6] = 0f; f[o + 7] = height / 2f;
+            f[o + 8] = 0f; f[o + 9] = 0f; f[o + 10] = size; f[o + 11] = b.CellY + b.Size / 2f;
+            Color c = b.Built ? new Color(0.72f, 0.66f, 0.55f).Lerp(new Color(0.6f, 0.2f, 0.15f), 1f - health) : new Color(0.55f, 0.4f, 0.25f);
+            f[o + 12] = c.R; f[o + 13] = c.G; f[o + 14] = c.B; f[o + 15] = 1f;
+            o += 16;
+        }
+        RenderingServer.MultimeshSetBuffer(_buildings.GetRid(), _buildingBuffer);
+    }
+
     /// <summary>Reconstruit l'affichage des murs et des ressources quand ils changent.</summary>
     public void Render(Simulation sim)
     {
+        if (sim.Tick % 5 == 0 || _buildings == null) RenderBuildings(sim);
         Grid grid = sim.Grid;
         if (grid.Version != _resourceVersion)
         {

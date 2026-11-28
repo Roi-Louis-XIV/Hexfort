@@ -8,6 +8,8 @@ public partial class Hud : CanvasLayer
     public Label Info { get; private set; }
     public Label Help { get; private set; }
     public Label Banner { get; private set; }
+    public Label Panel { get; private set; }   // bâtiment sélectionné ou recherches
+    public Label Event { get; private set; }   // dernier message (refus, recherche terminée…)
     public SelectionBox Selection { get; private set; }
 
     public override void _Ready()
@@ -25,6 +27,20 @@ public partial class Hud : CanvasLayer
         Help.OffsetLeft = 12f;
         Help.OffsetTop = -100f;
         AddChild(Help);
+
+        Panel = MakeLabel(15);
+        Panel.AnchorLeft = 1f;
+        Panel.AnchorRight = 1f;
+        Panel.OffsetLeft = -620f;
+        Panel.OffsetTop = 10f;
+        AddChild(Panel);
+
+        Event = MakeLabel(20);
+        Event.AnchorLeft = 0.5f;
+        Event.AnchorRight = 0.5f;
+        Event.OffsetLeft = -300f;
+        Event.OffsetTop = 60f;
+        AddChild(Event);
 
         Banner = MakeLabel(34);
         Banner.SetAnchorsPreset(Control.LayoutPreset.Center);

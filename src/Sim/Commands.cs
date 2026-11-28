@@ -54,4 +54,32 @@ public sealed class HarvestCommand : Command
 public sealed class AddResourcesCommand : Command
 {
     public int Amount;
+    public int ResearchPoints;
+}
+
+/// <summary>Pose un bâtiment (index dans GameData.Buildings), coin en haut à gauche sur la case (CellX, CellY).</summary>
+public sealed class PlaceBuildingCommand : Command
+{
+    public int BuildingType;
+    public int CellX;
+    public int CellY;
+}
+
+/// <summary>Ajoute des unités à la file de production d'un bâtiment (paiement à l'ajout).</summary>
+public sealed class TrainUnitsCommand : Command
+{
+    public int Building;
+    public int Kind;
+    public int Count;
+}
+
+/// <summary>Lance une recherche (index dans GameData.Techs).</summary>
+public sealed class StartResearchCommand : Command
+{
+    public int Tech;
+}
+
+/// <summary>Lance le passage à l'âge suivant, au centre-ville.</summary>
+public sealed class AdvanceAgeCommand : Command
+{
 }

@@ -16,6 +16,7 @@ public partial class Main : Node3D
     private const ulong Seed = 20261128;
 
     private Simulation _sim;
+    private GameData _data;
     private RtsCamera _camera;
     private UnitRenderer _units;
     private WorldRenderer _world;
@@ -37,6 +38,14 @@ public partial class Main : Node3D
     private int _buildStartCell = -1;
     private readonly List<int> _buildCells = new List<int>();
 
+    // Bâtiments, production, recherche.
+    private bool _placeMode;            // mode « poser un bâtiment »
+    private int _placeType;             // index dans GameData.Buildings
+    private int _selectedBuilding = -1; // index dans Simulation.Buildings
+    private bool _researchOpen;
+    private int _researchPage;
+    private readonly List<int> _researchList = new List<int>();
+
     public override void _Ready()
     {
         StartNewGame();
@@ -49,10 +58,20 @@ public partial class Main : Node3D
         _selectedGen.Clear();
         for (int g = 0; g < 10; g++) { _groups[g] = null; _groupsGen[g] = null; }
         _buildMode = false;
+        _placeMode = false;
+        _selectedBuilding = -1;
+        _researchOpen = false;
         _dragging = false;
         _accumulator = 0;
 
-        _sim = new Simulation(Seed);
+        // Toutes les stats et tous les textes viennent du dossier data/.
+        // TODO export : embarquer data/ dans le jeu exporté (aujourd'hui lu depuis le dossier du projet).
+        string dataDir = ProjectSettings.GlobalizePath("res://data");
+        _data = GameData.Load(dataDir);
+        Textes.Charger(dataDir);
+        _placeType = Mathf.Max(0, _data.BuildingIndexOf("maison"));
+
+        _sim = new Simulation(Seed, _data);
 
         _world = new WorldRenderer();
         AddChild(_world);
@@ -109,6 +128,11 @@ public partial class Main : Node3D
 
         if (e.ButtonIndex == MouseButton.Left)
         {
+            if (e.Pressed && _placeMode)
+            {
+                PlaceBuildingAt(e.Position);
+                return;
+            }
             if (e.Pressed)
             {
                 _dragging = true;
@@ -149,6 +173,7 @@ public partial class Main : Node3D
 
     private void HandleMouseMotion(InputEventMouseMotion e)
     {
+        if (_placeMode) { UpdatePlacePreview(e.Position); return; }
         if (!_dragging) return;
         if (_buildMode) UpdateBuildPreview(e.Position);
         else _hud.Selection.To = e.Position;
@@ -161,6 +186,12 @@ public partial class Main : Node3D
         if (physical >= Key.Key1 && physical <= Key.Key9)
         {
             int g = (int)(physical - Key.Key0);
+            if (e.AltPressed)
+            {
+                if (_researchOpen) StartResearchFromList(g - 1);
+                else TrainFromSelectedBuilding(g - 1, e.ShiftPressed ? 5 : 1);
+                return;
+            }
             if (e.CtrlPressed)
             {
                 _groups[g] = new List<int>(_selected);
@@ -178,12 +209,39 @@ public partial class Main : Node3D
         {
             case Key.B:
                 _buildMode = !_buildMode;
+                _placeMode = false;
                 CancelBuildDrag();
                 _hud.Selection.Active = false;
                 break;
             case Key.Escape:
-                if (_buildMode) { _buildMode = false; CancelBuildDrag(); }
-                else { _selected.Clear(); _selectedGen.Clear(); }
+                if (_placeMode) { _placeMode = false; CancelBuildDrag(); }
+                else if (_buildMode) { _buildMode = false; CancelBuildDrag(); }
+                else if (_researchOpen) _researchOpen = false;
+                else { _selected.Clear(); _selectedGen.Clear(); _selectedBuilding = -1; }
+                break;
+            case Key.V:
+                _placeMode = !_placeMode;
+                _buildMode = false;
+                CancelBuildDrag();
+                break;
+            case Key.F1:
+                CyclePlaceType(-1);
+                break;
+            case Key.F2:
+                CyclePlaceType(1);
+                break;
+            case Key.F3:
+                _researchPage = Mathf.Max(0, _researchPage - 1);
+                break;
+            case Key.F4:
+                _researchPage++;
+                break;
+            case Key.G:
+                _researchOpen = !_researchOpen;
+                _researchPage = 0;
+                break;
+            case Key.X:
+                _sim.Enqueue(new AdvanceAgeCommand());
                 break;
             case Key.H:
                 _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.ManAtArms, Count = e.ShiftPressed ? 50 : 10 });
@@ -195,7 +253,7 @@ public partial class Main : Node3D
                 _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Peasant, Count = e.ShiftPressed ? 25 : 5 });
                 break;
             case Key.F8:
-                _sim.Enqueue(new AddResourcesCommand { Amount = 1000 });
+                _sim.Enqueue(new AddResourcesCommand { Amount = 1000, ResearchPoints = 1000 });
                 break;
             case Key.Tab:
                 SelectAllOfKind(UnitKind.Peasant, idleOnly: true);
@@ -252,6 +310,83 @@ public partial class Main : Node3D
             _selected.Add(best);
             _selectedGen.Add(_sim.Generation[best]);
         }
+        // Un clic sans unité dessous sélectionne le bâtiment visé (pour produire des unités).
+        if (click && best < 0)
+        {
+            int cell = CellUnderMouse(b);
+            _selectedBuilding = cell >= 0 ? _sim.Grid.BuildingAt[cell] : -1;
+        }
+        else _selectedBuilding = -1;
+    }
+
+    // ------------------------------------------------------------------ Bâtiments, production, recherche
+
+    private void CyclePlaceType(int step)
+    {
+        int n = _data.Buildings.Count;
+        for (int k = 0; k < n; k++)
+        {
+            _placeType = (_placeType + step + n) % n;
+            if (_data.Buildings[_placeType].Cost[0] != null) return; // on saute ce qui ne se construit pas (centre-ville)
+        }
+    }
+
+    private void PlaceTopLeft(Vector2 screenPos, out int x, out int y)
+    {
+        int cell = CellUnderMouse(screenPos);
+        int size = _data.Buildings[_placeType].SizeCells;
+        x = cell >= 0 ? _sim.Grid.CellX(cell) - size / 2 : -1;
+        y = cell >= 0 ? _sim.Grid.CellY(cell) - size / 2 : -1;
+    }
+
+    private void UpdatePlacePreview(Vector2 screenPos)
+    {
+        _buildCells.Clear();
+        PlaceTopLeft(screenPos, out int x0, out int y0);
+        int size = _data.Buildings[_placeType].SizeCells;
+        if (x0 >= 0)
+            for (int dy = 0; dy < size; dy++)
+            for (int dx = 0; dx < size; dx++)
+                if (_sim.Grid.InBounds(x0 + dx, y0 + dy)) _buildCells.Add(_sim.Grid.Index(x0 + dx, y0 + dy));
+        _world.SetGhost(_sim.Grid, _buildCells);
+    }
+
+    private void PlaceBuildingAt(Vector2 screenPos)
+    {
+        PlaceTopLeft(screenPos, out int x, out int y);
+        if (x < 0) return;
+        _sim.Enqueue(new PlaceBuildingCommand { BuildingType = _placeType, CellX = x, CellY = y });
+    }
+
+    private void TrainFromSelectedBuilding(int slot, int count)
+    {
+        if (_selectedBuilding < 0 || _selectedBuilding >= _sim.Buildings.Count) return;
+        Building b = _sim.Buildings[_selectedBuilding];
+        int[] produces = _data.Buildings[b.Type].Produces;
+        if (slot < 0 || slot >= produces.Length) return;
+        _sim.Enqueue(new TrainUnitsCommand { Building = _selectedBuilding, Kind = produces[slot], Count = count });
+    }
+
+    /// <summary>Recherches proposées : pas encore faites, âge atteint, prérequis faits ; triées par âge puis par ordre du fichier.</summary>
+    private void RefreshResearchList()
+    {
+        _researchList.Clear();
+        for (int age = 1; age <= _sim.Age; age++)
+            for (int t = 0; t < _data.Techs.Count; t++)
+            {
+                TechDef def = _data.Techs[t];
+                if (def.Age == age && _sim.TechState[t] == Simulation.TechNone && _sim.IsTechDone(def.RequiresIndex)) _researchList.Add(t);
+            }
+        int pages = Mathf.Max(1, (_researchList.Count + 8) / 9);
+        _researchPage = Mathf.Clamp(_researchPage, 0, pages - 1);
+    }
+
+    private void StartResearchFromList(int slot)
+    {
+        RefreshResearchList();
+        int k = _researchPage * 9 + slot;
+        if (slot < 0 || k >= _researchList.Count) return;
+        _sim.Enqueue(new StartResearchCommand { Tech = _researchList[k] });
     }
 
     /// <summary>
@@ -394,28 +529,82 @@ public partial class Main : Node3D
     private void UpdateHud()
     {
         int secondsToWave = Mathf.Max(0, _sim.TicksUntilNextWave / Simulation.TicksPerSecond);
-        string lastWave = _sim.Wave > 0 ? $"{_sim.LastWaveSize} ennemis par le {_sim.LastWaveSides}" : "aucune";
+        string lastWave = _sim.Wave > 0 ? Textes.T("hud_derniere_vague_detail", _sim.LastWaveSize, _sim.LastWaveSides) : Textes.T("hud_aucune");
         long[] res = _sim.Resources;
-        _hud.Info.Text =
-            $"Nourriture {res[0]}   Bois {res[1]}   Pierre {res[2]}   Or {res[3]}\n" +
-            $"Vague {_sim.Wave}  —  prochaine dans {secondsToWave} s   (taille des vagues : {_sim.WaveScalePercent} %)\n" +
-            $"Dernière vague : {lastWave}\n" +
-            $"Centre-ville : {_sim.CoreHp} / {_sim.CoreMaxHp} PV\n" +
-            $"Soldats : {_sim.PlayerUnitCount}   Ennemis : {_sim.HordeCount}   En approche : {_sim.PendingSpawnCount}\n" +
-            $"Ennemis tués : {_sim.Kills}   Points de recherche : {_sim.ResearchPoints}\n" +
-            $"Simulation : {_tickMs:0.0} ms par tick (budget 50 ms)   Affichage : {Engine.GetFramesPerSecond()} FPS\n" +
-            $"Tick {_sim.Tick}   Empreinte {_sim.StateHash:X16}\n" +
-            $"Mode : {(_buildMode ? "CONSTRUCTION (glisser pour tracer un mur, Échap pour sortir)" : "commandement")}   Sélection : {_selected.Count}";
-
-        _hud.Help.Text =
-            "Caméra : ZQSD / WASD ou flèches · molette = zoom · A/E (Q/E en QWERTY) = rotation\n" +
-            "Clic gauche + glisser = sélectionner · clic droit = déplacer · Ctrl+1..9 = créer un groupe · 1..9 = rappeler\n" +
-            "Clic droit sur un arbre, des baies, de la pierre ou de l'or avec des paysans = récolter · Tab = paysans inactifs\n" +
-            $"B = murs ({Simulation.WallWoodCost} bois/case) · H = homme d'armes (50 nourr., 20 or) · J = archer (30 nourr., 40 bois) · K = paysan (50 nourr.) · Maj = ×5\n" +
-            "N = vague suivante · Pg.Préc / Pg.Suiv = vagues ×2 / ÷2 · F8 = +1000 ressources · F9 = test 20 000 ennemis · Ctrl+R = recommencer";
-
-        _hud.Banner.Text = _sim.GameOver
-            ? $"Le centre-ville est tombé à la vague {_sim.Wave}.\n{_sim.Kills} ennemis tués. Appuie sur R pour recommencer."
+        string ageName = _sim.Age - 1 < _data.Ages.Length ? _data.Ages[_sim.Age - 1].Name : "";
+        string ageProgress = _sim.AgeRemainingTicks > 0 ? Textes.T("hud_age_en_cours", _sim.AgeRemainingTicks / Simulation.TicksPerSecond) : "";
+        string research = _sim.ActiveTech >= 0
+            ? Textes.T("hud_recherche_en_cours", _data.Techs[_sim.ActiveTech].Name, _sim.ResearchRemainingTicks / Simulation.TicksPerSecond)
             : "";
+        string mode = _placeMode
+            ? Textes.T("mode_batiment", _data.Buildings[_placeType].Name, Textes.Cout(_sim.BuildingCost(_placeType)))
+            : _buildMode ? Textes.T("mode_murs") : Textes.T("mode_commandement");
+
+        _hud.Info.Text =
+            Textes.T("hud_ressources", res[0], res[1], res[2], res[3], _sim.PopulationUsed, _sim.PopulationCap) + "\n" +
+            Textes.T("hud_age", ageName, ageProgress) + "\n" +
+            Textes.T("hud_vague", _sim.Wave, secondsToWave, _sim.WaveScalePercent) + "\n" +
+            Textes.T("hud_derniere_vague", lastWave) + "\n" +
+            Textes.T("hud_centre", _sim.CoreHp, _sim.CoreMaxHp) + "\n" +
+            Textes.T("hud_effectifs", _sim.PlayerUnitCount, _sim.HordeCount, _sim.PendingSpawnCount) + "\n" +
+            Textes.T("hud_recherche", _sim.Kills, _sim.ResearchPoints) + (research.Length > 0 ? "\n" + research : "") + "\n" +
+            Textes.T("hud_perf", _tickMs.ToString("0.0"), Engine.GetFramesPerSecond()) + "\n" +
+            Textes.T("hud_tick", _sim.Tick, _sim.StateHash.ToString("X16")) + "\n" +
+            Textes.T("hud_mode", mode, _selected.Count);
+
+        _hud.Help.Text = Textes.T("aide", Simulation.WallWoodCost);
+        _hud.Panel.Text = _researchOpen ? ResearchPanelText() : BuildingPanelText();
+        _hud.Event.Text = _sim.Tick - _sim.LastEventTick < 4 * Simulation.TicksPerSecond ? Textes.T(_sim.LastEventKey, _sim.LastEventArg) : "";
+        _hud.Banner.Text = _sim.GameOver ? Textes.T("fin_partie", _sim.Wave, _sim.Kills) : "";
+    }
+
+    private string BuildingPanelText()
+    {
+        if (_selectedBuilding < 0 || _selectedBuilding >= _sim.Buildings.Count) return "";
+        Building b = _sim.Buildings[_selectedBuilding];
+        if (!b.Alive) { _selectedBuilding = -1; return ""; }
+        BuildingType bt = _data.Buildings[b.Type];
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine(Textes.T("panneau_batiment", bt.Name, b.Level, b.Hp, b.MaxHp));
+        if (!b.Built)
+        {
+            sb.AppendLine(Textes.T("panneau_chantier", b.BuildRemainingTicks / Simulation.TicksPerSecond));
+            return sb.ToString();
+        }
+        if (b.Queue.Count == 0) sb.AppendLine(Textes.T("panneau_file_vide"));
+        else
+        {
+            var names = new List<string>();
+            foreach (int k in b.Queue) names.Add(UnitDefs.All[k].Name);
+            sb.AppendLine(Textes.T("panneau_file", string.Join(", ", names)));
+        }
+        for (int s = 0; s < bt.Produces.Length && s < 9; s++)
+        {
+            UnitDef def = UnitDefs.All[bt.Produces[s]];
+            if (_sim.IsUnitUnlocked(bt.Produces[s]))
+                sb.AppendLine(Textes.T("panneau_unite", s + 1, def.Name, Textes.Cout(def.Cost)));
+            else
+            {
+                string why = _sim.Age < def.Age ? Textes.T("age_requis", def.Age) : Textes.T("techno_requise", def.TechIndex >= 0 ? _data.Techs[def.TechIndex].Name : "");
+                sb.AppendLine(Textes.T("panneau_unite_verrouillee", def.Name, why));
+            }
+        }
+        return sb.ToString();
+    }
+
+    private string ResearchPanelText()
+    {
+        RefreshResearchList();
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine(Textes.T("panneau_recherches", _researchPage + 1));
+        if (_researchList.Count == 0) sb.AppendLine(Textes.T("panneau_aucune_tech"));
+        for (int s = 0; s < 9; s++)
+        {
+            int k = _researchPage * 9 + s;
+            if (k >= _researchList.Count) break;
+            TechDef t = _data.Techs[_researchList[k]];
+            sb.AppendLine(Textes.T("panneau_tech", s + 1, t.Age, t.Name, _sim.TechCost(t.Index), t.DurationTicks / Simulation.TicksPerSecond, t.Effect));
+        }
+        return sb.ToString();
     }
 }

@@ -12,6 +12,7 @@ public enum CellType : byte
     Tree = 5,    // bois
     Stone = 6,   // pierre
     Gold = 7,    // or
+    Building = 8, // bâtiment du joueur (voir Grid.BuildingAt)
 }
 
 /// <summary>Les quatre ressources du jeu, dans l'ordre des tableaux de ressources.</summary>
@@ -36,6 +37,7 @@ public sealed class Grid
     public readonly CellType[] Cells;
     public readonly int[] StructureHp;
     public readonly int[] Resource; // quantité restante dans une case de ressource
+    public readonly int[] BuildingAt; // index du bâtiment qui occupe la case, ou -1
 
     /// <summary>Incrémenté à chaque changement de mur (pour le rendu et les champs de flux).</summary>
     public int Version;
@@ -47,6 +49,8 @@ public sealed class Grid
         Cells = new CellType[width * height];
         StructureHp = new int[width * height];
         Resource = new int[width * height];
+        BuildingAt = new int[width * height];
+        for (int i = 0; i < BuildingAt.Length; i++) BuildingAt[i] = -1;
     }
 
     public static bool IsResourceType(CellType t) => t >= CellType.Berries && t <= CellType.Gold;
@@ -153,6 +157,9 @@ public sealed class FlowField
                 // La horde peut « traverser » un mur en le détruisant : coût proportionnel à sa solidité.
                 // Les unités du joueur montent sur leurs murs (escaliers, chemin de ronde).
                 return _forHorde ? 200 + _grid.StructureHp[index] / 5 : 20;
+            case CellType.Building:
+                // Les bâtiments bloquent le joueur ; la horde peut les démolir pour passer.
+                return _forHorde ? 400 : -1;
             default: return 0;
         }
     }
@@ -160,7 +167,7 @@ public sealed class FlowField
     private bool BlocksCorner(int index)
     {
         CellType t = _grid.Cells[index];
-        if (Grid.IsSolid(t)) return true;
+        if (Grid.IsSolid(t) || t == CellType.Building) return true;
         return _forHorde && (t == CellType.Wall || t == CellType.Core);
     }
 

@@ -26,7 +26,9 @@
       "population": 1,
       "special": "",
       "fort_contre": "Gobelins, en nombre",
-      "faible_contre": "Cavalerie, tout ennemi en armure"
+      "faible_contre": "Cavalerie, tout ennemi en armure",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "homme_d_armes",
@@ -53,7 +55,9 @@
       "population": 1,
       "special": "Unité de référence",
       "fort_contre": "Gobelins, orques isolés",
-      "faible_contre": "Archers, trolls"
+      "faible_contre": "Archers, trolls",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "lancier",
@@ -80,7 +84,9 @@
       "population": 1,
       "special": "x3 contre cavalerie et loups",
       "fort_contre": "Cavalerie légère, loups",
-      "faible_contre": "Archers, infanterie lourde"
+      "faible_contre": "Archers, infanterie lourde",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "pavoisier",
@@ -107,7 +113,9 @@
       "population": 1,
       "special": "-30 % de projectiles pour les unités derrière lui",
       "fort_contre": "Archers et projectiles",
-      "faible_contre": "Trolls, démons"
+      "faible_contre": "Trolls, démons",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "hallebardier",
@@ -134,7 +142,9 @@
       "population": 1,
       "special": "x2 contre trolls, cavalerie lourde et armure 4+",
       "fort_contre": "Trolls, orques en armure, cavalerie lourde",
-      "faible_contre": "Archers, gobelins rapides"
+      "faible_contre": "Archers, gobelins rapides",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "garde_royale",
@@ -161,7 +171,9 @@
       "population": 2,
       "special": "",
       "fort_contre": "Orques, chefs de guerre",
-      "faible_contre": "Feu des démons, masses de gobelins"
+      "faible_contre": "Feu des démons, masses de gobelins",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "epeiste_deux_mains",
@@ -188,7 +200,9 @@
       "population": 1,
       "special": "Frappe 2 cibles à la fois",
       "fort_contre": "Orques, infanterie en armure",
-      "faible_contre": "Archers, cavalerie"
+      "faible_contre": "Archers, cavalerie",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "berserker",
@@ -215,7 +229,9 @@
       "population": 1,
       "special": "Attaque 30 % plus vite sous 50 % de PV",
       "fort_contre": "Grosses cibles isolées, trolls",
-      "faible_contre": "Archers, piques"
+      "faible_contre": "Archers, piques",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "piquier",
@@ -242,7 +258,9 @@
       "population": 1,
       "special": "x4 contre les charges",
       "fort_contre": "Cavalerie légère, loups, charges",
-      "faible_contre": "Cavalerie lourde, archers"
+      "faible_contre": "Cavalerie lourde, archers",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "homme_d_armes_lourd",
@@ -269,7 +287,9 @@
       "population": 2,
       "special": "",
       "fort_contre": "Orques, archers",
-      "faible_contre": "Trolls, démons"
+      "faible_contre": "Trolls, démons",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "champion",
@@ -296,7 +316,9 @@
       "population": 5,
       "special": "Aura +15 %, cri de guerre ; unique",
       "fort_contre": "Chefs de guerre, démons",
-      "faible_contre": "Masses de gobelins"
+      "faible_contre": "Masses de gobelins",
+      "rayon_cases": 0.4,
+      "unique": true
     },
     {
       "id": "roi_guerrier",
@@ -323,7 +345,9 @@
       "population": 5,
       "special": "Aura +25 % dans 20 cases ; unique",
       "fort_contre": "Tout ce qui est proche de lui",
-      "faible_contre": "Visé en priorité ; en mode Roi, sa mort fait perdre"
+      "faible_contre": "Visé en priorité ; en mode Roi, sa mort fait perdre",
+      "rayon_cases": 0.4,
+      "unique": true
     },
     {
       "id": "frondeur",
@@ -350,7 +374,9 @@
       "population": 1,
       "special": "",
       "fort_contre": "Gobelins",
-      "faible_contre": "Loups, cavalerie, archers orques"
+      "faible_contre": "Loups, cavalerie, archers orques",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "archer",
@@ -377,7 +403,9 @@
       "population": 1,
       "special": "",
       "fort_contre": "Infanterie légère, gobelins",
-      "faible_contre": "Loups, cavalerie"
+      "faible_contre": "Loups, cavalerie",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "javelinier",
@@ -404,7 +432,9 @@
       "population": 1,
       "special": "x2 contre loups et cavalerie légère",
       "fort_contre": "Loups, cavalerie légère",
-      "faible_contre": "Archers (moins de portée)"
+      "faible_contre": "Archers (moins de portée)",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "archer_long",
@@ -431,7 +461,9 @@
       "population": 1,
       "special": "",
       "fort_contre": "Archers orques, tout ce qui approche",
-      "faible_contre": "Corps à corps, cavalerie"
+      "faible_contre": "Corps à corps, cavalerie",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "arbaletrier",
@@ -458,7 +490,9 @@
       "population": 1,
       "special": "Ignore 50 % de l'armure",
       "fort_contre": "Orques, trolls, cavalerie lourde",
-      "faible_contre": "Masses de gobelins, loups"
+      "faible_contre": "Masses de gobelins, loups",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "arbaletrier_pavois",
@@ -485,7 +519,9 @@
       "population": 1,
       "special": "Ignore 50 % de l'armure",
       "fort_contre": "Archers orques",
-      "faible_contre": "Cavalerie, trolls"
+      "faible_contre": "Cavalerie, trolls",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "archer_incendiaire",
@@ -512,7 +548,9 @@
       "population": 1,
       "special": "+3 dégâts de feu par seconde pendant 4 s",
       "fort_contre": "Masses de gobelins, béliers et échelles",
-      "faible_contre": "Démons (insensibles au feu), cavalerie"
+      "faible_contre": "Démons (insensibles au feu), cavalerie",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "tireur_elite",
@@ -539,7 +577,9 @@
       "population": 1,
       "special": "Vise les chefs de guerre en priorité",
       "fort_contre": "Chefs de guerre, archers orques",
-      "faible_contre": "Masses, corps à corps"
+      "faible_contre": "Masses, corps à corps",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "arquebusier",
@@ -566,7 +606,9 @@
       "population": 1,
       "special": "Ignore 75 % de l'armure",
       "fort_contre": "Trolls, démons, armures",
-      "faible_contre": "Loups, gobelins rapides"
+      "faible_contre": "Loups, gobelins rapides",
+      "rayon_cases": 0.4,
+      "unique": false
     },
     {
       "id": "eclaireur",
@@ -593,7 +635,9 @@
       "population": 1,
       "special": "Vision +5 cases",
       "fort_contre": "Archers isolés, gobelins",
-      "faible_contre": "Tout combat direct, piques"
+      "faible_contre": "Tout combat direct, piques",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "cavalier",
@@ -620,7 +664,9 @@
       "population": 2,
       "special": "Charge x2",
       "fort_contre": "Archers, gobelins",
-      "faible_contre": "Piques, lanciers"
+      "faible_contre": "Piques, lanciers",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "coursier",
@@ -647,7 +693,9 @@
       "population": 2,
       "special": "",
       "fort_contre": "Gobelins isolés, archers orques",
-      "faible_contre": "Orques, trolls"
+      "faible_contre": "Orques, trolls",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "lancier_monte",
@@ -674,7 +722,9 @@
       "population": 2,
       "special": "Charge x5 au premier impact",
       "fort_contre": "Trolls (à la charge), lignes d'orques",
-      "faible_contre": "Piques, combat prolongé"
+      "faible_contre": "Piques, combat prolongé",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "chevalier",
@@ -701,7 +751,9 @@
       "population": 2,
       "special": "Charge x2",
       "fort_contre": "Orques, archers",
-      "faible_contre": "Piques, hallebardiers"
+      "faible_contre": "Piques, hallebardiers",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "paladin",
@@ -728,7 +780,9 @@
       "population": 2,
       "special": "Soigne 5 PV/s dans 5 cases",
       "fort_contre": "Démons",
-      "faible_contre": "Archers en masse"
+      "faible_contre": "Archers en masse",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "archer_a_cheval",
@@ -755,7 +809,9 @@
       "population": 2,
       "special": "Tire en se déplaçant",
       "fort_contre": "Loups, gobelins, unités lentes",
-      "faible_contre": "Archers longs, arbalétriers"
+      "faible_contre": "Archers longs, arbalétriers",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "cavalerie_lourde",
@@ -782,7 +838,9 @@
       "population": 3,
       "special": "Insensible aux bonus des piques et lances",
       "fort_contre": "Piquiers, lanciers, infanterie",
-      "faible_contre": "Archers, arbalétriers"
+      "faible_contre": "Archers, arbalétriers",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "chevalier_ordre",
@@ -809,7 +867,9 @@
       "population": 3,
       "special": "Charge x3",
       "fort_contre": "Chefs de guerre, démons",
-      "faible_contre": "Arbalétriers, piques en formation"
+      "faible_contre": "Arbalétriers, piques en formation",
+      "rayon_cases": 0.6,
+      "unique": false
     },
     {
       "id": "elephant_de_guerre",
@@ -836,7 +896,9 @@
       "population": 5,
       "special": "Piétine (zone) ; prend x2 de dégâts de feu",
       "fort_contre": "Masses d'infanterie, gobelins",
-      "faible_contre": "Arbalétriers, feu"
+      "faible_contre": "Arbalétriers, feu",
+      "rayon_cases": 1.4,
+      "unique": false
     },
     {
       "id": "baliste",
@@ -863,7 +925,9 @@
       "population": 2,
       "special": "Traverse 3 ennemis",
       "fort_contre": "Trolls, chefs de guerre",
-      "faible_contre": "Masses, corps à corps"
+      "faible_contre": "Masses, corps à corps",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "mangonneau",
@@ -890,7 +954,9 @@
       "population": 2,
       "special": "Zone de 2 cases",
       "fort_contre": "Groupes de gobelins",
-      "faible_contre": "Cibles rapides"
+      "faible_contre": "Cibles rapides",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "catapulte",
@@ -917,7 +983,9 @@
       "population": 3,
       "special": "Zone de 3 cases",
       "fort_contre": "Groupes, béliers",
-      "faible_contre": "Loups, cibles rapides"
+      "faible_contre": "Loups, cibles rapides",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "trebuchet",
@@ -944,7 +1012,9 @@
       "population": 4,
       "special": "Zone de 3 cases ; portée minimale 6 ; fixe",
       "fort_contre": "Armées encore loin, engins ennemis",
-      "faible_contre": "Tout ce qui est proche"
+      "faible_contre": "Tout ce qui est proche",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "scorpion",
@@ -971,7 +1041,9 @@
       "population": 2,
       "special": "",
       "fort_contre": "Loups, cavalerie, cibles rapides",
-      "faible_contre": "Trolls, armures lourdes"
+      "faible_contre": "Trolls, armures lourdes",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "bombarde",
@@ -998,7 +1070,9 @@
       "population": 4,
       "special": "Zone de 4 cases ; portée minimale 4 ; fixe",
       "fort_contre": "Trolls, démons, groupes serrés",
-      "faible_contre": "Cibles rapides"
+      "faible_contre": "Cibles rapides",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "canon_leger",
@@ -1025,7 +1099,9 @@
       "population": 3,
       "special": "Zone de 2 cases",
       "fort_contre": "Groupes d'orques",
-      "faible_contre": "Trolls"
+      "faible_contre": "Trolls",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "chariot_de_guerre",
@@ -1052,7 +1128,9 @@
       "population": 4,
       "special": "Écrase en avançant (zone)",
       "fort_contre": "Masses d'infanterie, gobelins",
-      "faible_contre": "Démons (feu), trolls"
+      "faible_contre": "Démons (feu), trolls",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "tour_de_siege_mobile",
@@ -1079,7 +1157,9 @@
       "population": 6,
       "special": "Abrite 10 tireurs qui tirent depuis le sommet",
       "fort_contre": "Archers orques",
-      "faible_contre": "Feu des démons"
+      "faible_contre": "Feu des démons",
+      "rayon_cases": 1.4,
+      "unique": false
     },
     {
       "id": "ribaudequin",
@@ -1106,7 +1186,9 @@
       "population": 4,
       "special": "Rafale en cône (5 projectiles de 12)",
       "fort_contre": "Masses, gobelins, loups",
-      "faible_contre": "Trolls, armures lourdes"
+      "faible_contre": "Trolls, armures lourdes",
+      "rayon_cases": 0.9,
+      "unique": false
     },
     {
       "id": "grand_trebuchet_royal",
@@ -1133,7 +1215,9 @@
       "population": 10,
       "special": "Zone de 5 cases ; portée sur toute la carte, minimale 20 ; unique",
       "fort_contre": "Boss, groupes lointains",
-      "faible_contre": "Rien de proche"
+      "faible_contre": "Rien de proche",
+      "rayon_cases": 1.4,
+      "unique": true
     },
     {
       "id": "paysan",
@@ -1160,7 +1244,9 @@
       "population": 1,
       "special": "Récolte 1 ressource par seconde",
       "fort_contre": "",
-      "faible_contre": ""
+      "faible_contre": "",
+      "rayon_cases": 0.35,
+      "unique": false
     },
     {
       "id": "caravane",
@@ -1187,7 +1273,9 @@
       "population": 1,
       "special": "Transporte 300 ressources",
       "fort_contre": "",
-      "faible_contre": ""
+      "faible_contre": "",
+      "rayon_cases": 0.35,
+      "unique": false
     },
     {
       "id": "ingenieur",
@@ -1214,7 +1302,9 @@
       "population": 1,
       "special": "Répare 15 PV par seconde",
       "fort_contre": "",
-      "faible_contre": ""
+      "faible_contre": "",
+      "rayon_cases": 0.35,
+      "unique": false
     },
     {
       "id": "medecin",
@@ -1241,7 +1331,9 @@
       "population": 1,
       "special": "Soigne 6 PV/s dans 4 cases",
       "fort_contre": "",
-      "faible_contre": ""
+      "faible_contre": "",
+      "rayon_cases": 0.35,
+      "unique": false
     },
     {
       "id": "officier",
@@ -1268,7 +1360,9 @@
       "population": 1,
       "special": "Aura +10 % dans 8 cases",
       "fort_contre": "",
-      "faible_contre": ""
+      "faible_contre": "",
+      "rayon_cases": 0.35,
+      "unique": false
     },
     {
       "id": "espion",
@@ -1295,7 +1389,9 @@
       "population": 1,
       "special": "Invisible pour les ennemis à distance ; révèle les prochaines vagues",
       "fort_contre": "",
-      "faible_contre": ""
+      "faible_contre": "",
+      "rayon_cases": 0.35,
+      "unique": false
     }
   ]
 }

@@ -49,6 +49,8 @@ public partial class UnitRenderer : Node3D
         _layers[(int)UnitKind.Orc] = CreateLayer(new BoxMesh { Size = new Vector3(1.0f, 1.2f, 1.0f) }, black, 0.6f, false);
         _layers[(int)UnitKind.Troll] = CreateLayer(new BoxMesh { Size = new Vector3(2.4f, 3.2f, 2.4f) }, new Color(0.05f, 0.05f, 0.05f), 1.6f, false);
         _layers[(int)UnitKind.Peasant] = CreateLayer(new CylinderMesh { TopRadius = 0.25f, BottomRadius = 0.32f, Height = 0.9f, RadialSegments = 6, Rings = 1 }, new Color(0.86f, 0.74f, 0.48f), 0.45f, false);
+        // Tous les autres types (chargés depuis data/) : une forme simple par catégorie, à la taille de l'unité.
+        for (int k = 6; k < UnitDefs.Count; k++) _layers[k] = CreateDefaultLayer(UnitDefs.All[k]);
         _selection = CreateLayer(new CylinderMesh { TopRadius = 0.55f, BottomRadius = 0.55f, Height = 0.04f, RadialSegments = 12, Rings = 1 }, new Color(0.45f, 1f, 0.35f), 0.03f, true);
 
         _arrowMesh = new ImmediateMesh();
@@ -58,6 +60,26 @@ public partial class UnitRenderer : Node3D
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
         };
         AddChild(new MeshInstance3D { Mesh = _arrowMesh, MaterialOverride = arrowMaterial, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+    }
+
+    private Layer CreateDefaultLayer(UnitDef def)
+    {
+        float r = Mathf.Max(0.25f, def.RadiusMm / 1000f);
+        switch (def.Category)
+        {
+            case "infanterie":
+                return CreateLayer(new BoxMesh { Size = new Vector3(r * 1.7f, 1.0f, r * 1.25f) }, new Color(0.18f, 0.43f, 0.84f), 0.5f, false);
+            case "tireurs":
+                return CreateLayer(new CylinderMesh { TopRadius = 0f, BottomRadius = r, Height = 1.2f, RadialSegments = 4, Rings = 1 }, new Color(0.36f, 0.56f, 0.94f), 0.6f, false);
+            case "cavalerie":
+                return CreateLayer(new CylinderMesh { TopRadius = 0f, BottomRadius = r * 1.2f, Height = 1.6f, RadialSegments = 4, Rings = 1 }, new Color(0.12f, 0.3f, 0.7f), 0.8f, false);
+            case "siege":
+                return CreateLayer(new BoxMesh { Size = new Vector3(r * 2f, r * 1.4f, r * 2.4f) }, new Color(0.45f, 0.32f, 0.2f), r * 0.7f, false);
+            case "soutien":
+                return CreateLayer(new CylinderMesh { TopRadius = r * 0.7f, BottomRadius = r, Height = 0.9f, RadialSegments = 6, Rings = 1 }, new Color(0.86f, 0.74f, 0.48f), 0.45f, false);
+            default: // la horde : noire, à sa taille
+                return CreateLayer(new BoxMesh { Size = new Vector3(r * 2f, r * 2.6f, r * 2f) }, new Color(0.06f, 0.06f, 0.07f), r * 1.3f, false);
+        }
     }
 
     private Layer CreateLayer(PrimitiveMesh mesh, Color color, float height, bool unshaded)
