@@ -52,5 +52,5 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 
 Fichiers JSON tirés du doc de conception, pas encore lus par le code :
 `units.json` (48 unités), `enemies.json` (10 ennemis), `techs.json` (205 technologies, choix exclusifs reliés),
-`research.json`, `waves.json`, `buildings.json` et `ages.json` (champs `null` à compléter depuis le doc).
+`research.json`, `waves.json`, `buildings.json` (bâtiments, fortifications, aménagements, règles) et `ages.json` (coûts de passage).
 Prochaine étape : un chargeur dans `src/Sim` (sans Godot, valeurs converties en entiers : mm, ticks) qui remplace `UnitDefs`.

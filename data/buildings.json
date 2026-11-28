@@ -1,30 +1,112 @@
 {
-  "_note": "Liste des bâtiments référencés par les unités et les technologies. PV, coûts, temps et tailles restent à reporter depuis le doc (onglet Unités et bâtiments) : null = à remplir.",
+  "_note": "Onglet Unités et bâtiments du doc. cout/temps/pv null = non chiffré dans le doc (bâtiments d'économie : entre 80 et 300 ressources selon l'âge). Valeurs indicatives.",
+  "regles": {
+    "acceleration_par_paysan_pourcent": 60,
+    "paysans_max_par_chantier": 8,
+    "reparation_cout_pourcent_du_prix": 50,
+    "degats_feu_structures_bois_pourcent": 150,
+    "amelioration_paie_la_difference": true,
+    "bonus_portee_hauteur_cases": 2,
+    "bonus_portee_murs_hauts_pourcent": 20,
+    "charge_distance_min_cases": 5,
+    "armure_reduction_par_point_pourcent": 8,
+    "armure_reduction_max_pourcent": 80
+  },
   "batiments": [
     {
-      "id": "archerie",
-      "forme": [
-        "frondeur",
-        "archer",
-        "javelinier",
-        "archer_long",
-        "arbaletrier",
-        "arbaletrier_pavois",
-        "archer_incendiaire",
-        "tireur_elite"
-      ],
-      "technologie": "archerie",
-      "nom": "Archerie",
+      "id": "centre_ville",
+      "nom": "Centre-ville",
       "age": 1,
-      "effet": "Débloque l'Archer, distance",
-      "pv": null,
       "cout": null,
       "temps_construction_s": null,
-      "taille_cases": null
+      "pv": 5000,
+      "forme_unites": [
+        "paysan",
+        "roi_guerrier"
+      ],
+      "technologie": null,
+      "role": "Au départ ; loge 10 habitants, 4 emplacements ; passage d'âge ; cible prioritaire des vagues"
+    },
+    {
+      "id": "maison",
+      "nom": "Maison",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 30,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 15,
+      "pv": 200,
+      "forme_unites": [],
+      "technologie": null,
+      "role": "+10 de population (+20 en pierre à l'âge IV, +40 à l'âge VII)"
+    },
+    {
+      "id": "camp_de_bucherons",
+      "nom": "Camp de bûcherons",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 50,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": 400,
+      "forme_unites": [],
+      "technologie": null,
+      "role": "Point de dépôt du bois"
+    },
+    {
+      "id": "ferme",
+      "nom": "Ferme",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 60,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": 300,
+      "forme_unites": [],
+      "technologie": null,
+      "role": "Nourriture"
+    },
+    {
+      "id": "marche",
+      "nom": "Marché",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 150,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 45,
+      "pv": 1000,
+      "forme_unites": [
+        "caravane",
+        "espion"
+      ],
+      "technologie": "marche",
+      "role": "Échanges et caravanes"
     },
     {
       "id": "caserne",
-      "forme": [
+      "nom": "Caserne",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 150,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 40,
+      "pv": 1200,
+      "forme_unites": [
         "milicien",
         "homme_d_armes",
         "lancier",
@@ -37,174 +119,46 @@
         "homme_d_armes_lourd"
       ],
       "technologie": "caserne",
-      "nom": "Caserne",
-      "age": 1,
-      "effet": "Débloque le Milicien et l'Homme d'armes, corps à corps",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "role": "Infanterie"
     },
     {
-      "id": "centre_ville",
-      "forme": [
-        "roi_guerrier",
-        "paysan"
+      "id": "archerie",
+      "nom": "Archerie",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 175,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 40,
+      "pv": 1200,
+      "forme_unites": [
+        "frondeur",
+        "archer",
+        "javelinier",
+        "archer_long",
+        "arbaletrier",
+        "arbaletrier_pavois",
+        "archer_incendiaire",
+        "tireur_elite"
       ],
-      "technologie": null,
-      "nom": "Centre-ville",
-      "age": 1,
-      "effet": "Cœur de la base : sa destruction élimine le joueur",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "ferme",
-      "forme": [],
-      "technologie": null,
-      "nom": "Ferme",
-      "age": 1,
-      "effet": "Produit de la nourriture",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "grenier",
-      "forme": [],
-      "technologie": "grenier",
-      "nom": "Grenier",
-      "age": 1,
-      "effet": "Augmente la capacité de stockage",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "maison",
-      "forme": [],
-      "technologie": null,
-      "nom": "Maison",
-      "age": 1,
-      "effet": "+5 population (seule limite de population)",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "marche",
-      "forme": [
-        "caravane",
-        "espion"
-      ],
-      "technologie": "marche",
-      "nom": "Marché",
-      "age": 1,
-      "effet": "Échanges de ressources avec les autres joueurs",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "mur",
-      "forme": [],
-      "technologie": null,
-      "nom": "Mur",
-      "age": 1,
-      "effet": "Bloque la horde ; 20 bois par case dans le prototype",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "palissade",
-      "forme": [],
-      "technologie": "palissade",
-      "nom": "Palissade",
-      "age": 1,
-      "effet": "Murs et portes en bois, verrouillables",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "pieux",
-      "forme": [],
-      "technologie": "pieux",
-      "nom": "Pieux",
-      "age": 1,
-      "effet": "Ralentissent et blessent les ennemis",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "routes",
-      "forme": [],
-      "technologie": "routes",
-      "nom": "Routes",
-      "age": 1,
-      "effet": "Caravanes et unités 30 % plus rapides dessus",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "tour_de_guet",
-      "forme": [],
-      "technologie": "tour_de_guet",
-      "nom": "Tour de guet",
-      "age": 1,
-      "effet": "Tour à 2 emplacements, révèle la zone autour",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "atelier_de_siege",
-      "forme": [
-        "baliste",
-        "mangonneau",
-        "catapulte",
-        "trebuchet",
-        "scorpion",
-        "ingenieur"
-      ],
-      "technologie": "atelier_de_siege",
-      "nom": "Atelier de siège",
-      "age": 2,
-      "effet": "Débloque la Baliste",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "comptoir",
-      "forme": [],
-      "technologie": "comptoir",
-      "nom": "Comptoir",
-      "age": 2,
-      "effet": "Petit marché à construire près d'un allié",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "technologie": "archerie",
+      "role": "Tireurs (sauf l'arquebusier)"
     },
     {
       "id": "ecurie",
-      "forme": [
+      "nom": "Écurie",
+      "age": 2,
+      "cout": {
+        "nourriture": 0,
+        "bois": 150,
+        "pierre": 0,
+        "or": 50
+      },
+      "temps_construction_s": 45,
+      "pv": 1200,
+      "forme_unites": [
         "eclaireur",
         "cavalier",
         "coursier",
@@ -216,408 +170,99 @@
         "elephant_de_guerre"
       ],
       "technologie": "ecurie",
-      "nom": "Écurie",
+      "role": "Cavalerie"
+    },
+    {
+      "id": "atelier_de_siege",
+      "nom": "Atelier de siège",
       "age": 2,
-      "effet": "Débloque le Cavalier, rapide",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "mine_de_pierre",
-      "forme": [],
-      "technologie": "mine_de_pierre",
-      "nom": "Mine de pierre",
-      "age": 2,
-      "effet": "Point de dépôt près des carrières",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "moulin",
-      "forme": [],
-      "technologie": "moulin",
-      "nom": "Moulin",
-      "age": 2,
-      "effet": "+15 % de nourriture des fermes proches",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "entrepot",
-      "forme": [],
-      "technologie": "entrepot",
-      "nom": "Entrepôt",
-      "age": 3,
-      "effet": "Point de dépôt avancé pour toutes les ressources",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "guilde_des_marchands",
-      "forme": [],
-      "technologie": "guilde_des_marchands",
-      "nom": "Guilde des marchands",
-      "age": 3,
-      "effet": "-10 % de frais au marché",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "infirmerie",
-      "forme": [],
-      "technologie": "infirmerie",
-      "nom": "Infirmerie",
-      "age": 3,
-      "effet": "Soigne les unités au repos",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "jachere",
-      "forme": [],
-      "technologie": "jachere",
-      "nom": "Jachère",
-      "age": 3,
-      "effet": "Les sols des fermes se régénèrent 2 fois plus vite",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "mine_profonde",
-      "forme": [],
-      "technologie": "mine_profonde",
-      "nom": "Mine profonde",
-      "age": 3,
-      "effet": "Débloque l'extraction d'or",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "relais",
-      "forme": [],
-      "technologie": "relais",
-      "nom": "Relais",
-      "age": 3,
-      "effet": "Les caravanes qui passent à côté accélèrent",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "tours_de_pierre",
-      "forme": [],
-      "technologie": "tours_de_pierre",
-      "nom": "Tours de pierre",
-      "age": 3,
-      "effet": "Tours solides à 4 emplacements",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "douves",
-      "forme": [],
-      "technologie": "douves",
-      "nom": "Douves",
-      "age": 4,
-      "effet": "Fossé d'eau infranchissable sans pont",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "foires",
-      "forme": [],
-      "technologie": "foires",
-      "nom": "Foires",
-      "age": 4,
-      "effet": "Rapportent de l'or après chaque vague",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "cout": {
+        "nourriture": 0,
+        "bois": 200,
+        "pierre": 50,
+        "or": 0
+      },
+      "temps_construction_s": 50,
+      "pv": 1500,
+      "forme_unites": [
+        "baliste",
+        "mangonneau",
+        "catapulte",
+        "trebuchet",
+        "scorpion",
+        "ingenieur"
+      ],
+      "technologie": "atelier_de_siege",
+      "role": "Engins légers, ingénieurs"
     },
     {
       "id": "hospitaliers",
-      "forme": [
+      "nom": "Hospitaliers",
+      "age": 4,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 150,
+        "or": 100
+      },
+      "temps_construction_s": 60,
+      "pv": 1500,
+      "forme_unites": [
         "medecin"
       ],
       "technologie": "hospitaliers",
-      "nom": "Hospitaliers",
-      "age": 4,
-      "effet": "Débloque le Médecin, qui soigne les unités proches",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "mercenaires",
-      "forme": [],
-      "technologie": "mercenaires",
-      "nom": "Mercenaires",
-      "age": 4,
-      "effet": "Acheter des unités avec de l'or, sans temps de formation",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "pisciculture",
-      "forme": [],
-      "technologie": "pisciculture",
-      "nom": "Pisciculture",
-      "age": 4,
-      "effet": "Débloque le Vivier : poissons qui se renouvellent",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "scie_hydraulique",
-      "forme": [],
-      "technologie": "scie_hydraulique",
-      "nom": "Scie hydraulique",
-      "age": 4,
-      "effet": "+20 % de bois",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "role": "Médecins ; soigne aussi les unités à proximité"
     },
     {
       "id": "academie_militaire",
-      "forme": [
+      "nom": "Académie militaire",
+      "age": 5,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 300,
+        "or": 200
+      },
+      "temps_construction_s": 90,
+      "pv": 2000,
+      "forme_unites": [
         "champion",
         "officier"
       ],
       "technologie": "academie_militaire",
-      "nom": "Académie militaire",
-      "age": 5,
-      "effet": "Débloque l'Officier : +10 % aux unités proches",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "donjon",
-      "forme": [],
-      "technologie": "donjon",
-      "nom": "Donjon",
-      "age": 5,
-      "effet": "Dernier refuge, très solide, protège le centre-ville",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "entrepots_partages",
-      "forme": [],
-      "technologie": "entrepots_partages",
-      "nom": "Entrepôts partagés",
-      "age": 5,
-      "effet": "Un stock commun avec un allié",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "fonderie",
-      "forme": [],
-      "technologie": "fonderie",
-      "nom": "Fonderie",
-      "age": 5,
-      "effet": "-15 % sur le coût des améliorations",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "guilde_d_artisans",
-      "forme": [],
-      "technologie": "guilde_d_artisans",
-      "nom": "Guilde d'artisans",
-      "age": 5,
-      "effet": "Paysans 25 % plus rapides pour construire",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "repeuplement_du_gibier",
-      "forme": [],
-      "technologie": "repeuplement_du_gibier",
-      "nom": "Repeuplement du gibier",
-      "age": 5,
-      "effet": "Débloque la Maison du garde forestier : le gibier revient",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "banque_royale",
-      "forme": [],
-      "technologie": "banque_royale",
-      "nom": "Banque royale",
-      "age": 6,
-      "effet": "Stock d'or illimité, protégé des pertes",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "carriere_profonde",
-      "forme": [],
-      "technologie": "carriere_profonde",
-      "nom": "Carrière profonde",
-      "age": 6,
-      "effet": "+30 % de pierre",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "elevage",
-      "forme": [],
-      "technologie": "elevage",
-      "nom": "Élevage",
-      "age": 6,
-      "effet": "Nourriture continue, sans épuisement",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "mines_explosives",
-      "forme": [],
-      "technologie": "mines_explosives",
-      "nom": "Mines explosives",
-      "age": 6,
-      "effet": "Pièges qui explosent au passage des ennemis",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "ponts_levis",
-      "forme": [],
-      "technologie": "ponts_levis",
-      "nom": "Ponts-levis",
-      "age": 6,
-      "effet": "Franchir ses douves et les couper à volonté",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "sylviculture",
-      "forme": [],
-      "technologie": "sylviculture",
-      "nom": "Sylviculture",
-      "age": 6,
-      "effet": "Débloque la Pépinière : replante les forêts coupées",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "aqueduc",
-      "forme": [],
-      "technologie": "aqueduc",
-      "nom": "Aqueduc",
-      "age": 7,
-      "effet": "+30 % de population maximale",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "archives_royales",
-      "forme": [],
-      "technologie": "archives_royales",
-      "nom": "Archives royales",
-      "age": 7,
-      "effet": "Les options non choisies coûtent x2 au lieu de x5",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "bourse",
-      "forme": [],
-      "technologie": "bourse",
-      "nom": "Bourse",
-      "age": 7,
-      "effet": "Prix qui varient : acheter bas, revendre haut",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "manufacture",
-      "forme": [],
-      "technologie": "manufacture",
-      "nom": "Manufacture",
-      "age": 7,
-      "effet": "Production automatique lente de toutes les ressources",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "role": "Officiers, champions"
     },
     {
       "id": "ordre_de_chevalerie",
-      "forme": [
+      "nom": "Ordre de chevalerie",
+      "age": 7,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 400,
+        "or": 300
+      },
+      "temps_construction_s": 120,
+      "pv": 2500,
+      "forme_unites": [
         "chevalier_ordre"
       ],
       "technologie": "ordre_de_chevalerie",
-      "nom": "Ordre de chevalerie",
-      "age": 7,
-      "effet": "Chevaliers 30 % moins chers et plus rapides à former",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "role": "Chevaliers de l'Ordre ; chevaliers moins chers"
     },
     {
       "id": "arsenal",
-      "forme": [
+      "nom": "Arsenal",
+      "age": 8,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 400,
+        "or": 400
+      },
+      "temps_construction_s": 120,
+      "pv": 3000,
+      "forme_unites": [
         "arquebusier",
         "bombarde",
         "canon_leger",
@@ -627,205 +272,641 @@
         "grand_trebuchet_royal"
       ],
       "technologie": "arsenal",
-      "nom": "Arsenal",
-      "age": 8,
-      "effet": "-30 % sur le coût des engins de siège",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "forge_imperiale",
-      "forme": [],
-      "technologie": "forge_imperiale",
-      "nom": "Forge impériale",
-      "age": 8,
-      "effet": "+20 % de dégâts pour toutes les unités",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "messagers_royaux",
-      "forme": [],
-      "technologie": "messagers_royaux",
-      "nom": "Messagers royaux",
-      "age": 8,
-      "effet": "Échanges 3 fois plus rapides",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "mines_d_or_imperiales",
-      "forme": [],
-      "technologie": "mines_d_or_imperiales",
-      "nom": "Mines d'or impériales",
-      "age": 8,
-      "effet": "+40 % d'or",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "murailles_imperiales",
-      "forme": [],
-      "technologie": "murailles_imperiales",
-      "nom": "Murailles impériales",
-      "age": 8,
-      "effet": "Mur géant avec emplacements intégrés",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "tours_ferrees",
-      "forme": [],
-      "technologie": "tours_ferrees",
-      "nom": "Tours ferrées",
-      "age": 8,
-      "effet": "Tours renforcées de fer, 2 fois plus solides",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "ambassade_universelle",
-      "forme": [],
-      "technologie": "ambassade_universelle",
-      "nom": "Ambassade universelle",
-      "age": 9,
-      "effet": "Partager une technologie avec tous ses alliés",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "casemates",
-      "forme": [],
-      "technologie": "casemates",
-      "nom": "Casemates",
-      "age": 9,
-      "effet": "Abris qui réduisent de 30 % les dégâts sur les unités postées",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
-    },
-    {
-      "id": "citadelle",
-      "forme": [],
-      "technologie": "citadelle",
-      "nom": "Citadelle",
-      "age": 9,
-      "effet": "Centre-ville fortifié à 8 emplacements",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "role": "Poudre noire, grands engins ; engins 30 % moins chers"
     },
     {
       "id": "grande_bibliotheque",
-      "forme": [],
-      "technologie": "grande_bibliotheque",
       "nom": "Grande bibliothèque",
       "age": 9,
-      "effet": "Recherche 30 % plus rapide",
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 500,
+        "or": 400
+      },
+      "temps_construction_s": 180,
+      "pv": 3000,
+      "forme_unites": [],
+      "technologie": "grande_bibliotheque",
+      "role": "Recherche +30 %"
+    },
+    {
+      "id": "merveille",
+      "nom": "Merveille",
+      "age": 10,
+      "cout": {
+        "nourriture": 0,
+        "bois": 2000,
+        "pierre": 3000,
+        "or": 3000
+      },
+      "temps_construction_s": 600,
+      "pv": 20000,
+      "forme_unites": [],
+      "technologie": null,
+      "role": "Unique par joueur"
+    },
+    {
+      "id": "mine_de_pierre",
+      "nom": "Mine de pierre",
+      "age": 2,
+      "cout": {
+        "nourriture": 0,
+        "bois": 60,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": 400,
+      "forme_unites": [],
+      "technologie": "mine_de_pierre",
+      "role": "Point de dépôt de la pierre"
+    },
+    {
+      "id": "cabane_de_cueilleur",
+      "nom": "Cabane de cueilleur",
+      "age": 1,
       "cout": null,
       "temps_construction_s": null,
-      "taille_cases": null
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "cueillette",
+      "role": "Nourriture des buissons, sans ferme"
+    },
+    {
+      "id": "cabane_de_chasseur",
+      "nom": "Cabane de chasseur",
+      "age": 1,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "chasse",
+      "role": "Nourriture du gibier"
+    },
+    {
+      "id": "grenier",
+      "nom": "Grenier",
+      "age": 1,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "grenier",
+      "role": "Stockage"
+    },
+    {
+      "id": "moulin",
+      "nom": "Moulin",
+      "age": 2,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "moulin",
+      "role": "+15 % de nourriture des fermes proches"
+    },
+    {
+      "id": "mine_profonde",
+      "nom": "Mine profonde",
+      "age": 3,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "mine_profonde",
+      "role": "Extraction d'or"
+    },
+    {
+      "id": "entrepot",
+      "nom": "Entrepôt",
+      "age": 3,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "entrepot",
+      "role": "Dépôt avancé pour toutes les ressources"
+    },
+    {
+      "id": "scierie_hydraulique",
+      "nom": "Scierie hydraulique",
+      "age": 4,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "scie_hydraulique",
+      "role": "+20 % de bois, au bord d'une rivière"
+    },
+    {
+      "id": "vivier",
+      "nom": "Vivier",
+      "age": 4,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "pisciculture",
+      "role": "Poissons qui se renouvellent dans les rivières"
+    },
+    {
+      "id": "maison_garde_forestier",
+      "nom": "Maison du garde forestier",
+      "age": 5,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "repeuplement_du_gibier",
+      "role": "Le gibier revient dans les forêts proches"
+    },
+    {
+      "id": "fonderie",
+      "nom": "Fonderie",
+      "age": 5,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "fonderie",
+      "role": "Améliorations moins chères"
+    },
+    {
+      "id": "pepiniere",
+      "nom": "Pépinière",
+      "age": 6,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "sylviculture",
+      "role": "Replante les arbres là où la forêt a été coupée"
+    },
+    {
+      "id": "elevage",
+      "nom": "Élevage",
+      "age": 6,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "elevage",
+      "role": "Nourriture continue, sans épuisement"
+    },
+    {
+      "id": "manufacture",
+      "nom": "Manufacture",
+      "age": 7,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "manufacture",
+      "role": "Production automatique lente"
+    },
+    {
+      "id": "aqueduc",
+      "nom": "Aqueduc",
+      "age": 7,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "aqueduc",
+      "role": "+30 % de population maximale"
     },
     {
       "id": "halles",
-      "forme": [],
-      "technologie": "halles",
       "nom": "Halles",
       "age": 9,
-      "effet": "Convertit une ressource en une autre, avec une perte",
-      "pv": null,
       "cout": null,
       "temps_construction_s": null,
-      "taille_cases": null
+      "pv": null,
+      "forme_unites": [],
+      "technologie": "halles",
+      "role": "Convertit une ressource en une autre"
     },
     {
-      "id": "reboisement_royal",
-      "forme": [],
+      "id": "bois_royal",
+      "nom": "Bois royal",
+      "age": 9,
+      "cout": null,
+      "temps_construction_s": null,
+      "pv": null,
+      "forme_unites": [],
       "technologie": "reboisement_royal",
-      "nom": "Reboisement royal",
+      "role": "Fait pousser une forêt n'importe où : ressource et obstacle défensif"
+    }
+  ],
+  "fortifications": [
+    {
+      "id": "palissade",
+      "nom": "Palissade (segment)",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 20,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 10,
+      "pv": 400,
+      "armure_melee": 1,
+      "armure_distance": 6,
+      "emplacements": 0,
+      "grands_emplacements": 0,
+      "special": "Bois : brûle"
+    },
+    {
+      "id": "porte_bois",
+      "nom": "Porte en bois",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 60,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 25,
+      "pv": 600,
+      "armure_melee": 1,
+      "armure_distance": 6,
+      "emplacements": 0,
+      "grands_emplacements": 0,
+      "special": "Verrouillable"
+    },
+    {
+      "id": "barricade",
+      "nom": "Barricade",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 10,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 3,
+      "pv": 150,
+      "armure_melee": 0,
+      "armure_distance": 4,
+      "emplacements": 0,
+      "grands_emplacements": 0,
+      "special": "Provisoire, disparaît après la vague"
+    },
+    {
+      "id": "tour_de_guet",
+      "nom": "Tour de guet",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 80,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 30,
+      "pv": 600,
+      "armure_melee": 1,
+      "armure_distance": 6,
+      "emplacements": 2,
+      "grands_emplacements": 0,
+      "special": "Révèle la zone autour"
+    },
+    {
+      "id": "mur_pierre",
+      "nom": "Mur de pierre (segment)",
+      "age": 2,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 30,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": 1500,
+      "armure_melee": 4,
+      "armure_distance": 10,
+      "emplacements": 1,
+      "grands_emplacements": 0,
+      "special": "Amélioration d'une palissade : on paie la différence"
+    },
+    {
+      "id": "porte_pierre",
+      "nom": "Porte de pierre",
+      "age": 2,
+      "cout": {
+        "nourriture": 0,
+        "bois": 40,
+        "pierre": 100,
+        "or": 0
+      },
+      "temps_construction_s": 40,
+      "pv": 2500,
+      "armure_melee": 4,
+      "armure_distance": 10,
+      "emplacements": 0,
+      "grands_emplacements": 0,
+      "special": "Verrouillable"
+    },
+    {
+      "id": "tour_pierre",
+      "nom": "Tour de pierre",
+      "age": 3,
+      "cout": {
+        "nourriture": 0,
+        "bois": 50,
+        "pierre": 200,
+        "or": 0
+      },
+      "temps_construction_s": 60,
+      "pv": 2500,
+      "armure_melee": 4,
+      "armure_distance": 10,
+      "emplacements": 4,
+      "grands_emplacements": 0,
+      "special": ""
+    },
+    {
+      "id": "tour_sur_mur",
+      "nom": "Tour sur le mur",
+      "age": 3,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 150,
+        "or": 0
+      },
+      "temps_construction_s": 45,
+      "pv": 2000,
+      "armure_melee": 4,
+      "armure_distance": 10,
+      "emplacements": 3,
+      "grands_emplacements": 1,
+      "special": "Posée sur un segment de mur"
+    },
+    {
+      "id": "herse",
+      "nom": "Herse",
+      "age": 4,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 0,
+        "or": 50
+      },
+      "temps_construction_s": 15,
+      "pv": 1000,
+      "armure_melee": null,
+      "armure_distance": null,
+      "emplacements": 0,
+      "grands_emplacements": 0,
+      "special": "Ajoutée à une porte (+1 000 PV)"
+    },
+    {
+      "id": "donjon",
+      "nom": "Donjon",
+      "age": 5,
+      "cout": {
+        "nourriture": 0,
+        "bois": 500,
+        "pierre": 1500,
+        "or": 300
+      },
+      "temps_construction_s": 240,
+      "pv": 15000,
+      "armure_melee": 6,
+      "armure_distance": 10,
+      "emplacements": 8,
+      "grands_emplacements": 0,
+      "special": "Dernier refuge"
+    },
+    {
+      "id": "pont_levis",
+      "nom": "Pont-levis",
+      "age": 6,
+      "cout": {
+        "nourriture": 0,
+        "bois": 150,
+        "pierre": 50,
+        "or": 0
+      },
+      "temps_construction_s": 45,
+      "pv": 1200,
+      "armure_melee": 2,
+      "armure_distance": 8,
+      "emplacements": 0,
+      "grands_emplacements": 0,
+      "special": "Se relève en 3 s"
+    },
+    {
+      "id": "barbacane",
+      "nom": "Barbacane",
+      "age": 6,
+      "cout": {
+        "nourriture": 0,
+        "bois": 100,
+        "pierre": 400,
+        "or": 0
+      },
+      "temps_construction_s": 90,
+      "pv": 5000,
+      "armure_melee": 5,
+      "armure_distance": 10,
+      "emplacements": 4,
+      "grands_emplacements": 0,
+      "special": "Porte avancée devant une porte"
+    },
+    {
+      "id": "muraille_imperiale",
+      "nom": "Muraille impériale (segment)",
+      "age": 8,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 80,
+        "or": 10
+      },
+      "temps_construction_s": 40,
+      "pv": 5000,
+      "armure_melee": 6,
+      "armure_distance": 10,
+      "emplacements": 2,
+      "grands_emplacements": 1,
+      "special": ""
+    },
+    {
+      "id": "citadelle",
+      "nom": "Citadelle",
       "age": 9,
-      "effet": "Débloque le Bois royal : planter une forêt n'importe où",
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 3000,
+        "or": 1000
+      },
+      "temps_construction_s": 360,
+      "pv": 30000,
+      "armure_melee": 7,
+      "armure_distance": 10,
+      "emplacements": 8,
+      "grands_emplacements": 4,
+      "special": "Amélioration du centre-ville"
+    }
+  ],
+  "amenagements": [
+    {
+      "id": "fosse",
+      "nom": "Fossé (case)",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 8,
       "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "effet": "Ralentit de 50 %"
     },
     {
-      "id": "route_des_epices",
-      "forme": [],
-      "technologie": "route_des_epices",
-      "nom": "Route des épices",
-      "age": 9,
-      "effet": "Caravane spéciale qui rapporte un gros bonus à l'arrivée",
-      "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "id": "pieux",
+      "nom": "Pieux (groupe)",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 15,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 5,
+      "pv": 100,
+      "effet": "5 dégâts au contact"
     },
     {
-      "id": "bibliotheque_universelle",
-      "forme": [],
-      "technologie": "bibliotheque_universelle",
-      "nom": "Bibliothèque universelle",
-      "age": 10,
-      "effet": "Débloque une option non choisie au prix normal",
+      "id": "douve",
+      "nom": "Douve (case)",
+      "age": 4,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 15,
       "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "effet": "Infranchissable ; en eau près d'une rivière"
     },
     {
-      "id": "grand_trebuchet_royal",
-      "forme": [],
-      "technologie": "grand_trebuchet_royal",
-      "nom": "Grand trébuchet royal",
-      "age": 10,
-      "effet": "Arme ultime : un trébuchet géant qui porte très loin",
+      "id": "talus",
+      "nom": "Talus (case)",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 10,
       "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "effet": "+1 case de portée aux unités dessus"
     },
     {
-      "id": "merveille_de_prosperite",
-      "forme": [],
-      "technologie": "merveille_de_prosperite",
-      "nom": "Merveille de prospérité",
-      "age": 10,
-      "effet": "Bâtiment unique, +ressources pour tous les alliés",
+      "id": "fosse_piegee",
+      "nom": "Fosse piégée",
+      "age": 2,
+      "cout": {
+        "nourriture": 0,
+        "bois": 20,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 15,
       "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "effet": "Cachée : 50 dégâts et immobilise 3 s"
     },
     {
-      "id": "merveille_marchande",
-      "forme": [],
-      "technologie": "merveille_marchande",
-      "nom": "Merveille marchande",
-      "age": 10,
-      "effet": "Bâtiment unique qui produit de l'or pour toute l'équipe",
+      "id": "chausse_trapes",
+      "nom": "Chausse-trapes",
+      "age": 2,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 0,
+        "or": 10
+      },
+      "temps_construction_s": 5,
       "pv": null,
-      "cout": null,
-      "temps_construction_s": null,
-      "taille_cases": null
+      "effet": "Ralentit de 50 %"
+    },
+    {
+      "id": "rondins",
+      "nom": "Rondins",
+      "age": 2,
+      "cout": {
+        "nourriture": 0,
+        "bois": 60,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": null,
+      "effet": "Usage unique : 100 dégâts en ligne"
+    },
+    {
+      "id": "barils_de_poix",
+      "nom": "Barils de poix",
+      "age": 3,
+      "cout": {
+        "nourriture": 0,
+        "bois": 30,
+        "pierre": 0,
+        "or": 20
+      },
+      "temps_construction_s": 10,
+      "pv": null,
+      "effet": "Usage unique : feu en zone de 3 cases"
+    },
+    {
+      "id": "mine_explosive",
+      "nom": "Mine explosive",
+      "age": 6,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 0,
+        "or": 80
+      },
+      "temps_construction_s": 10,
+      "pv": null,
+      "effet": "Usage unique : 300 dégâts en zone de 3 cases"
+    },
+    {
+      "id": "pont_bois",
+      "nom": "Pont en bois",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 100,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 30,
+      "pv": 800,
+      "effet": ""
+    },
+    {
+      "id": "pont_pierre",
+      "nom": "Pont de pierre",
+      "age": 3,
+      "cout": {
+        "nourriture": 0,
+        "bois": 0,
+        "pierre": 200,
+        "or": 0
+      },
+      "temps_construction_s": 60,
+      "pv": 3000,
+      "effet": ""
     }
   ]
 }

@@ -1,74 +1,119 @@
 {
-  "_note": "10 âges. Noms, coûts et durées de passage à reporter depuis le doc (null = à remplir).",
+  "_note": "cout_passage = coût pour atteindre cet âge depuis le précédent (au centre-ville).",
   "ages": [
     {
       "age": 1,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge I",
+      "cout_passage": null,
+      "duree_passage_s": null,
       "technologies": 20
     },
     {
       "age": 2,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge II",
+      "cout_passage": {
+        "nourriture": 500,
+        "bois": 300,
+        "pierre": 0,
+        "or": 0
+      },
+      "duree_passage_s": 60,
       "technologies": 20
     },
     {
       "age": 3,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge III",
+      "cout_passage": {
+        "nourriture": 800,
+        "bois": 500,
+        "pierre": 0,
+        "or": 200
+      },
+      "duree_passage_s": 90,
       "technologies": 21
     },
     {
       "age": 4,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge IV",
+      "cout_passage": {
+        "nourriture": 1200,
+        "bois": 0,
+        "pierre": 800,
+        "or": 500
+      },
+      "duree_passage_s": 120,
       "technologies": 21
     },
     {
       "age": 5,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge V",
+      "cout_passage": {
+        "nourriture": 2000,
+        "bois": 0,
+        "pierre": 1200,
+        "or": 800
+      },
+      "duree_passage_s": 150,
       "technologies": 21
     },
     {
       "age": 6,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge VI",
+      "cout_passage": {
+        "nourriture": 3000,
+        "bois": 0,
+        "pierre": 2000,
+        "or": 1500
+      },
+      "duree_passage_s": 180,
       "technologies": 21
     },
     {
       "age": 7,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge VII",
+      "cout_passage": {
+        "nourriture": 4500,
+        "bois": 0,
+        "pierre": 3000,
+        "or": 2500
+      },
+      "duree_passage_s": 210,
       "technologies": 20
     },
     {
       "age": 8,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge VIII",
+      "cout_passage": {
+        "nourriture": 6500,
+        "bois": 0,
+        "pierre": 4500,
+        "or": 4000
+      },
+      "duree_passage_s": 240,
       "technologies": 20
     },
     {
       "age": 9,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge IX",
+      "cout_passage": {
+        "nourriture": 9000,
+        "bois": 0,
+        "pierre": 6500,
+        "or": 6000
+      },
+      "duree_passage_s": 300,
       "technologies": 21
     },
     {
       "age": 10,
-      "nom": null,
-      "cout": null,
-      "duree_s": null,
+      "nom": "Âge X",
+      "cout_passage": {
+        "nourriture": 13000,
+        "bois": 0,
+        "pierre": 9000,
+        "or": 9000
+      },
+      "duree_passage_s": 360,
       "technologies": 20
     }
   ]
