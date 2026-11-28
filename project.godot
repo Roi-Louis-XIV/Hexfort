@@ -1,0 +1,23 @@
+; Fichier de configuration du projet Godot.
+
+config_version=5
+
+[application]
+
+config/name="Hexfort"
+config/description="Jeu de stratégie coopératif de survie médiévale, jusqu'à 16 joueurs."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.4", "C#", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[dotnet]
+
+project/assembly_name="Hexfort"
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2

@@ -1,1 +1,59 @@
 # Hexfort
+
+Jeu de stratégie en temps réel coopératif, jusqu'à 16 joueurs : chaque joueur bâtit sa cité fortifiée,
+et tous survivent ensemble à des vagues infinies de gobelins, orques, trolls et démons.
+Moyen âge réaliste, des milliers d'unités à l'écran, multijoueur en lockstep.
+
+> Projet personnel, Le Royaume. Le document de conception complet (unités, technologies, vagues, interface)
+> est tenu à part et sert de référence.
+
+## Version actuelle : prototype technique 0.1
+
+Objectif : vérifier les fondations avant tout le reste.
+
+- Simulation **déterministe** en entiers, séparée du moteur (`src/Sim`), prête pour le multijoueur lockstep.
+- Carte de 256 × 256 cases, rochers, centre-ville entouré d'une enceinte de murs.
+- **Vagues** qui grossissent de 7 % à chaque fois et arrivent par 1 à 3 bords, jamais le même côté deux fois de suite.
+- Ennemis : gobelins, orques (dès la vague 4), trolls (dès la vague 8) ; ils contournent les rochers et
+  **défoncent les murs** quand c'est le chemin le plus court (champs de flux).
+- Unités du joueur : hommes d'armes et archers ; les archers postés **sur un mur** gagnent 2 m de portée.
+- Contrôle RTS : sélection au cadre, ordres de déplacement, groupes Ctrl+1..9, construction de murs à la souris.
+- Rendu en formes géométriques simples par **MultiMesh** (des dizaines de milliers d'unités).
+- Mesure des performances en direct, et un **test à 20 000 ennemis** (touche F9).
+
+## Installer et lancer
+
+1. Installer le **SDK .NET 8** : <https://dotnet.microsoft.com/download/dotnet/8.0>
+2. Installer **Godot 4, version .NET** (« Godot Engine – .NET », pas la version standard) : <https://godotengine.org/download>
+3. Ouvrir Godot, cliquer sur **Importer**, choisir le fichier `project.godot` de ce dossier.
+4. Cliquer sur **Build** (marteau en haut à droite), puis **Lancer** (F5).
+
+Si la compilation se plaint de la version de `Godot.NET.Sdk`, remplacer `4.4.1` dans `Hexfort.csproj`
+par la version exacte de Godot installée (par exemple `4.5.1`).
+
+## Commandes
+
+| Action | Touches |
+| --- | --- |
+| Déplacer la caméra | ZQSD (AZERTY) / WASD (QWERTY) ou flèches |
+| Zoom | Molette |
+| Rotation de la caméra | A / E (AZERTY), Q / E (QWERTY) |
+| Sélectionner | Clic gauche, ou clic gauche + glisser |
+| Déplacer la sélection | Clic droit |
+| Créer / rappeler un groupe | Ctrl + 1..9 / 1..9 |
+| Construire des murs | B, puis glisser au sol ; Échap pour sortir |
+| Ajouter 50 hommes d'armes / archers | H / J |
+| Lancer la vague suivante | N |
+| Vagues deux fois plus grosses / plus petites | Page précédente / Page suivante |
+| Test de performance (20 000 ennemis) | F9 |
+| Recommencer | Ctrl + R (ou R en fin de partie) |
+
+## Organisation du code
+
+```
+src/Sim/    Simulation pure C#, sans Godot : grille, champs de flux, unités, combat, vagues, commandes.
+src/Game/   Couche Godot : rendu MultiMesh, caméra, entrées, interface.
+scenes/     Scène principale (presque vide : tout est créé par le code).
+```
+
+Les règles d'architecture (déterminisme, données, rendu) sont détaillées dans [CLAUDE.md](CLAUDE.md).

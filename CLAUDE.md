@@ -1,0 +1,45 @@
+# Hexfort : instructions pour Claude
+
+RTS coopératif de survie médiévale (jusqu'à 16 joueurs), Godot 4 + C# (.NET 8).
+L'utilisateur est francophone : code commenté en français, messages et interface en français.
+
+## Règles non négociables
+
+1. **La simulation (`src/Sim`) est 100 % déterministe**, car le multijoueur sera en lockstep
+   (chaque PC calcule la même partie à partir des mêmes ordres).
+   - Uniquement des entiers : positions en millimètres, temps en ticks (20 par seconde). Jamais de `float`/`double`
+     dans l'état de la simulation. Seule exception : `SimMath.ISqrt`, qui corrige le résultat en entier.
+   - Un seul générateur aléatoire : `DetRng`, initialisé par la graine de la partie. Jamais `System.Random`.
+   - Toujours parcourir les unités dans l'ordre de leur index. Pas de `Dictionary` ni de `HashSet` parcouru
+     pour prendre une décision (leur ordre n'est pas garanti).
+   - Les joueurs n'agissent que par des `Command`, mises en file puis appliquées au début d'un tick.
+2. **`src/Sim` ne dépend pas de Godot** (aucun `using Godot`). Elle doit pouvoir tourner dans un test console.
+3. **La simulation ignore l'apparence.** Une unité a un type (`UnitKind`), jamais une forme ou un modèle.
+   Le rendu (`src/Game`) associe chaque type à son mesh : passer des formes géométriques aux modèles
+   low-poly Blender (.glb) ne doit toucher que la couche de rendu.
+4. **Performances** : objectif 50 000 unités, 60 FPS et 20 ticks/s sur le PC de développement
+   (i7, 64 Go, RTX 4070 Ti). Données en tableaux parallèles, grille spatiale, champs de flux partagés,
+   recherches de cibles étalées sur plusieurs ticks, rendu par MultiMesh. Pas d'allocation par unité et par tick.
+5. **Jeu piloté par les données** (à faire) : les stats de `UnitDefs` doivent migrer vers des fichiers de données
+   (`data/*.json`) pour équilibrer sans recompiler.
+
+## Architecture actuelle
+
+- `src/Sim/SimMath.cs` : `ISqrt`, `Clamp`, générateur `DetRng`.
+- `src/Sim/UnitDefs.cs` : types d'unités et leurs stats (issues du doc de conception).
+- `src/Sim/Grid.cs` : grille 1 case = 1 m (vide, rocher, mur, centre-ville), points de vie des murs,
+  `FlowField` (Dijkstra entier ; la horde peut traverser un mur en le détruisant, avec un coût).
+- `src/Sim/Commands.cs` : ordres des joueurs (déplacement, murs, apparitions, vagues, test de performance).
+- `src/Sim/Simulation.cs` : boucle de tick, unités en tableaux, grille spatiale, combat, vagues, empreinte d'état.
+- `src/Game/Main.cs` : boucle à pas fixe + interpolation, entrées, sélection, construction, interface.
+- `src/Game/UnitRenderer.cs`, `WorldRenderer.cs` : rendu MultiMesh des unités, murs, rochers, flèches.
+- `src/Game/RtsCamera.cs`, `Hud.cs` : caméra RTS, textes d'interface, cadre de sélection.
+
+## Prochaines étapes prévues
+
+1. Faire compiler et tourner le prototype, mesurer 50 000 unités (touche F9 et vagues ×2).
+2. Projet de test console de la simulation (déterminisme : deux simulations, mêmes commandes, même empreinte).
+3. Stats en fichiers de données ; économie (paysans, bois, pierre, nourriture, or) ; bâtiments de production.
+4. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
+5. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement
+   et plafond d'unités fixé par le PC le plus lent.
