@@ -80,7 +80,8 @@
         "bois",
         "pierre",
         "or"
-      ]
+      ],
+      "vision_cases": 16
     },
     {
       "id": "maison",
@@ -146,7 +147,8 @@
         }
       ],
       "taille_cases": 2,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "camp_de_bucherons",
@@ -215,7 +217,8 @@
       "unite_de_base": null,
       "depot": [
         "bois"
-      ]
+      ],
+      "vision_cases": 6
     },
     {
       "id": "ferme",
@@ -285,7 +288,8 @@
       "ferme": {
         "stock_nourriture": 300,
         "replanter_bois": 30
-      }
+      },
+      "vision_cases": 6
     },
     {
       "id": "marche",
@@ -354,7 +358,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": "caravane"
+      "unite_de_base": "caravane",
+      "vision_cases": 6
     },
     {
       "id": "caserne",
@@ -431,7 +436,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": "homme_d_armes"
+      "unite_de_base": "homme_d_armes",
+      "vision_cases": 6
     },
     {
       "id": "archerie",
@@ -506,7 +512,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": "archer"
+      "unite_de_base": "archer",
+      "vision_cases": 6
     },
     {
       "id": "ecurie",
@@ -582,7 +589,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": "cavalier"
+      "unite_de_base": "cavalier",
+      "vision_cases": 6
     },
     {
       "id": "atelier_de_siege",
@@ -655,7 +663,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": "baliste"
+      "unite_de_base": "baliste",
+      "vision_cases": 6
     },
     {
       "id": "hospitaliers",
@@ -723,7 +732,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": "medecin"
+      "unite_de_base": "medecin",
+      "vision_cases": 6
     },
     {
       "id": "academie_militaire",
@@ -792,7 +802,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": "officier"
+      "unite_de_base": "officier",
+      "vision_cases": 6
     },
     {
       "id": "ordre_de_chevalerie",
@@ -860,7 +871,8 @@
         }
       ],
       "taille_cases": 5,
-      "unite_de_base": "chevalier_ordre"
+      "unite_de_base": "chevalier_ordre",
+      "vision_cases": 6
     },
     {
       "id": "arsenal",
@@ -934,7 +946,8 @@
         }
       ],
       "taille_cases": 5,
-      "unite_de_base": "bombarde"
+      "unite_de_base": "bombarde",
+      "vision_cases": 6
     },
     {
       "id": "grande_bibliotheque",
@@ -1000,7 +1013,8 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "merveille",
@@ -1019,7 +1033,8 @@
       "role": "Unique par joueur",
       "niveaux": [],
       "taille_cases": 8,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "mine_de_pierre",
@@ -1089,7 +1104,8 @@
       "depot": [
         "pierre",
         "or"
-      ]
+      ],
+      "vision_cases": 6
     },
     {
       "id": "cabane_de_cueilleur",
@@ -1155,7 +1171,8 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "cabane_de_chasseur",
@@ -1221,7 +1238,8 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "grenier",
@@ -1290,7 +1308,8 @@
       "unite_de_base": null,
       "depot": [
         "nourriture"
-      ]
+      ],
+      "vision_cases": 6
     },
     {
       "id": "moulin",
@@ -1359,7 +1378,8 @@
       "unite_de_base": null,
       "depot": [
         "nourriture"
-      ]
+      ],
+      "vision_cases": 6
     },
     {
       "id": "mine_profonde",
@@ -1429,7 +1449,8 @@
       "depot": [
         "or",
         "pierre"
-      ]
+      ],
+      "vision_cases": 6
     },
     {
       "id": "entrepot",
@@ -1501,7 +1522,8 @@
         "bois",
         "pierre",
         "or"
-      ]
+      ],
+      "vision_cases": 6
     },
     {
       "id": "scierie_hydraulique",
@@ -1567,7 +1589,8 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "vivier",
@@ -1636,7 +1659,8 @@
       "unite_de_base": null,
       "production_passive_par_minute": {
         "nourriture": 30
-      }
+      },
+      "vision_cases": 6
     },
     {
       "id": "maison_garde_forestier",
@@ -1707,7 +1731,8 @@
         "ressource": "baies",
         "rayon_cases": 10,
         "intervalle_s": 20
-      }
+      },
+      "vision_cases": 6
     },
     {
       "id": "fonderie",
@@ -1773,7 +1798,8 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "pepiniere",
@@ -1844,7 +1870,8 @@
         "ressource": "arbre",
         "rayon_cases": 10,
         "intervalle_s": 15
-      }
+      },
+      "vision_cases": 6
     },
     {
       "id": "elevage",
@@ -1913,7 +1940,8 @@
       "unite_de_base": null,
       "production_passive_par_minute": {
         "nourriture": 60
-      }
+      },
+      "vision_cases": 6
     },
     {
       "id": "manufacture",
@@ -1985,7 +2013,8 @@
         "bois": 20,
         "pierre": 20,
         "or": 20
-      }
+      },
+      "vision_cases": 6
     },
     {
       "id": "aqueduc",
@@ -2051,7 +2080,8 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "halles",
@@ -2117,7 +2147,8 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "vision_cases": 6
     },
     {
       "id": "bois_royal",
@@ -2188,7 +2219,8 @@
         "ressource": "arbre",
         "rayon_cases": 5,
         "intervalle_s": 5
-      }
+      },
+      "vision_cases": 6
     },
     {
       "id": "tour_de_guet",
@@ -2222,7 +2254,8 @@
           "population": 0,
           "emplacements_production": 1
         }
-      ]
+      ],
+      "vision_cases": 20
     },
     {
       "id": "tour_pierre",
@@ -2256,7 +2289,8 @@
           "population": 0,
           "emplacements_production": 1
         }
-      ]
+      ],
+      "vision_cases": 18
     },
     {
       "id": "donjon",
@@ -2290,7 +2324,8 @@
           "population": 0,
           "emplacements_production": 1
         }
-      ]
+      ],
+      "vision_cases": 22
     }
   ],
   "fortifications": [

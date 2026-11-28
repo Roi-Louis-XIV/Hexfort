@@ -114,14 +114,30 @@ public partial class UnitRenderer : Node3D
         }
     }
 
-    public void Render(Simulation sim, float alpha, List<int> selected, List<int> selectedGen, double now)
+    // Vue stratégique : un pion par groupe d'unités (zone de 8 m), plus gros quand le groupe est nombreux.
+    private const int TokenCellMm = 8000;
+    private MultiMesh _tokens;
+    private float[] _tokenBuffer = new float[0];
+    private int[] _tokenCount = new int[0];   // [zone * 2 + camp]
+    private long[] _tokenX = new long[0], _tokenY = new long[0];
+
+    public void Render(Simulation sim, float alpha, List<int> selected, List<int> selectedGen, double now, FogOfWar fog, bool strategic)
     {
         foreach (Layer layer in _layers) layer.Count = 0;
         _selection.Count = 0;
+        RenderTokens(sim, fog, strategic);
+        if (strategic)
+        {
+            foreach (Layer layer in _layers) Commit(layer);
+            Commit(_selection);
+            return;
+        }
 
         for (int i = 0; i < sim.HighWater; i++)
         {
             if (!sim.Alive[i]) continue;
+            // Brouillard : la horde n'est dessinée que là où le joueur voit.
+            if (fog != null && UnitDefs.All[sim.Kind[i]].Team == Teams.Horde && !fog.IsVisibleMm(sim.X[i], sim.Y[i])) continue;
             int dx = sim.X[i] - sim.PrevX[i];
             int dz = sim.Y[i] - sim.PrevY[i];
             if (dx != 0 || dz != 0) _yaw[i] = Mathf.Atan2((float)dx, (float)dz);
@@ -145,6 +161,65 @@ public partial class UnitRenderer : Node3D
         foreach (Layer layer in _layers) Commit(layer);
         Commit(_selection);
         RenderArrows(now);
+    }
+
+    /// <summary>
+    /// Pions de la vue stratégique (façon R.U.S.E.) : les unités sont regroupées par zone de 8 m et par camp ;
+    /// chaque groupe devient un disque plat placé au centre du groupe, dont la taille grandit avec l'effectif.
+    /// </summary>
+    private void RenderTokens(Simulation sim, FogOfWar fog, bool strategic)
+    {
+        if (_tokens == null)
+        {
+            var mesh = new CylinderMesh { TopRadius = 1f, BottomRadius = 1f, Height = 1f, RadialSegments = 12, Rings = 1 };
+            mesh.Material = new StandardMaterial3D { VertexColorUseAsAlbedo = true, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+            _tokens = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh };
+            AddChild(new MultiMeshInstance3D { Multimesh = _tokens });
+        }
+        if (!strategic) { _tokens.VisibleInstanceCount = 0; return; }
+
+        int side = (sim.MapMm + TokenCellMm - 1) / TokenCellMm;
+        int zones = side * side;
+        if (_tokenCount.Length != zones * 2)
+        {
+            _tokenCount = new int[zones * 2];
+            _tokenX = new long[zones * 2];
+            _tokenY = new long[zones * 2];
+        }
+        System.Array.Clear(_tokenCount, 0, _tokenCount.Length);
+        System.Array.Clear(_tokenX, 0, _tokenX.Length);
+        System.Array.Clear(_tokenY, 0, _tokenY.Length);
+        for (int i = 0; i < sim.HighWater; i++)
+        {
+            if (!sim.Alive[i]) continue;
+            int team = UnitDefs.All[sim.Kind[i]].Team == Teams.Horde ? 1 : 0;
+            if (team == 1 && fog != null && !fog.IsVisibleMm(sim.X[i], sim.Y[i])) continue;
+            int z = (sim.Y[i] / TokenCellMm) * side + sim.X[i] / TokenCellMm;
+            int k = z * 2 + team;
+            _tokenCount[k]++;
+            _tokenX[k] += sim.X[i];
+            _tokenY[k] += sim.Y[i];
+        }
+        int count = 0;
+        for (int k = 0; k < _tokenCount.Length; k++) if (_tokenCount[k] > 0) count++;
+        if (_tokens.InstanceCount < count) { _tokens.InstanceCount = count + 256; _tokenBuffer = new float[_tokens.InstanceCount * 16]; }
+        int o = 0;
+        for (int k = 0; k < _tokenCount.Length; k++)
+        {
+            int n = _tokenCount[k];
+            if (n == 0) continue;
+            float r = Mathf.Clamp(1.2f + Mathf.Log(n) * 0.9f, 1.2f, 7f);
+            float x = _tokenX[k] / (float)n / 1000f, z = _tokenY[k] / (float)n / 1000f;
+            float[] f = _tokenBuffer;
+            f[o + 0] = r; f[o + 1] = 0f; f[o + 2] = 0f; f[o + 3] = x;
+            f[o + 4] = 0f; f[o + 5] = 0.6f; f[o + 6] = 0f; f[o + 7] = 9f;   // au-dessus du voile de brouillard
+            f[o + 8] = 0f; f[o + 9] = 0f; f[o + 10] = r; f[o + 11] = z;
+            Color c = (k & 1) == 0 ? new Color(0.2f, 0.45f, 0.95f) : new Color(0.55f, 0.05f, 0.05f);
+            f[o + 12] = c.R; f[o + 13] = c.G; f[o + 14] = c.B; f[o + 15] = 1f;
+            o += 16;
+        }
+        RenderingServer.MultimeshSetBuffer(_tokens.GetRid(), _tokenBuffer);
+        _tokens.VisibleInstanceCount = count;
     }
 
     private static void Write(Layer layer, float x, float y, float z, float yaw)

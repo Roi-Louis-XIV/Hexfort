@@ -17,6 +17,10 @@ public partial class Main : Node3D
 
     private Simulation _sim;
     private GameData _data;
+    private FogOfWar _fog;
+    private GameSettings _settings;
+    private bool _inMenu;
+    private int _frame;
     private RtsCamera _camera;
     private UnitRenderer _units;
     private WorldRenderer _world;
@@ -53,11 +57,26 @@ public partial class Main : Node3D
 
     public override void _Ready()
     {
-        StartNewGame();
+        ShowMenu();
+    }
+
+    /// <summary>Menu de création de partie (taille de la carte, brouillard de guerre, graine).</summary>
+    private void ShowMenu()
+    {
+        foreach (Node child in GetChildren()) child.QueueFree();
+        string dataDir = ProjectSettings.GlobalizePath("res://data");
+        _data = GameData.Load(dataDir);
+        Textes.Charger(dataDir);
+        _settings ??= new GameSettings { MapSizeCells = _data.DefaultMapSize, FogOfWar = _data.FogOfWarDefault, Seed = Seed };
+        _inMenu = true;
+        var menu = new MenuPartie(_data, _settings);
+        menu.Lancer += s => { _settings = s; StartNewGame(); };
+        AddChild(menu);
     }
 
     private void StartNewGame()
     {
+        _inMenu = false;
         foreach (Node child in GetChildren()) child.QueueFree();
         _selected.Clear();
         _selectedGen.Clear();
@@ -78,7 +97,7 @@ public partial class Main : Node3D
         _fortType = 0;
         for (int f = 0; f < _data.Forts.Count; f++) if (_data.Forts[f].Id == "palissade") _fortType = f;
 
-        _sim = new Simulation(Seed, _data);
+        _sim = new Simulation(_settings.Seed, _data, _settings.MapSizeCells);
 
         _world = new WorldRenderer();
         AddChild(_world);
@@ -90,6 +109,10 @@ public partial class Main : Node3D
         _camera = new RtsCamera();
         _camera.SetPivot(new Vector3(_sim.CoreCenterXMm / 1000f, 0f, _sim.CoreCenterYMm / 1000f + 10f));
         AddChild(_camera);
+        _camera.Configure(_sim.MapSize, _data.StrategicViewMeters);
+
+        _fog = new FogOfWar(this, _sim.MapSize, _settings.FogOfWar);
+        _fog.Update(_sim);
 
         _hud = new Hud();
         AddChild(_hud);
@@ -97,6 +120,7 @@ public partial class Main : Node3D
 
     public override void _Process(double delta)
     {
+        if (_inMenu || _sim == null) return;
         _now += delta;
         _accumulator += delta;
         int steps = 0;
@@ -115,7 +139,8 @@ public partial class Main : Node3D
 
         float alpha = (float)(_accumulator / TickSeconds);
         _world.Render(_sim);
-        _units.Render(_sim, alpha, _selected, _selectedGen, _now);
+        if (++_frame % 3 == 0) _fog.Update(_sim);
+        _units.Render(_sim, alpha, _selected, _selectedGen, _now, _fog.Enabled ? _fog : null, _camera.Strategic);
         UpdateHud();
     }
 
@@ -123,6 +148,7 @@ public partial class Main : Node3D
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (_inMenu || _sim == null) return;
         if (@event is InputEventMouseButton mouseButton) HandleMouseButton(mouseButton);
         else if (@event is InputEventMouseMotion motion) HandleMouseMotion(motion);
         else if (@event is InputEventKey key && key.Pressed && !key.Echo) HandleKey(key);
@@ -130,8 +156,8 @@ public partial class Main : Node3D
 
     private void HandleMouseButton(InputEventMouseButton e)
     {
-        if (e.ButtonIndex == MouseButton.WheelUp && e.Pressed) { _camera.Zoom(0.88f); return; }
-        if (e.ButtonIndex == MouseButton.WheelDown && e.Pressed) { _camera.Zoom(1.14f); return; }
+        if (e.ButtonIndex == MouseButton.WheelUp && e.Pressed) { _camera.Zoom(0.88f, e.Position); return; }
+        if (e.ButtonIndex == MouseButton.WheelDown && e.Pressed) { _camera.Zoom(1.14f, e.Position); return; }
 
         if (e.ButtonIndex == MouseButton.Left)
         {
@@ -252,6 +278,9 @@ public partial class Main : Node3D
             }
             case Key.F:
                 _formation = (byte)((_formation + 1) % 4);
+                break;
+            case Key.F10:
+                ShowMenu();
                 break;
             case Key.F2:
                 CyclePlaceType(1);
@@ -664,6 +693,7 @@ public partial class Main : Node3D
             Textes.T("hud_recherche", _sim.Kills, _sim.ResearchPoints) + (research.Length > 0 ? "\n" + research : "") + "\n" +
             Textes.T("hud_perf", _tickMs.ToString("0.0"), Engine.GetFramesPerSecond()) + "\n" +
             Textes.T("hud_tick", _sim.Tick, _sim.StateHash.ToString("X16")) + "\n" +
+            (_camera.Strategic ? Textes.T("vue_strategique") + "\n" : "") +
             Textes.T("hud_mode", mode, _selected.Count) + "\n" +
             Textes.T("hud_controle", Textes.T("formation_" + _formation), Textes.T("posture_" + _stanceCycle), Textes.T(_sim.GatesOpen ? "portes_ouvertes" : "portes_fermees"));
 

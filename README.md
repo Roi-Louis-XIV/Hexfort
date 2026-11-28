@@ -52,6 +52,8 @@ par la version exacte de Godot installée (par exemple `4.5.1`).
 | Produire dans le bâtiment sélectionné | Alt + 1..9 (avec Maj : ×5) |
 | Recherches | G pour ouvrir, Alt + 1..9 pour lancer, F3 / F4 pour changer de page |
 | Passer à l'âge suivant | X |
+| Zoom (vers le curseur) ; dézoomer loin = vue stratégique avec des pions | Molette |
+| Revenir au menu de création de partie | F10 |
 | Fortifications (mur, porte, fossé, douve, pont, pont-levis, pieux, pièges, talus) | B, F5 / F6 pour le type, glisser pour tracer (les paysans sélectionnés construisent) ; Ctrl + glisser = améliorer des murs |
 | Ouvrir / fermer les portes et ponts-levis | L |
 | Charger (attaque en mouvement) | Ctrl + clic droit |

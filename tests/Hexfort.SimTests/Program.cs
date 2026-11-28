@@ -32,6 +32,12 @@ public static class Program
         TestEconomy();
         TestKingdom();
         TestFortificationsAndTechs();
+        {
+            Console.WriteLine("\nCarte carrée de taille variable");
+            var big = new Simulation(3, _data, 512);
+            for (int t = 0; t < 200; t++) big.Step();
+            Check(big.MapSize == 512 && big.Grid.Width == 512, $"partie sur une carte de 512 × 512 ({big.MapSize})");
+        }
         Benchmark(50000, 200);
 
         Console.WriteLine(_failures == 0 ? "\nTOUS LES TESTS PASSENT" : $"\n{_failures} TEST(S) EN ÉCHEC");

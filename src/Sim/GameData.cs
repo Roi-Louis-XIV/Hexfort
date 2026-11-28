@@ -29,6 +29,7 @@ public sealed class BuildingType
     public int RegrowRadius, RegrowTicks;
     public int[] PassivePerMinute;                     // production sans paysan
     public int PostSlots;                              // tours : unités postées
+    public int VisionMm = 6000;                        // vision (brouillard de guerre)
 }
 
 /// <summary>Technologie ou recherche d'amélioration (data/techs.json).</summary>

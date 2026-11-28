@@ -20,8 +20,9 @@ public sealed partial class Simulation
 {
     public const int TicksPerSecond = 20;
     public const int MaxUnits = 120000;
-    public const int MapSize = 256;
-    public const int MapMm = MapSize * Grid.CellMm;
+    /// <summary>Carte carrée : côté en cases (1 case = 1 m), choisi à la création de la partie.</summary>
+    public readonly int MapSize;
+    public readonly int MapMm;
     public const int BucketMm = 4000;
 
     private const int MaxOrders = 32;
@@ -148,8 +149,12 @@ public sealed partial class Simulation
     private readonly Queue<int> _resourceFieldOrder = new Queue<int>();
 
     /// <param name="data">Données du jeu (data/*.json). Sans données, le prototype utilise sa petite table intégrée.</param>
-    public Simulation(ulong seed, GameData data = null)
+    /// <param name="mapSizeCells">Côté de la carte en cases (0 : taille par défaut des données, sinon 256).</param>
+    public Simulation(ulong seed, GameData data = null, int mapSizeCells = 0)
     {
+        if (mapSizeCells <= 0) mapSizeCells = data != null ? data.DefaultMapSize : 256;
+        MapSize = (SimMath.Clamp(mapSizeCells, 128, 1024) + 3) / 4 * 4; // multiple de 4 (grille spatiale de 4 m)
+        MapMm = MapSize * Grid.CellMm;
         if (data != null) UnitDefs.Use(data);
         Data = data;
         _rng = new DetRng(seed);
@@ -230,6 +235,8 @@ public sealed partial class Simulation
     private void GenerateMap()
     {
         int c = MapSize / 2;
+        // Plus la carte est grande, plus il y a de rochers, de forêts et de gisements (proportionnel à la surface).
+        int areaScale = SimMath.Clamp(MapSize * MapSize / (256 * 256), 1, 16);
         CoreCenterXMm = c * Grid.CellMm;
         CoreCenterYMm = c * Grid.CellMm;
 
@@ -242,7 +249,7 @@ public sealed partial class Simulation
         }
 
         // Rochers infranchissables, loin de la base.
-        for (int k = 0; k < 70; k++)
+        for (int k = 0; k < 70 * areaScale; k++)
         {
             int rx = _rng.Range(4, MapSize - 4);
             int ry = _rng.Range(4, MapSize - 4);
@@ -264,15 +271,15 @@ public sealed partial class Simulation
         PlaceCluster(c + 11, c + 12, 2, CellType.Tree);
         PlaceCluster(c + 12, c - 11, 1, CellType.Berries);
         PlaceCluster(c - 11, c + 11, 1, CellType.Berries);
-        for (int k = 0; k < 45; k++)
+        for (int k = 0; k < 45 * areaScale; k++)
         {
             int fx = _rng.Range(6, MapSize - 6), fy = _rng.Range(6, MapSize - 6);
             if (SimMath.Abs(fx - c) < 26 && SimMath.Abs(fy - c) < 26) continue;
             PlaceCluster(fx, fy, _rng.Range(3, 8), CellType.Tree);
         }
-        for (int k = 0; k < 10; k++) PlaceClusterAround(c, 26, 70, _rng.Range(1, 3), CellType.Berries);
-        for (int k = 0; k < 8; k++) PlaceClusterAround(c, 26, 80, _rng.Range(1, 3), CellType.Stone);
-        for (int k = 0; k < 5; k++) PlaceClusterAround(c, 30, 90, 1, CellType.Gold);
+        for (int k = 0; k < 10 * areaScale; k++) PlaceClusterAround(c, 26, 70 * MapSize / 256, _rng.Range(1, 3), CellType.Berries);
+        for (int k = 0; k < 8 * areaScale; k++) PlaceClusterAround(c, 26, 80 * MapSize / 256, _rng.Range(1, 3), CellType.Stone);
+        for (int k = 0; k < 5 * areaScale; k++) PlaceClusterAround(c, 30, 90 * MapSize / 256, 1, CellType.Gold);
 
         // Enceinte de départ : un carré de murs autour du centre-ville.
         for (int i = -WallRingHalfCells; i < WallRingHalfCells; i++)

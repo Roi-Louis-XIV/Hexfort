@@ -79,6 +79,13 @@ les fichiers `data/*.json` en sont la traduction chiffrée et font foi pour le c
 - **Population** : seules les maisons et le centre-ville la font monter (bonus de départ provisoire dans `partie.json`).
 - **Recherche** : une à la fois, en points de recherche (PR) gagnés en tuant. Choix exclusif : l'autre option coûte ×5 (×2 avec Archives royales).
 - **Les ennemis gagnent +2 % de PV et de dégâts par vague** ; vagues organisées dès la vague 10 ; boss toutes les 10 vagues.
+- **Carte carrée**, de taille choisie à la création de la partie (petite 256 m à immense 768 m, dans `partie.json`) ;
+  rochers, forêts, gisements et collines proportionnels à la surface.
+- **Zoom à la R.U.S.E.** : on dézoome jusqu'à voir toute la carte ; la caméra se redresse et, au-delà de 150 m,
+  la vue stratégique remplace les unités par des pions (un par groupe, taille selon l'effectif). Zoom vers le curseur.
+- **Brouillard de guerre activable dans le menu de création de partie** : jamais vu (noir), déjà vu (assombri), visible.
+  Il est calculé par l'affichage seulement (vision des unités et bâtiments dans les données) : la simulation reste
+  identique pour tous ; la horde n'est dessinée que dans les zones visibles.
 - **Douves** : le joueur ne les franchit que par un pont ; la horde peut y nager très lentement (sinon une base entourée serait imprenable).
 - Un humain fait 1,8 m ; 1 case = 1 m. Tous les soldats humains partagent le même corps ; seuls l'équipement et le casque changent
   (archer : chapel de fer rond ; cavalerie : heaume à plumet). La horde est noire, seuls les yeux sont rouges.
@@ -102,7 +109,7 @@ les fichiers `data/*.json` en sont la traduction chiffrée et font foi pour le c
   en les détruisant (avec un coût).
 - `Commands.cs` : tous les ordres (déplacement avec charge et formation, récolte, bâtiments, production, recherche, âge, chantiers,
   fortifications, amélioration des murs, portes, postures, tours, ralliement, outils de test).
-- `Simulation.cs` : boucle de tick, unités en tableaux, grille spatiale, carte, apparitions, ordres de déplacement, récolte, empreinte.
+- `Simulation.cs` : taille de carte variable (`MapSize`, choisie à la création), boucle de tick, unités en tableaux, grille spatiale, carte, apparitions, ordres de déplacement, récolte, empreinte.
 - `Simulation.Combat.cs` : mise à jour d'une unité ; bonus contre étiquettes, charge, auras, soins, brûlure, zone, portée minimale,
   régénération, pièges et pieux, postures, attaque en mouvement, formations, unités postées dans les tours, déplacement selon le terrain.
 - `Simulation.Kingdom.cs` : bâtiments (chantiers, production en parallèle, réparation, population), recherche, niveaux, passage d'âge.
@@ -113,8 +120,11 @@ les fichiers `data/*.json` en sont la traduction chiffrée et font foi pour le c
 - `Simulation.Modifiers.cs` : effets chiffrés des technologies (`modificateurs` de `techs.json`), recalculés à chaque recherche.
 
 ### Jeu (`src/Game`, Godot)
+- `MenuPartie.cs` : menu de création de partie (taille de carte, brouillard, graine) → `GameSettings`. F10 y revient.
 - `Main.cs` : boucle à pas fixe (20 ticks/s) + interpolation, entrées clavier/souris → commandes, sélection, panneaux.
-- `UnitRenderer.cs` : un MultiMesh par type d'unité (forme par catégorie), flèches.
+- `FogOfWar.cs` : brouillard du joueur local (zones de 2 m, voile transparent au-dessus du terrain).
+- `RtsCamera.cs` : zoom vers le curseur, inclinaison qui se redresse en dézoomant, vue stratégique (`Strategic`).
+- `UnitRenderer.cs` : un MultiMesh par type d'unité (forme par catégorie), flèches, pions de la vue stratégique.
 - `WorldRenderer.cs` : sol, rochers, ressources, murs (couleur selon matériau et PV), cases spéciales, bâtiments, aperçu de construction.
 - `RtsCamera.cs`, `Hud.cs`, `Textes.cs` : caméra RTS, zones de texte, textes de `data/textes/fr.json`.
 - Les commandes du jeu sont décrites dans `README.md`.
@@ -155,7 +165,8 @@ Partiel ou manquant :
 - Réparation des murs et du centre-ville ; amélioration des murs immédiate (sans paysans).
 - Commerce, marché, caravanes, aide entre alliés (ressources et unités), modes Roi et Merveille.
 - Multijoueur lockstep, test de performance au lancement, plafond d'unités.
-- Interface en boutons et icônes, mini-carte, sauvegarde, menus, sons, options.
+- Interface en boutons et icônes, mini-carte, sauvegarde, menus (au-delà du menu de création), sons, options.
+- Une cité par joueur sur les grandes cartes (aujourd'hui un seul joueur au centre).
 - Données embarquées dans le jeu exporté (aujourd'hui lues dans le dossier du projet via `res://data`).
 
 ---

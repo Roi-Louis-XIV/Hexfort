@@ -266,7 +266,7 @@ public sealed partial class Simulation
             }
 
             // Collines : hauteur 1 ou 2, loin de l'enceinte.
-            for (int k = 0; k < Data.Hills; k++)
+            for (int k = 0; k < Data.Hills * SimMath.Clamp(MapSize * MapSize / (256 * 256), 1, 16); k++)
             {
                 int hx = _rng.Range(8, MapSize - 8), hy = _rng.Range(8, MapSize - 8);
                 if (SimMath.Abs(hx - c) < 26 && SimMath.Abs(hy - c) < 26) continue;

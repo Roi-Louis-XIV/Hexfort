@@ -44,5 +44,31 @@
     "carre"
   ],
   "espacement_formation_cases": 1.2,
-  "distance_charge_cases": 5
+  "distance_charge_cases": 5,
+  "carte": {
+    "forme": "carree",
+    "tailles": [
+      {
+        "id": "petite",
+        "cases": 256
+      },
+      {
+        "id": "moyenne",
+        "cases": 384
+      },
+      {
+        "id": "grande",
+        "cases": 512
+      },
+      {
+        "id": "immense",
+        "cases": 768
+      }
+    ],
+    "par_defaut": "petite",
+    "_note": "1 case = 1 m. Les grandes tailles sont prévues pour beaucoup de joueurs (une cité par joueur, à venir)."
+  },
+  "brouillard_de_guerre_par_defaut": true,
+  "vue_strategique_a_partir_de_m": 150,
+  "vision_centre_ville_cases": 16
 }

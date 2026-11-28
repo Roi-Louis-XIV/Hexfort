@@ -37,6 +37,11 @@ public sealed partial class GameData
     public bool River = true;
     public int Fords = 4, Hills = 12, HeightBonusMm = 2000, FordSpeedPercent = 60, FormationSpacingMm = 1200, ChargeDistanceMm = 5000;
     public readonly int[] CellSpeedPercent = new int[32]; // vitesse selon le type de case (100 = normale)
+    public readonly List<(string Id, int Cells)> MapSizes = new List<(string, int)>();
+    public int DefaultMapSize = 256;
+    public bool FogOfWarDefault = true;
+    public int StrategicViewMeters = 150;
+    public int CoreVisionMm = 16000;
 
     internal static void ReadUnitExtra(UnitDef def, JsonElement u)
     {
@@ -56,6 +61,7 @@ public sealed partial class GameData
         def.WaveWeight = Int(u, "poids_vague", 0);
         def.WaveRank = Int(u, "rang", 1);
         def.FirstWave = Int(u, "premiere_vague", 1);
+        def.VisionMm = Mm(Dec(u, "vision_cases", 10m));
         if (u.TryGetProperty("aura", out JsonElement a)) { def.AuraRadiusMm = Mm(Dec(a, "rayon_cases", 0m)); def.AuraPercent = Int(a, "degats_pourcent", 0); }
         if (u.TryGetProperty("soin", out JsonElement h)) { def.HealPerSecond = Int(h, "pv_s", 0); def.HealRadiusMm = Mm(Dec(h, "rayon_cases", 0m)); }
         if (u.TryGetProperty("brulure", out JsonElement b)) { def.BurnPerSecond = Int(b, "degats_s", 0); def.BurnTicks = Ticks(Dec(b, "duree_s", 0m)); }
@@ -114,6 +120,7 @@ public sealed partial class GameData
             }
             if (b.TryGetProperty("production_passive_par_minute", out JsonElement pp)) bt.PassivePerMinute = Cost(pp);
             bt.PostSlots = Int(b, "emplacements_postes", 0);
+            bt.VisionMm = Mm(Dec(b, "vision_cases", 6m));
         }
 
         // Fortifications et aménagements posables.
@@ -186,6 +193,21 @@ public sealed partial class GameData
         HeightBonusMm = Mm(Dec(settings, "bonus_portee_hauteur_cases", 2m));
         FormationSpacingMm = Mm(Dec(settings, "espacement_formation_cases", 1.2m));
         ChargeDistanceMm = Mm(Dec(settings, "distance_charge_cases", 5m));
+
+        // Carte et vue.
+        if (settings.TryGetProperty("carte", out JsonElement map))
+        {
+            string def = Str(map, "par_defaut");
+            foreach (JsonElement t in map.GetProperty("tailles").EnumerateArray())
+            {
+                MapSizes.Add((Str(t, "id"), Int(t, "cases", 256)));
+                if (Str(t, "id") == def) DefaultMapSize = Int(t, "cases", 256);
+            }
+        }
+        if (MapSizes.Count == 0) MapSizes.Add(("petite", 256));
+        FogOfWarDefault = !(settings.TryGetProperty("brouillard_de_guerre_par_defaut", out JsonElement fog) && fog.ValueKind == JsonValueKind.False);
+        StrategicViewMeters = Int(settings, "vue_strategique_a_partir_de_m", 150);
+        CoreVisionMm = Mm(Dec(settings, "vision_centre_ville_cases", 16m));
     }
 
     public int Bonus(int attacker, int target) => BonusPercent == null ? 100 : BonusPercent[attacker * Units.Length + target];

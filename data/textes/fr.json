@@ -17,7 +17,7 @@
   "mode_commandement": "commandement",
   "mode_murs": "FORTIFICATIONS : {0} — {1} {2} (F5/F6 = changer, glisser = tracer, Ctrl+glisser = améliorer les murs, Échap = sortir)",
   "mode_batiment": "BÂTIMENT : {0} — {1} (F1/F2 = changer, clic = poser, Échap = sortir)",
-  "aide": "Caméra : ZQSD / WASD ou flèches · molette = zoom · A/E (Q/E en QWERTY) = rotation\nClic gauche + glisser = sélectionner · clic droit = déplacer · Ctrl + clic droit = charger · F = formation · T = posture · Ctrl+1..9 = groupe · 1..9 = rappeler\nPaysans + clic droit : ressource = récolter, ferme = cultiver, chantier = construire, bâtiment abîmé = réparer · soldats + clic droit sur une tour = s'y poster\nB = fortifications ({0} bois/case de palissade, F5/F6 = type) · L = ouvrir/fermer les portes · V = bâtiments (F1/F2) · clic sur un bâtiment puis Alt+1..9 = produire, clic droit = ralliement\nG = recherches (Alt+1..9, F3/F4) · X = âge suivant · N = vague suivante · Pg.Préc/Pg.Suiv = vagues ×2/÷2 · F8 = +1000 ressources et PR · F9 = test 20 000 ennemis · Ctrl+R = recommencer",
+  "aide": "Caméra : ZQSD / WASD ou flèches · molette = zoom · A/E (Q/E en QWERTY) = rotation\nClic gauche + glisser = sélectionner · clic droit = déplacer · Ctrl + clic droit = charger · F = formation · T = posture · Ctrl+1..9 = groupe · 1..9 = rappeler\nPaysans + clic droit : ressource = récolter, ferme = cultiver, chantier = construire, bâtiment abîmé = réparer · soldats + clic droit sur une tour = s'y poster\nB = fortifications ({0} bois/case de palissade, F5/F6 = type) · L = ouvrir/fermer les portes · V = bâtiments (F1/F2) · clic sur un bâtiment puis Alt+1..9 = produire, clic droit = ralliement\nG = recherches (Alt+1..9, F3/F4) · X = âge suivant · N = vague suivante · Pg.Préc/Pg.Suiv = vagues ×2/÷2 · F8 = +1000 ressources et PR · F9 = test 20 000 ennemis · Ctrl+R = recommencer · F10 = menu",
   "fin_partie": "Le centre-ville est tombé à la vague {0}.\n{1} ennemis tués. Appuie sur R pour recommencer.",
   "panneau_batiment": "{0} (niveau {1}) — {2} / {3} PV — {4} unité(s) à la fois",
   "panneau_chantier": "Chantier : {0} s de travail restant pour un paysan ({1} paysans au travail)",
@@ -57,5 +57,16 @@
   "posture_2": "tenir la position",
   "portes_ouvertes": "Portes ouvertes",
   "portes_fermees": "Portes fermées",
-  "evt_boss": "{0} arrive avec la vague !"
+  "evt_boss": "{0} arrive avec la vague !",
+  "menu_titre": "HEXFORT",
+  "menu_sous_titre": "Nouvelle partie",
+  "menu_taille": "Taille de la carte",
+  "menu_brouillard": "Brouillard de guerre",
+  "menu_graine": "Graine de la carte (vide = au hasard)",
+  "menu_lancer": "Lancer la partie",
+  "carte_petite": "Petite (256 × 256 m)",
+  "carte_moyenne": "Moyenne (384 × 384 m)",
+  "carte_grande": "Grande (512 × 512 m)",
+  "carte_immense": "Immense (768 × 768 m)",
+  "vue_strategique": "VUE STRATÉGIQUE"
 }

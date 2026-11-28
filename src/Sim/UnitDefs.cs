@@ -51,6 +51,7 @@ public sealed class UnitDef
     public bool StructuresOnly;      // n'attaque que les murs, portes et bâtiments (bélier)
     public int RegenPercentPerSecond;
     public int WaveWeight, WaveRank, FirstWave;
+    public int VisionMm = 10000;     // rayon de vision (brouillard de guerre, géré par l'affichage)
     public int Team;
     public int MaxHp;
     public int Damage;

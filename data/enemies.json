@@ -26,7 +26,8 @@
       ],
       "poids_vague": 100,
       "rang": 1,
-      "bonus": []
+      "bonus": [],
+      "vision_cases": 10
     },
     {
       "id": "loup_geant",
@@ -61,7 +62,8 @@
           "contre": "caravane",
           "mult_pourcent": 200
         }
-      ]
+      ],
+      "vision_cases": 10
     },
     {
       "id": "orque",
@@ -86,7 +88,8 @@
       ],
       "poids_vague": 50,
       "rang": 1,
-      "bonus": []
+      "bonus": [],
+      "vision_cases": 10
     },
     {
       "id": "archer_orque",
@@ -112,7 +115,8 @@
       ],
       "poids_vague": 30,
       "rang": 2,
-      "bonus": []
+      "bonus": [],
+      "vision_cases": 10
     },
     {
       "id": "belier",
@@ -139,7 +143,8 @@
       "poids_vague": 3,
       "rang": 0,
       "bonus": [],
-      "cible_structures_seulement": true
+      "cible_structures_seulement": true,
+      "vision_cases": 10
     },
     {
       "id": "echelle",
@@ -166,7 +171,8 @@
       "poids_vague": 3,
       "rang": 0,
       "bonus": [],
-      "cible_structures_seulement": true
+      "cible_structures_seulement": true,
+      "vision_cases": 10
     },
     {
       "id": "troll",
@@ -193,7 +199,8 @@
       "poids_vague": 3,
       "rang": 0,
       "bonus": [],
-      "regen_pourcent_s": 1
+      "regen_pourcent_s": 1,
+      "vision_cases": 10
     },
     {
       "id": "chef_de_guerre",
@@ -223,7 +230,8 @@
       "aura": {
         "rayon_cases": 10,
         "degats_pourcent": 20
-      }
+      },
+      "vision_cases": 10
     },
     {
       "id": "demon",
@@ -254,7 +262,8 @@
       "brulure": {
         "degats_s": 2,
         "duree_s": 3
-      }
+      },
+      "vision_cases": 10
     },
     {
       "id": "seigneur_demon",
@@ -287,7 +296,8 @@
       "brulure": {
         "degats_s": 5,
         "duree_s": 4
-      }
+      },
+      "vision_cases": 10
     }
   ]
 }
