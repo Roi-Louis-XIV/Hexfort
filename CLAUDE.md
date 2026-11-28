@@ -146,6 +146,13 @@ fortifications et technologies, test de performance à 50 000 ennemis.
 - `buildings.json` (bâtiments et leurs 3 niveaux, tours, fortifications et aménagements posables, règles générales),
 - `ages.json`, `research.json`, `waves.json`, `partie.json` (départ, terrain, réglages), `textes/fr.json` (interface).
 
+### Interface (`docs/concept/`)
+`interface_jeu.png` est le concept validé de l'interface (généré avec ChatGPT) : bois sombre sculpté, fer forgé, laiton,
+parchemin, titres gravés. Barre de ressources en haut, âge au centre, recherche en cours en haut à droite, alerte de vague,
+mini-carte ornée en bas à droite, panneau du bas avec portrait, PV, stats, deux grands onglets « Construction » et « Armées »,
+et grille d'actions à icônes. Les éléments séparés (panneaux, boutons, cadres, icônes) iront dans `assets/ui/`.
+Le monde 3D de ce concept est plus détaillé que le style du jeu (low-poly, pensé pour 50 000 unités) : seule l'interface fait foi.
+
 ### Modèles 3D (`blender/`)
 `modeles_p1.py` génère 9 modèles simples par script. **Codex** prend en charge les vrais modèles avec un générateur 3D local,
 sur la branche `modeles-3d`, dans `blender/` uniquement (fichiers `blender/export/<id>.glb`, id = celui de `data/units.json`).
