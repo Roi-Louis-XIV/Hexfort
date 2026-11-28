@@ -86,6 +86,10 @@ les fichiers `data/*.json` en sont la traduction chiffrée et font foi pour le c
 - **Brouillard de guerre activable dans le menu de création de partie** : jamais vu (noir), déjà vu (assombri), visible.
   Il est calculé par l'affichage seulement (vision des unités et bâtiments dans les données) : la simulation reste
   identique pour tous ; la horde n'est dessinée que dans les zones visibles.
+- **Tout se fait à la souris** : barre de commandes en bas de l'écran (fortifications, bâtiments, recherches, âge, portes,
+  posture, formation, options, menu) et boutons du contexte (types à poser, unités à produire, recherches) avec coûts en infobulle.
+  Les raccourcis clavier sont un plus, **tous modifiables dans Options** (défauts dans `data/touches.json`,
+  choix du joueur dans `user://touches.json`). Ne jamais coder une touche en dur : passer par `Raccourcis`.
 - **Douves** : le joueur ne les franchit que par un pont ; la horde peut y nager très lentement (sinon une base entourée serait imprenable).
 - Un humain fait 1,8 m ; 1 case = 1 m. Tous les soldats humains partagent le même corps ; seuls l'équipement et le casque changent
   (archer : chapel de fer rond ; cavalerie : heaume à plumet). La horde est noire, seuls les yeux sont rouges.
@@ -120,7 +124,9 @@ les fichiers `data/*.json` en sont la traduction chiffrée et font foi pour le c
 - `Simulation.Modifiers.cs` : effets chiffrés des technologies (`modificateurs` de `techs.json`), recalculés à chaque recherche.
 
 ### Jeu (`src/Game`, Godot)
-- `MenuPartie.cs` : menu de création de partie (taille de carte, brouillard, graine) → `GameSettings`. F10 y revient.
+- `MenuPartie.cs` : menu de création de partie (taille de carte, brouillard, graine, accès aux options) → `GameSettings`.
+- `BarreCommandes.cs` : barre de boutons en bas de l'écran ; appelle les méthodes publiques de `Main` (`ToggleWallMode`, `Train`…).
+- `Raccourcis.cs` / `MenuOptions.cs` : raccourcis configurables (positions physiques des touches, échange en cas de doublon).
 - `Main.cs` : boucle à pas fixe (20 ticks/s) + interpolation, entrées clavier/souris → commandes, sélection, panneaux.
 - `FogOfWar.cs` : brouillard du joueur local (zones de 2 m, voile transparent au-dessus du terrain).
 - `RtsCamera.cs` : zoom vers le curseur, inclinaison qui se redresse en dézoomant, vue stratégique (`Strategic`).
@@ -165,7 +171,7 @@ Partiel ou manquant :
 - Réparation des murs et du centre-ville ; amélioration des murs immédiate (sans paysans).
 - Commerce, marché, caravanes, aide entre alliés (ressources et unités), modes Roi et Merveille.
 - Multijoueur lockstep, test de performance au lancement, plafond d'unités.
-- Interface en boutons et icônes, mini-carte, sauvegarde, menus (au-delà du menu de création), sons, options.
+- Icônes sur les boutons, panneaux plus jolis, mini-carte, sauvegarde, menus (au-delà du menu de création), sons, options.
 - Une cité par joueur sur les grandes cartes (aujourd'hui un seul joueur au centre).
 - Données embarquées dans le jeu exporté (aujourd'hui lues dans le dossier du projet via `res://data`).
 

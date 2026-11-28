@@ -19,6 +19,7 @@ public sealed class GameSettings
 public partial class MenuPartie : CanvasLayer
 {
     public event Action<GameSettings> Lancer;
+    public event Action Options;
 
     private readonly GameData _data;
     private readonly GameSettings _defaut;
@@ -66,6 +67,10 @@ public partial class MenuPartie : CanvasLayer
         var lancer = new Button { Text = Textes.T("menu_lancer"), CustomMinimumSize = new Vector2(0, 48) };
         lancer.Pressed += OnLancer;
         boite.AddChild(lancer);
+
+        var options = new Button { Text = Textes.T("menu_options") };
+        options.Pressed += () => Options?.Invoke();
+        boite.AddChild(options);
     }
 
     private static Label Titre(string texte, int taille)

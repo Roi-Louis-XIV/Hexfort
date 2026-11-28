@@ -20,6 +20,72 @@ public partial class Main : Node3D
     private FogOfWar _fog;
     private GameSettings _settings;
     private bool _inMenu;
+    private bool _paused;      // options ouvertes : la partie est en pause
+    private BarreCommandes _barre;
+
+    // ------------------------------------------------------------------ Accès pour la barre de commandes
+    public Simulation Sim => _inMenu ? null : _sim;
+    public bool WallMode => _buildMode;
+    public bool PlaceMode => _placeMode;
+    public bool ResearchOpen => _researchOpen;
+    public int ResearchPage => _researchPage;
+    public int SelectedBuildingIndex => _selectedBuilding;
+
+    public void ToggleWallMode()
+    {
+        _buildMode = !_buildMode;
+        _placeMode = false;
+        _researchOpen = false;
+        CancelBuildDrag();
+        _hud.Selection.Active = false;
+    }
+
+    public void TogglePlaceMode()
+    {
+        _placeMode = !_placeMode;
+        _buildMode = false;
+        _researchOpen = false;
+        CancelBuildDrag();
+    }
+
+    public void SelectPlaceType(int type) { _placeType = type; _placeMode = true; _buildMode = false; }
+    public void SelectFortType(int fort) { _fortType = fort; _buildMode = true; _placeMode = false; }
+
+    public void ToggleResearch()
+    {
+        _researchOpen = !_researchOpen;
+        _researchPage = 0;
+        if (_researchOpen) { _buildMode = false; _placeMode = false; }
+    }
+
+    public void ChangeResearchPage(int delta) => _researchPage = Mathf.Max(0, _researchPage + delta);
+    public void StartResearch(int tech) => _sim.Enqueue(new StartResearchCommand { Tech = tech });
+    public List<int> ResearchList() { RefreshResearchList(); return _researchList; }
+    public void AdvanceAge() => _sim.Enqueue(new AdvanceAgeCommand());
+    public void ToggleGates() => _sim.Enqueue(new ToggleGatesCommand { Open = !_sim.GatesOpen });
+
+    public void Train(int kind, int count)
+    {
+        if (_selectedBuilding >= 0) _sim.Enqueue(new TrainUnitsCommand { Building = _selectedBuilding, Kind = kind, Count = count });
+    }
+
+    public void CycleStance()
+    {
+        _stanceCycle = (byte)((_stanceCycle + 1) % 3);
+        SelectedUnits(false, out int[] su, out int[] sg);
+        _sim.Enqueue(new SetStanceCommand { Units = su, Generations = sg, Stance = _stanceCycle });
+    }
+
+    public void CycleFormation() => _formation = (byte)((_formation + 1) % 4);
+
+    /// <summary>Options (raccourcis clavier). En partie, le jeu est en pause tant qu'elles sont ouvertes.</summary>
+    public void OpenOptions()
+    {
+        _paused = true;
+        var options = new MenuOptions();
+        options.Fermer += () => { options.QueueFree(); _paused = false; };
+        AddChild(options);
+    }
     private int _frame;
     private RtsCamera _camera;
     private UnitRenderer _units;
@@ -61,16 +127,18 @@ public partial class Main : Node3D
     }
 
     /// <summary>Menu de création de partie (taille de la carte, brouillard de guerre, graine).</summary>
-    private void ShowMenu()
+    public void ShowMenu()
     {
         foreach (Node child in GetChildren()) child.QueueFree();
         string dataDir = ProjectSettings.GlobalizePath("res://data");
         _data = GameData.Load(dataDir);
         Textes.Charger(dataDir);
+        Raccourcis.Charger(dataDir);
         _settings ??= new GameSettings { MapSizeCells = _data.DefaultMapSize, FogOfWar = _data.FogOfWarDefault, Seed = Seed };
         _inMenu = true;
         var menu = new MenuPartie(_data, _settings);
         menu.Lancer += s => { _settings = s; StartNewGame(); };
+        menu.Options += OpenOptions;
         AddChild(menu);
     }
 
@@ -93,6 +161,8 @@ public partial class Main : Node3D
         string dataDir = ProjectSettings.GlobalizePath("res://data");
         _data = GameData.Load(dataDir);
         Textes.Charger(dataDir);
+        Raccourcis.Charger(dataDir);
+        _paused = false;
         _placeType = Mathf.Max(0, _data.BuildingIndexOf("maison"));
         _fortType = 0;
         for (int f = 0; f < _data.Forts.Count; f++) if (_data.Forts[f].Id == "palissade") _fortType = f;
@@ -116,11 +186,13 @@ public partial class Main : Node3D
 
         _hud = new Hud();
         AddChild(_hud);
+        _barre = new BarreCommandes(this);
+        AddChild(_barre);
     }
 
     public override void _Process(double delta)
     {
-        if (_inMenu || _sim == null) return;
+        if (_inMenu || _sim == null || _paused) return;
         _now += delta;
         _accumulator += delta;
         int steps = 0;
@@ -148,7 +220,7 @@ public partial class Main : Node3D
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (_inMenu || _sim == null) return;
+        if (_inMenu || _sim == null || _paused) return;
         if (@event is InputEventMouseButton mouseButton) HandleMouseButton(mouseButton);
         else if (@event is InputEventMouseMotion motion) HandleMouseMotion(motion);
         else if (@event is InputEventKey key && key.Pressed && !key.Echo) HandleKey(key);
@@ -238,96 +310,40 @@ public partial class Main : Node3D
             return;
         }
 
-        switch (physical)
+        // Les raccourcis viennent de data/touches.json et des choix du joueur (Options).
+        switch (Raccourcis.Action(physical))
         {
-            case Key.B:
-                _buildMode = !_buildMode;
-                _placeMode = false;
-                CancelBuildDrag();
-                _hud.Selection.Active = false;
-                break;
-            case Key.Escape:
+            case "fortifications": ToggleWallMode(); break;
+            case "batiments": TogglePlaceMode(); break;
+            case "annuler":
                 if (_placeMode) { _placeMode = false; CancelBuildDrag(); }
                 else if (_buildMode) { _buildMode = false; CancelBuildDrag(); }
                 else if (_researchOpen) _researchOpen = false;
                 else { _selected.Clear(); _selectedGen.Clear(); _selectedBuilding = -1; }
                 break;
-            case Key.V:
-                _placeMode = !_placeMode;
-                _buildMode = false;
-                CancelBuildDrag();
-                break;
-            case Key.F1:
-                CyclePlaceType(-1);
-                break;
-            case Key.F5:
-                _fortType = (_fortType + _data.Forts.Count - 1) % Mathf.Max(1, _data.Forts.Count);
-                break;
-            case Key.F6:
-                _fortType = (_fortType + 1) % Mathf.Max(1, _data.Forts.Count);
-                break;
-            case Key.L:
-                _sim.Enqueue(new ToggleGatesCommand { Open = !_sim.GatesOpen });
-                break;
-            case Key.T:
-            {
-                _stanceCycle = (byte)((_stanceCycle + 1) % 3);
-                SelectedUnits(false, out int[] su, out int[] sg);
-                _sim.Enqueue(new SetStanceCommand { Units = su, Generations = sg, Stance = _stanceCycle });
-                break;
-            }
-            case Key.F:
-                _formation = (byte)((_formation + 1) % 4);
-                break;
-            case Key.F10:
-                ShowMenu();
-                break;
-            case Key.F2:
-                CyclePlaceType(1);
-                break;
-            case Key.F3:
-                _researchPage = Mathf.Max(0, _researchPage - 1);
-                break;
-            case Key.F4:
-                _researchPage++;
-                break;
-            case Key.G:
-                _researchOpen = !_researchOpen;
-                _researchPage = 0;
-                break;
-            case Key.X:
-                _sim.Enqueue(new AdvanceAgeCommand());
-                break;
-            case Key.H:
-                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.ManAtArms, Count = e.ShiftPressed ? 50 : 10 });
-                break;
-            case Key.J:
-                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Archer, Count = e.ShiftPressed ? 50 : 10 });
-                break;
-            case Key.K:
-                _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Peasant, Count = e.ShiftPressed ? 25 : 5 });
-                break;
-            case Key.F8:
-                _sim.Enqueue(new AddResourcesCommand { Amount = 1000, ResearchPoints = 1000 });
-                break;
-            case Key.Tab:
-                SelectAllOfKind(UnitKind.Peasant, idleOnly: true);
-                break;
-            case Key.N:
-                _sim.Enqueue(new NextWaveCommand());
-                break;
-            case Key.Pageup:
-                _sim.Enqueue(new SetWaveScaleCommand { Percent = _sim.WaveScalePercent * 2 });
-                break;
-            case Key.Pagedown:
-                _sim.Enqueue(new SetWaveScaleCommand { Percent = _sim.WaveScalePercent / 2 });
-                break;
-            case Key.F9:
-                _sim.Enqueue(new BenchmarkCommand { EnemyCount = 20000 });
-                break;
-            case Key.R:
-                if (e.CtrlPressed || _sim.GameOver) StartNewGame();
-                break;
+            case "batiment_precedent": CyclePlaceType(-1); break;
+            case "batiment_suivant": CyclePlaceType(1); break;
+            case "fortif_precedente": SelectFortType((_fortType + _data.Forts.Count - 1) % Mathf.Max(1, _data.Forts.Count)); break;
+            case "fortif_suivante": SelectFortType((_fortType + 1) % Mathf.Max(1, _data.Forts.Count)); break;
+            case "portes": ToggleGates(); break;
+            case "posture": CycleStance(); break;
+            case "formation": CycleFormation(); break;
+            case "menu": ShowMenu(); break;
+            case "options": OpenOptions(); break;
+            case "page_precedente": ChangeResearchPage(-1); break;
+            case "page_suivante": ChangeResearchPage(1); break;
+            case "recherches": ToggleResearch(); break;
+            case "age_suivant": AdvanceAge(); break;
+            case "test_soldats": _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.ManAtArms, Count = e.ShiftPressed ? 50 : 10 }); break;
+            case "test_archers": _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Archer, Count = e.ShiftPressed ? 50 : 10 }); break;
+            case "test_paysans": _sim.Enqueue(new SpawnUnitsCommand { Kind = UnitKind.Peasant, Count = e.ShiftPressed ? 25 : 5 }); break;
+            case "test_ressources": _sim.Enqueue(new AddResourcesCommand { Amount = 1000, ResearchPoints = 1000 }); break;
+            case "paysans_inactifs": SelectAllOfKind(UnitKind.Peasant, idleOnly: true); break;
+            case "vague_suivante": _sim.Enqueue(new NextWaveCommand()); break;
+            case "vagues_plus": _sim.Enqueue(new SetWaveScaleCommand { Percent = _sim.WaveScalePercent * 2 }); break;
+            case "vagues_moins": _sim.Enqueue(new SetWaveScaleCommand { Percent = _sim.WaveScalePercent / 2 }); break;
+            case "test_perf": _sim.Enqueue(new BenchmarkCommand { EnemyCount = 20000 }); break;
+            case "recommencer": if (e.CtrlPressed || _sim.GameOver) StartNewGame(); break;
         }
     }
 

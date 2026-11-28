@@ -35,6 +35,9 @@ par la version exacte de Godot installée (par exemple `4.5.1`).
 
 ## Commandes
 
+Toutes les actions sont aussi dans la **barre de boutons en bas de l'écran**. Les touches ci-dessous sont celles par défaut :
+elles se changent dans **Options** (menu de création de partie ou F11).
+
 | Action | Touches |
 | --- | --- |
 | Déplacer la caméra | ZQSD (AZERTY) / WASD (QWERTY) ou flèches |

@@ -25,7 +25,8 @@ public partial class Hud : CanvasLayer
         Help.AnchorTop = 1f;
         Help.AnchorBottom = 1f;
         Help.OffsetLeft = 12f;
-        Help.OffsetTop = -100f;
+        Help.OffsetTop = -205f;
+        Help.OffsetBottom = -155f;
         AddChild(Help);
 
         Panel = MakeLabel(15);

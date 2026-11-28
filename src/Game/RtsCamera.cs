@@ -50,10 +50,11 @@ public partial class RtsCamera : Node3D
     {
         float dt = (float)delta;
         Vector3 move = Vector3.Zero;
-        if (Input.IsPhysicalKeyPressed(Key.W) || Input.IsKeyPressed(Key.Up)) move.Z -= 1f;
-        if (Input.IsPhysicalKeyPressed(Key.S) || Input.IsKeyPressed(Key.Down)) move.Z += 1f;
-        if (Input.IsPhysicalKeyPressed(Key.A) || Input.IsKeyPressed(Key.Left)) move.X -= 1f;
-        if (Input.IsPhysicalKeyPressed(Key.D) || Input.IsKeyPressed(Key.Right)) move.X += 1f;
+        // Touches modifiables dans Options ; les flèches marchent toujours.
+        if (Raccourcis.Enfoncee("camera_haut") || Input.IsKeyPressed(Key.Up)) move.Z -= 1f;
+        if (Raccourcis.Enfoncee("camera_bas") || Input.IsKeyPressed(Key.Down)) move.Z += 1f;
+        if (Raccourcis.Enfoncee("camera_gauche") || Input.IsKeyPressed(Key.Left)) move.X -= 1f;
+        if (Raccourcis.Enfoncee("camera_droite") || Input.IsKeyPressed(Key.Right)) move.X += 1f;
 
         if (move != Vector3.Zero)
         {
@@ -64,8 +65,8 @@ public partial class RtsCamera : Node3D
         }
 
         // Rotation : Q/E en QWERTY, A/E en AZERTY.
-        if (Input.IsPhysicalKeyPressed(Key.Q)) _yawDegrees += 70f * dt;
-        if (Input.IsPhysicalKeyPressed(Key.E)) _yawDegrees -= 70f * dt;
+        if (Raccourcis.Enfoncee("rotation_gauche")) _yawDegrees += 70f * dt;
+        if (Raccourcis.Enfoncee("rotation_droite")) _yawDegrees -= 70f * dt;
 
         Apply();
     }
