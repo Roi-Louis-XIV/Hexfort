@@ -42,7 +42,7 @@ public sealed partial class Simulation
     private static readonly int[] ResourceAmountByType = { 0, 0, 0, 0, 150, 100, 400, 400 };
 
     /// <summary>États de travail d'un paysan.</summary>
-    private const byte WorkIdle = 0, WorkToResource = 1, WorkGathering = 2, WorkToCore = 3;
+    private const byte WorkIdle = 0, WorkToResource = 1, WorkGathering = 2, WorkToCore = 3, WorkConstruct = 4;
 
     private static readonly string[] SideNames = { "nord", "sud", "ouest", "est" };
 
@@ -67,6 +67,9 @@ public sealed partial class Simulation
     public readonly byte[] WorkState = new byte[MaxUnits];
     private readonly int[] _harvestCell = new int[MaxUnits];
     private readonly byte[] _harvestKind = new byte[MaxUnits];
+    private readonly int[] _buildTarget = new int[MaxUnits]; // chantier du paysan (index de bâtiment) ou -1
+    private readonly int[] _fleeTicks = new int[MaxUnits];   // > 0 : le paysan fuit vers le centre-ville
+    public bool IsFleeing(int i) => _fleeTicks[i] > 0;
     public readonly byte[] Kind = new byte[MaxUnits];
     public readonly bool[] Alive = new bool[MaxUnits];
     public int HighWater;
@@ -335,6 +338,7 @@ public sealed partial class Simulation
                 case TrainUnitsCommand train: ApplyTrainUnits(train); break;
                 case StartResearchCommand research: ApplyStartResearch(research); break;
                 case AdvanceAgeCommand _: ApplyAdvanceAge(); break;
+                case ConstructCommand construct: ApplyConstruct(construct); break;
             }
         }
     }
@@ -450,6 +454,8 @@ public sealed partial class Simulation
         Carry[i] = 0;
         WorkState[i] = WorkIdle;
         _harvestCell[i] = -1;
+        _buildTarget[i] = -1;
+        _fleeTicks[i] = 0;
         _target[i] = -1;
         _chase[i] = -1;
         Generation[i]++;
@@ -646,7 +652,31 @@ public sealed partial class Simulation
         int team = def.Team;
         int cell = Grid.CellIndexAtMm(X[i], Y[i]);
 
-        // 0. Les paysans au travail ne se battent pas : ils récoltent et rapportent.
+        // 0. Les paysans ne se battent pas : à l'approche d'un ennemi ils fuient vers le centre-ville,
+        //    puis reprennent leur travail (récolte ou chantier) quand le danger est passé.
+        if (Kind[i] == (byte)UnitKind.Peasant)
+        {
+            if (((i + Tick) & 3) == 0 && FindTarget(i, team, Data != null ? Data.FleeRangeMm : 12000) >= 0)
+                _fleeTicks[i] = Data != null ? Data.FleeTicks : 120;
+            if (_fleeTicks[i] > 0)
+            {
+                _fleeTicks[i]--;
+                if (_coreField.Dist[cell] > 14)
+                {
+                    int toCore = _coreField.Next[cell];
+                    if (toCore >= 0) MoveToward(i, def, Grid.CenterMmX(toCore), Grid.CenterMmY(toCore));
+                    else MoveToward(i, def, CoreCenterXMm, CoreCenterYMm);
+                }
+                Separate(i, def);
+                return;
+            }
+        }
+        if (WorkState[i] == WorkConstruct)
+        {
+            UpdateBuilder(i, def, cell);
+            Separate(i, def);
+            return;
+        }
         if (WorkState[i] != WorkIdle)
         {
             UpdatePeasantWork(i, def, cell);

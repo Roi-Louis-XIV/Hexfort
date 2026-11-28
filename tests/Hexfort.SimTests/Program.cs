@@ -179,30 +179,25 @@ public static class Program
 
     private static void TestKingdom()
     {
-        Console.WriteLine("\nBâtiments, production, recherche, âges");
+        Console.WriteLine("\nBâtiments, chantiers, production, recherche, âges");
         var sim = new Simulation(5, _data);
         int caserne = _data.BuildingIndexOf("caserne");
         int maison = _data.BuildingIndexOf("maison");
-        int techCaserne = _data.TechIndexOf("caserne");
         int cx = sim.CoreCenterXMm / 1000 + 6, cy = sim.CoreCenterYMm / 1000 - 2;
 
-        sim.Enqueue(new PlaceBuildingCommand { BuildingType = caserne, CellX = cx, CellY = cy });
-        sim.Step();
-        Check(sim.Buildings.Count == 0, "la caserne est verrouillée tant que sa technologie n'est pas recherchée");
+        var peasants = new System.Collections.Generic.List<int>();
+        var gens = new System.Collections.Generic.List<int>();
+        for (int i = 0; i < sim.HighWater; i++)
+            if (sim.Alive[i] && sim.Kind[i] == (byte)UnitKind.Peasant && peasants.Count < 5) { peasants.Add(i); gens.Add(sim.Generation[i]); }
 
         sim.Enqueue(new AddResourcesCommand { Amount = 5000, ResearchPoints = 5000 });
-        sim.Enqueue(new StartResearchCommand { Tech = techCaserne });
-        sim.Step();
-        Check(sim.ActiveTech == techCaserne, "la recherche de la caserne démarre");
-        for (int t = 0; t < 20 * 60 && sim.ActiveTech >= 0; t++) sim.Step();
-        Check(sim.IsTechDone(techCaserne), "la recherche se termine");
-
-        sim.Enqueue(new PlaceBuildingCommand { BuildingType = caserne, CellX = cx, CellY = cy });
+        sim.Enqueue(new PlaceBuildingCommand { BuildingType = caserne, CellX = cx, CellY = cy, Builders = peasants.ToArray(), BuilderGenerations = gens.ToArray() });
         sim.Enqueue(new PlaceBuildingCommand { BuildingType = maison, CellX = cx, CellY = cy + 6 });
         sim.Step();
-        Check(sim.Buildings.Count == 2, $"caserne et maison posées ({sim.Buildings.Count})");
-        for (int t = 0; t < 20 * 60 && !sim.Buildings[0].Built; t++) sim.Step();
-        Check(sim.Buildings[0].Built, "la caserne se construit");
+        Check(sim.Buildings.Count == 2, $"caserne (disponible dès le départ) et maison posées ({sim.Buildings.Count})");
+        for (int t = 0; t < 20 * 90 && !sim.Buildings[0].Built; t++) sim.Step();
+        Check(sim.Buildings[0].Built, "5 paysans construisent la caserne");
+        Check(!sim.Buildings[1].Built, "la maison sans paysan ne se construit pas toute seule");
 
         int milicien = UnitDefs.IndexOf("milicien");
         int before = CountKind(sim, (UnitKind)milicien);

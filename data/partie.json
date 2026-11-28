@@ -1,5 +1,5 @@
 {
-  "_note": "Réglages de début de partie et règles générales de la simulation.",
+  "_note": "Réglages de début de partie et règles générales de la simulation. Les paysans fuient vers le centre-ville quand un ennemi approche à moins de paysans_fuite_portee_cases, et reprennent leur travail paysans_fuite_duree_s après le départ du dernier ennemi.",
   "ressources_depart": {
     "nourriture": 400,
     "bois": 300,
@@ -24,5 +24,7 @@
   "facteur_vitesse_pourcent": 60,
   "portee_melee_en_plus_du_rayon_cases": 0.8,
   "portee_minimale_tir_cases": 3,
-  "file_production_max": 20
+  "file_production_max": 20,
+  "paysans_fuite_portee_cases": 12,
+  "paysans_fuite_duree_s": 6
 }

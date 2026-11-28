@@ -35,6 +35,10 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
   files de production payées à l'ajout, population (maisons + centre-ville + bonus de départ), recherche
   (une à la fois, payée en points de recherche, choix exclusifs ×5 ou ×2 avec Archives royales),
   niveaux de bâtiments appliqués à tous les bâtiments du type, passage d'âge, dégâts de la horde sur les bâtiments.
+  Les chantiers n'avancent qu'avec des paysans (100 % pour le premier, +60 % par paysan suivant, 8 au plus).
+  Caserne et archerie sont disponibles dès le départ, sans recherche.
+- Paysans : ils ne se battent pas ; un ennemi à moins de 12 cases les fait fuir vers le centre-ville,
+  et ils reprennent leur travail 6 s après (réglages dans `partie.json`).
 - `src/Sim/Grid.cs` : grille 1 case = 1 m (vide, rocher, mur, centre-ville, baies, arbre, pierre, or),
   points de vie des murs, quantités de ressources,
   `FlowField` (Dijkstra entier ; la horde peut traverser un mur en le détruisant, avec un coût).
@@ -52,7 +56,7 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 
 1. Faire compiler le jeu et les tests (le code a été écrit sans compilateur), mesurer 50 000 unités.
 2. Code écrit sans compilateur à vérifier : chargement des données, bâtiments, production, recherche, âges (test `TestKingdom`).
-   À faire ensuite : effets chiffrés des technologies (aujourd'hui seul leur texte existe), paysans qui construisent,
+   À faire ensuite : effets chiffrés des technologies (aujourd'hui seul leur texte existe), réparation par les paysans,
    fermes et points de dépôt, emplacement d'apparition et point de ralliement, interface en boutons.
 3. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
 4. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement

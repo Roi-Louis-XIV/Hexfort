@@ -63,6 +63,16 @@ public sealed class PlaceBuildingCommand : Command
     public int BuildingType;
     public int CellX;
     public int CellY;
+    public int[] Builders;            // paysans envoyés aussitôt sur le chantier (facultatif)
+    public int[] BuilderGenerations;
+}
+
+/// <summary>Envoie des paysans travailler sur un chantier (index dans Simulation.Buildings).</summary>
+public sealed class ConstructCommand : Command
+{
+    public int[] Units;
+    public int[] Generations;
+    public int Building;
 }
 
 /// <summary>Ajoute des unités à la file de production d'un bâtiment (paiement à l'ajout).</summary>

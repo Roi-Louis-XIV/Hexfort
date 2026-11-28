@@ -46,7 +46,8 @@ par la version exacte de Godot installée (par exemple `4.5.1`).
 | Construire des murs | B, puis glisser au sol ; Échap pour sortir |
 | Récolter | Sélectionner des paysans, clic droit sur un arbre, des baies, de la pierre ou de l'or |
 | Sélectionner les paysans inactifs | Tab |
-| Poser un bâtiment | V, puis F1 / F2 pour choisir, clic gauche pour poser ; Échap pour sortir |
+| Poser un bâtiment | Sélectionner des paysans, V, F1 / F2 pour choisir, clic gauche pour poser : les paysans vont construire. Échap pour sortir |
+| Envoyer des paysans sur un chantier | Clic droit sur le chantier |
 | Sélectionner un bâtiment | Clic gauche dessus (sans unité dessous) |
 | Produire dans le bâtiment sélectionné | Alt + 1..9 (avec Maj : ×5) |
 | Recherches | G pour ouvrir, Alt + 1..9 pour lancer, F3 / F4 pour changer de page |

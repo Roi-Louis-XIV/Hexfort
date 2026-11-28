@@ -4,26 +4,26 @@
   "multiplicateur_avec_archives_royales": 2,
   "technologies": [
     {
-      "id": "caserne",
-      "nom": "Caserne",
+      "id": "exercices_militaires",
+      "nom": "Exercices militaires",
       "branche": "militaire",
       "age": 1,
-      "type": "batiment",
+      "type": "amelioration",
       "exclusif_avec": null,
       "cout_pr": 20,
-      "duree_s": 45,
-      "effet": "Débloque le Milicien et l'Homme d'armes, corps à corps"
+      "duree_s": 15,
+      "effet": "Unités de la caserne formées 10 % plus vite"
     },
     {
-      "id": "archerie",
-      "nom": "Archerie",
+      "id": "buttes_de_tir",
+      "nom": "Buttes de tir",
       "branche": "militaire",
       "age": 1,
-      "type": "batiment",
+      "type": "amelioration",
       "exclusif_avec": null,
       "cout_pr": 20,
-      "duree_s": 45,
-      "effet": "Débloque l'Archer, distance"
+      "duree_s": 15,
+      "effet": "Tireurs de l'archerie formés 10 % plus vite"
     },
     {
       "id": "armes_affutees",
@@ -2395,7 +2395,7 @@
       "age": 3,
       "type": "amelioration_batiment",
       "exclusif_avec": null,
-      "requiert": "caserne",
+      "requiert": null,
       "batiment": "caserne",
       "cout_pr": 80,
       "duree_s": 60,
@@ -2421,7 +2421,7 @@
       "age": 3,
       "type": "amelioration_batiment",
       "exclusif_avec": null,
-      "requiert": "archerie",
+      "requiert": null,
       "batiment": "archerie",
       "cout_pr": 80,
       "duree_s": 60,

@@ -71,6 +71,10 @@ public sealed class GameData
     public int ArmorPercentPerPoint = 8;
     public int ArmorMaxPercent = 80;
     public int CoreBuildingIndex = -1;
+    public int FleeRangeMm = 12000;      // les paysans fuient un ennemi plus proche que ça
+    public int FleeTicks = 120;          // et reprennent le travail après ce délai sans ennemi
+    public int BuilderBonusPercent = 60; // vitesse de chantier ajoutée par paysan en plus du premier
+    public int MaxBuilders = 8;
 
     private readonly Dictionary<string, int> _buildingIndex = new Dictionary<string, int>();
     private readonly Dictionary<string, int> _techIndex = new Dictionary<string, int>();
@@ -118,10 +122,14 @@ public sealed class GameData
         data.MaxQueue = Int(s, "file_production_max", 20);
         data.StartPopulationBonus = Int(s, "population_offerte_au_depart", 0);
         data.StartResources = Cost(s.GetProperty("ressources_depart"));
+        data.FleeRangeMm = Mm(Dec(s, "paysans_fuite_portee_cases", 12m));
+        data.FleeTicks = Ticks(Dec(s, "paysans_fuite_duree_s", 6m));
 
         JsonElement rules = buildings.RootElement.GetProperty("regles");
         data.ArmorPercentPerPoint = Int(rules, "armure_reduction_par_point_pourcent", 8);
         data.ArmorMaxPercent = Int(rules, "armure_reduction_max_pourcent", 80);
+        data.BuilderBonusPercent = Int(rules, "acceleration_par_paysan_pourcent", 60);
+        data.MaxBuilders = Int(rules, "paysans_max_par_chantier", 8);
         data.ExclusiveMultiplier = Int(techs.RootElement, "multiplicateur_choix_non_pris", 5);
         data.ArchivesMultiplier = Int(techs.RootElement, "multiplicateur_avec_archives_royales", 2);
 
