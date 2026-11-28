@@ -23,7 +23,7 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 5. **Jeu piloté par les données** : aucune stat ni aucun nom en dur dans le code. Stats, coûts, noms d'unités, de bâtiments,
    de technologies et d'âges, et textes d'interface viennent de `data/*.json` (textes à extraire dans `data/textes/fr.json`),
    pour équilibrer et renommer sans recompiler.
-6. **Bâtiments à niveaux** : chaque bâtiment a 3 niveaux (PV, coût, efficacité) ; les niveaux 2 et 3 se débloquent par la recherche.
+6. **Bâtiments à niveaux** : chaque bâtiment a 3 niveaux (PV, coût, efficacité) ; les niveaux 2 et 3 se débloquent par la recherche, qui améliore aussitôt et gratuitement tous les bâtiments du type ; un bâtiment construit ensuite naît au niveau recherché.
 
 ## Architecture actuelle
 

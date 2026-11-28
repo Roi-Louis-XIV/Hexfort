@@ -1,5 +1,5 @@
 {
-  "_note": "Onglet Unités et bâtiments du doc. Chaque bâtiment a 3 niveaux : le niveau 2 (âge de base +2) et le niveau 3 (âge +4) se débloquent par une recherche (techs.json, type amelioration_batiment), puis s'achètent bâtiment par bâtiment. Le centre-ville progresse aussi avec les passages d'âge et la citadelle. Coûts des bâtiments d'économie fixés de 80 à 300 selon l'âge. Valeurs indicatives, à équilibrer.",
+  "_note": "Onglet Unités et bâtiments du doc. Chaque bâtiment a 3 niveaux. Le niveau 2 (âge de base +2) et le niveau 3 (âge +4) se débloquent par une recherche (techs.json, type amelioration_batiment) : elle améliore aussitôt et gratuitement tous les bâtiments du joueur de ce type, PV actuels augmentés en proportion. Un bâtiment construit ensuite naît au niveau recherché, au coût cout_construction de ce niveau (x1,3 puis x1,7). Le centre-ville progresse aussi avec les passages d'âge et la citadelle. Valeurs indicatives, à équilibrer.",
   "regles": {
     "acceleration_par_paysan_pourcent": 60,
     "paysans_max_par_chantier": 8,
@@ -10,7 +10,9 @@
     "bonus_portee_murs_hauts_pourcent": 20,
     "charge_distance_min_cases": 5,
     "armure_reduction_par_point_pourcent": 8,
-    "armure_reduction_max_pourcent": 80
+    "armure_reduction_max_pourcent": 80,
+    "amelioration_par_recherche_globale": true,
+    "pv_actuels_proportionnels_au_changement_de_niveau": true
   },
   "batiments": [
     {
@@ -30,37 +32,27 @@
         {
           "niveau": 1,
           "pv": 5000,
-          "cout": null,
           "technologie": null,
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": null
         },
         {
           "niveau": 2,
           "pv": 8000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 80,
-            "pierre": 190,
-            "or": 110
-          },
-          "temps_s": 45,
           "technologie": "centre_ville_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": null,
+          "temps_construction_s": null
         },
         {
           "niveau": 3,
           "pv": 12500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 150,
-            "pierre": 380,
-            "or": 220
-          },
-          "temps_s": 90,
           "technologie": "centre_ville_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": null,
+          "temps_construction_s": null
         }
       ]
     },
@@ -83,37 +75,42 @@
         {
           "niveau": 1,
           "pv": 200,
-          "cout": null,
           "technologie": null,
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 300,
-          "cout": {
-            "nourriture": 0,
-            "bois": 0,
-            "pierre": 10,
-            "or": 10
-          },
-          "temps_s": 11,
           "technologie": "maison_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 20
         },
         {
           "niveau": 3,
           "pv": 500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 10,
-            "pierre": 20,
-            "or": 10
-          },
-          "temps_s": 22,
           "technologie": "maison_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 50,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 26
         }
       ]
     },
@@ -136,37 +133,42 @@
         {
           "niveau": 1,
           "pv": 400,
-          "cout": null,
           "technologie": null,
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 50,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 650,
-          "cout": {
-            "nourriture": 0,
-            "bois": 10,
-            "pierre": 20,
-            "or": 10
-          },
-          "temps_s": 15,
           "technologie": "camp_de_bucherons_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 65,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 26
         },
         {
           "niveau": 3,
           "pv": 1000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 40,
-            "or": 20
-          },
-          "temps_s": 30,
           "technologie": "camp_de_bucherons_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 85,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 34
         }
       ]
     },
@@ -189,37 +191,42 @@
         {
           "niveau": 1,
           "pv": 300,
-          "cout": null,
           "technologie": null,
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 60,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 10,
-            "pierre": 20,
-            "or": 10
-          },
-          "temps_s": 15,
           "technologie": "ferme_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 26
         },
         {
           "niveau": 3,
           "pv": 750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 40,
-            "or": 30
-          },
-          "temps_s": 30,
           "technologie": "ferme_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 100,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 34
         }
       ]
     },
@@ -245,37 +252,42 @@
         {
           "niveau": 1,
           "pv": 1000,
-          "cout": null,
           "technologie": "marche",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 150,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 1600,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 60,
-            "or": 30
-          },
-          "temps_s": 34,
           "technologie": "marche_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 195,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 58
         },
         {
           "niveau": 3,
           "pv": 2500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 110,
-            "or": 70
-          },
-          "temps_s": 68,
           "technologie": "marche_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 255,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 76
         }
       ]
     },
@@ -309,37 +321,42 @@
         {
           "niveau": 1,
           "pv": 1200,
-          "cout": null,
           "technologie": "caserne",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 150,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 1900,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 60,
-            "or": 30
-          },
-          "temps_s": 30,
           "technologie": "caserne_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 195,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 52
         },
         {
           "niveau": 3,
           "pv": 3000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 110,
-            "or": 70
-          },
-          "temps_s": 60,
           "technologie": "caserne_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 255,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 68
         }
       ]
     },
@@ -371,37 +388,42 @@
         {
           "niveau": 1,
           "pv": 1200,
-          "cout": null,
           "technologie": "archerie",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 175,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 1900,
-          "cout": {
-            "nourriture": 0,
-            "bois": 30,
-            "pierre": 60,
-            "or": 40
-          },
-          "temps_s": 30,
           "technologie": "archerie_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 230,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 52
         },
         {
           "niveau": 3,
           "pv": 3000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 50,
-            "pierre": 130,
-            "or": 80
-          },
-          "temps_s": 60,
           "technologie": "archerie_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 300,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 68
         }
       ]
     },
@@ -434,37 +456,42 @@
         {
           "niveau": 1,
           "pv": 1200,
-          "cout": null,
           "technologie": "ecurie",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 150,
+            "pierre": 0,
+            "or": 50
+          }
         },
         {
           "niveau": 2,
           "pv": 1900,
-          "cout": {
-            "nourriture": 0,
-            "bois": 30,
-            "pierre": 80,
-            "or": 40
-          },
-          "temps_s": 34,
           "technologie": "ecurie_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 195,
+            "pierre": 0,
+            "or": 65
+          },
+          "temps_construction_s": 58
         },
         {
           "niveau": 3,
           "pv": 3000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 60,
-            "pierre": 150,
-            "or": 90
-          },
-          "temps_s": 68,
           "technologie": "ecurie_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 255,
+            "pierre": 0,
+            "or": 85
+          },
+          "temps_construction_s": 76
         }
       ]
     },
@@ -494,37 +521,42 @@
         {
           "niveau": 1,
           "pv": 1500,
-          "cout": null,
           "technologie": "atelier_de_siege",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 200,
+            "pierre": 50,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 2400,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 100,
-            "or": 50
-          },
-          "temps_s": 38,
           "technologie": "atelier_de_siege_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 260,
+            "pierre": 65,
+            "or": 0
+          },
+          "temps_construction_s": 65
         },
         {
           "niveau": 3,
           "pv": 3750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 80,
-            "pierre": 190,
-            "or": 110
-          },
-          "temps_s": 75,
           "technologie": "atelier_de_siege_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 340,
+            "pierre": 85,
+            "or": 0
+          },
+          "temps_construction_s": 85
         }
       ]
     },
@@ -549,37 +581,42 @@
         {
           "niveau": 1,
           "pv": 1500,
-          "cout": null,
           "technologie": "hospitaliers",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 150,
+            "or": 100
+          }
         },
         {
           "niveau": 2,
           "pv": 2400,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 100,
-            "or": 50
-          },
-          "temps_s": 45,
           "technologie": "hospitaliers_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 195,
+            "or": 130
+          },
+          "temps_construction_s": 78
         },
         {
           "niveau": 3,
           "pv": 3750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 80,
-            "pierre": 190,
-            "or": 110
-          },
-          "temps_s": 90,
           "technologie": "hospitaliers_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 255,
+            "or": 170
+          },
+          "temps_construction_s": 102
         }
       ]
     },
@@ -605,37 +642,42 @@
         {
           "niveau": 1,
           "pv": 2000,
-          "cout": null,
           "technologie": "academie_militaire",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 300,
+            "or": 200
+          }
         },
         {
           "niveau": 2,
           "pv": 3200,
-          "cout": {
-            "nourriture": 0,
-            "bois": 80,
-            "pierre": 190,
-            "or": 110
-          },
-          "temps_s": 68,
           "technologie": "academie_militaire_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 390,
+            "or": 260
+          },
+          "temps_construction_s": 117
         },
         {
           "niveau": 3,
           "pv": 5000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 150,
-            "pierre": 380,
-            "or": 220
-          },
-          "temps_s": 135,
           "technologie": "academie_militaire_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 510,
+            "or": 340
+          },
+          "temps_construction_s": 153
         }
       ]
     },
@@ -660,37 +702,42 @@
         {
           "niveau": 1,
           "pv": 2500,
-          "cout": null,
           "technologie": "ordre_de_chevalerie",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 400,
+            "or": 300
+          }
         },
         {
           "niveau": 2,
           "pv": 4000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 100,
-            "pierre": 260,
-            "or": 160
-          },
-          "temps_s": 90,
           "technologie": "ordre_de_chevalerie_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 520,
+            "or": 390
+          },
+          "temps_construction_s": 156
         },
         {
           "niveau": 3,
           "pv": 6250,
-          "cout": {
-            "nourriture": 0,
-            "bois": 210,
-            "pierre": 520,
-            "or": 320
-          },
-          "temps_s": 180,
           "technologie": "ordre_de_chevalerie_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 680,
+            "or": 510
+          },
+          "temps_construction_s": 204
         }
       ]
     },
@@ -721,37 +768,42 @@
         {
           "niveau": 1,
           "pv": 3000,
-          "cout": null,
           "technologie": "arsenal",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 400,
+            "or": 400
+          }
         },
         {
           "niveau": 2,
           "pv": 4800,
-          "cout": {
-            "nourriture": 0,
-            "bois": 120,
-            "pierre": 300,
-            "or": 180
-          },
-          "temps_s": 90,
           "technologie": "arsenal_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 520,
+            "or": 520
+          },
+          "temps_construction_s": 156
         },
         {
           "niveau": 3,
           "pv": 7500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 240,
-            "pierre": 600,
-            "or": 360
-          },
-          "temps_s": 180,
           "technologie": "arsenal_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 680,
+            "or": 680
+          },
+          "temps_construction_s": 204
         }
       ]
     },
@@ -774,37 +826,42 @@
         {
           "niveau": 1,
           "pv": 3000,
-          "cout": null,
           "technologie": "grande_bibliotheque",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 500,
+            "or": 400
+          }
         },
         {
           "niveau": 2,
           "pv": 4800,
-          "cout": {
-            "nourriture": 0,
-            "bois": 140,
-            "pierre": 340,
-            "or": 200
-          },
-          "temps_s": 135,
           "technologie": "grande_bibliotheque_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 650,
+            "or": 520
+          },
+          "temps_construction_s": 234
         },
         {
           "niveau": 3,
           "pv": 7500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 270,
-            "pierre": 680,
-            "or": 400
-          },
-          "temps_s": 270,
           "technologie": "grande_bibliotheque_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 850,
+            "or": 680
+          },
+          "temps_construction_s": 306
         }
       ]
     },
@@ -844,37 +901,42 @@
         {
           "niveau": 1,
           "pv": 400,
-          "cout": null,
           "technologie": "mine_de_pierre",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 60,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 650,
-          "cout": {
-            "nourriture": 0,
-            "bois": 10,
-            "pierre": 20,
-            "or": 10
-          },
-          "temps_s": 15,
           "technologie": "mine_de_pierre_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 26
         },
         {
           "niveau": 3,
           "pv": 1000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 40,
-            "or": 30
-          },
-          "temps_s": 30,
           "technologie": "mine_de_pierre_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 100,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 34
         }
       ]
     },
@@ -897,37 +959,42 @@
         {
           "niveau": 1,
           "pv": 300,
-          "cout": null,
           "technologie": "cueillette",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 10,
-            "pierre": 30,
-            "or": 20
-          },
-          "temps_s": 15,
           "technologie": "cabane_de_cueilleur_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 105,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 26
         },
         {
           "niveau": 3,
           "pv": 750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 60,
-            "or": 40
-          },
-          "temps_s": 30,
           "technologie": "cabane_de_cueilleur_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 135,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 34
         }
       ]
     },
@@ -950,37 +1017,42 @@
         {
           "niveau": 1,
           "pv": 300,
-          "cout": null,
           "technologie": "chasse",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 10,
-            "pierre": 30,
-            "or": 20
-          },
-          "temps_s": 15,
           "technologie": "cabane_de_chasseur_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 105,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 26
         },
         {
           "niveau": 3,
           "pv": 750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 60,
-            "or": 40
-          },
-          "temps_s": 30,
           "technologie": "cabane_de_chasseur_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 135,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 34
         }
       ]
     },
@@ -1003,37 +1075,42 @@
         {
           "niveau": 1,
           "pv": 300,
-          "cout": null,
           "technologie": "grenier",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 10,
-            "pierre": 30,
-            "or": 20
-          },
-          "temps_s": 15,
           "technologie": "grenier_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 105,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 26
         },
         {
           "niveau": 3,
           "pv": 750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 60,
-            "or": 40
-          },
-          "temps_s": 30,
           "technologie": "grenier_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 135,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 34
         }
       ]
     },
@@ -1056,37 +1133,42 @@
         {
           "niveau": 1,
           "pv": 450,
-          "cout": null,
           "technologie": "moulin",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 110,
+            "pierre": 0,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 700,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 40,
-            "or": 20
-          },
-          "temps_s": 22,
           "technologie": "moulin_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 145,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 39
         },
         {
           "niveau": 3,
           "pv": 1100,
-          "cout": {
-            "nourriture": 0,
-            "bois": 30,
-            "pierre": 80,
-            "or": 50
-          },
-          "temps_s": 45,
           "technologie": "moulin_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 185,
+            "pierre": 0,
+            "or": 0
+          },
+          "temps_construction_s": 51
         }
       ]
     },
@@ -1109,37 +1191,42 @@
         {
           "niveau": 1,
           "pv": 600,
-          "cout": null,
           "technologie": "mine_profonde",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 70,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 950,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 50,
-            "or": 30
-          },
-          "temps_s": 30,
           "technologie": "mine_profonde_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 90,
+            "pierre": 90,
+            "or": 0
+          },
+          "temps_construction_s": 52
         },
         {
           "niveau": 3,
           "pv": 1500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 100,
-            "or": 70
-          },
-          "temps_s": 60,
           "technologie": "mine_profonde_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 120,
+            "pierre": 120,
+            "or": 0
+          },
+          "temps_construction_s": 68
         }
       ]
     },
@@ -1162,37 +1249,42 @@
         {
           "niveau": 1,
           "pv": 600,
-          "cout": null,
           "technologie": "entrepot",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 70,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 950,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 50,
-            "or": 30
-          },
-          "temps_s": 30,
           "technologie": "entrepot_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 90,
+            "pierre": 90,
+            "or": 0
+          },
+          "temps_construction_s": 52
         },
         {
           "niveau": 3,
           "pv": 1500,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 100,
-            "or": 70
-          },
-          "temps_s": 60,
           "technologie": "entrepot_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 120,
+            "pierre": 120,
+            "or": 0
+          },
+          "temps_construction_s": 68
         }
       ]
     },
@@ -1215,37 +1307,42 @@
         {
           "niveau": 1,
           "pv": 750,
-          "cout": null,
           "technologie": "scie_hydraulique",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 80,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 1200,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 60,
-            "or": 40
-          },
-          "temps_s": 38,
           "technologie": "scierie_hydraulique_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 105,
+            "pierre": 105,
+            "or": 0
+          },
+          "temps_construction_s": 65
         },
         {
           "niveau": 3,
           "pv": 1900,
-          "cout": {
-            "nourriture": 0,
-            "bois": 50,
-            "pierre": 120,
-            "or": 70
-          },
-          "temps_s": 75,
           "technologie": "scierie_hydraulique_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 135,
+            "pierre": 135,
+            "or": 0
+          },
+          "temps_construction_s": 85
         }
       ]
     },
@@ -1268,37 +1365,42 @@
         {
           "niveau": 1,
           "pv": 750,
-          "cout": null,
           "technologie": "pisciculture",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 80,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 1200,
-          "cout": {
-            "nourriture": 0,
-            "bois": 20,
-            "pierre": 60,
-            "or": 40
-          },
-          "temps_s": 38,
           "technologie": "vivier_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 105,
+            "pierre": 105,
+            "or": 0
+          },
+          "temps_construction_s": 65
         },
         {
           "niveau": 3,
           "pv": 1900,
-          "cout": {
-            "nourriture": 0,
-            "bois": 50,
-            "pierre": 120,
-            "or": 70
-          },
-          "temps_s": 75,
           "technologie": "vivier_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 135,
+            "pierre": 135,
+            "or": 0
+          },
+          "temps_construction_s": 85
         }
       ]
     },
@@ -1321,37 +1423,42 @@
         {
           "niveau": 1,
           "pv": 900,
-          "cout": null,
           "technologie": "repeuplement_du_gibier",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 95,
+            "pierre": 95,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 1450,
-          "cout": {
-            "nourriture": 0,
-            "bois": 30,
-            "pierre": 70,
-            "or": 40
-          },
-          "temps_s": 45,
           "technologie": "maison_garde_forestier_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 125,
+            "pierre": 125,
+            "or": 0
+          },
+          "temps_construction_s": 78
         },
         {
           "niveau": 3,
           "pv": 2250,
-          "cout": {
-            "nourriture": 0,
-            "bois": 60,
-            "pierre": 140,
-            "or": 80
-          },
-          "temps_s": 90,
           "technologie": "maison_garde_forestier_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 160,
+            "pierre": 160,
+            "or": 0
+          },
+          "temps_construction_s": 102
         }
       ]
     },
@@ -1374,37 +1481,42 @@
         {
           "niveau": 1,
           "pv": 900,
-          "cout": null,
           "technologie": "fonderie",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 95,
+            "pierre": 95,
+            "or": 0
+          }
         },
         {
           "niveau": 2,
           "pv": 1450,
-          "cout": {
-            "nourriture": 0,
-            "bois": 30,
-            "pierre": 70,
-            "or": 40
-          },
-          "temps_s": 45,
           "technologie": "fonderie_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 125,
+            "pierre": 125,
+            "or": 0
+          },
+          "temps_construction_s": 78
         },
         {
           "niveau": 3,
           "pv": 2250,
-          "cout": {
-            "nourriture": 0,
-            "bois": 60,
-            "pierre": 140,
-            "or": 80
-          },
-          "temps_s": 90,
           "technologie": "fonderie_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 160,
+            "pierre": 160,
+            "or": 0
+          },
+          "temps_construction_s": 102
         }
       ]
     },
@@ -1427,37 +1539,42 @@
         {
           "niveau": 1,
           "pv": 1050,
-          "cout": null,
           "technologie": "sylviculture",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 55,
+            "pierre": 110,
+            "or": 55
+          }
         },
         {
           "niveau": 2,
           "pv": 1700,
-          "cout": {
-            "nourriture": 0,
-            "bois": 30,
-            "pierre": 80,
-            "or": 50
-          },
-          "temps_s": 52,
           "technologie": "pepiniere_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 145,
+            "or": 70
+          },
+          "temps_construction_s": 91
         },
         {
           "niveau": 3,
           "pv": 2600,
-          "cout": {
-            "nourriture": 0,
-            "bois": 70,
-            "pierre": 160,
-            "or": 100
-          },
-          "temps_s": 105,
           "technologie": "pepiniere_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 95,
+            "pierre": 185,
+            "or": 95
+          },
+          "temps_construction_s": 119
         }
       ]
     },
@@ -1480,37 +1597,42 @@
         {
           "niveau": 1,
           "pv": 1050,
-          "cout": null,
           "technologie": "elevage",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 55,
+            "pierre": 110,
+            "or": 55
+          }
         },
         {
           "niveau": 2,
           "pv": 1700,
-          "cout": {
-            "nourriture": 0,
-            "bois": 30,
-            "pierre": 80,
-            "or": 50
-          },
-          "temps_s": 52,
           "technologie": "elevage_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 145,
+            "or": 70
+          },
+          "temps_construction_s": 91
         },
         {
           "niveau": 3,
           "pv": 2600,
-          "cout": {
-            "nourriture": 0,
-            "bois": 70,
-            "pierre": 160,
-            "or": 100
-          },
-          "temps_s": 105,
           "technologie": "elevage_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 95,
+            "pierre": 185,
+            "or": 95
+          },
+          "temps_construction_s": 119
         }
       ]
     },
@@ -1533,37 +1655,42 @@
         {
           "niveau": 1,
           "pv": 1200,
-          "cout": null,
           "technologie": "manufacture",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 60,
+            "pierre": 120,
+            "or": 60
+          }
         },
         {
           "niveau": 2,
           "pv": 1900,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 90,
-            "or": 50
-          },
-          "temps_s": 60,
           "technologie": "manufacture_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 155,
+            "or": 80
+          },
+          "temps_construction_s": 104
         },
         {
           "niveau": 3,
           "pv": 3000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 70,
-            "pierre": 180,
-            "or": 110
-          },
-          "temps_s": 120,
           "technologie": "manufacture_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 100,
+            "pierre": 205,
+            "or": 100
+          },
+          "temps_construction_s": 136
         }
       ]
     },
@@ -1586,37 +1713,42 @@
         {
           "niveau": 1,
           "pv": 1200,
-          "cout": null,
           "technologie": "aqueduc",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 60,
+            "pierre": 120,
+            "or": 60
+          }
         },
         {
           "niveau": 2,
           "pv": 1900,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 90,
-            "or": 50
-          },
-          "temps_s": 60,
           "technologie": "aqueduc_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 155,
+            "or": 80
+          },
+          "temps_construction_s": 104
         },
         {
           "niveau": 3,
           "pv": 3000,
-          "cout": {
-            "nourriture": 0,
-            "bois": 70,
-            "pierre": 180,
-            "or": 110
-          },
-          "temps_s": 120,
           "technologie": "aqueduc_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 100,
+            "pierre": 205,
+            "or": 100
+          },
+          "temps_construction_s": 136
         }
       ]
     },
@@ -1639,37 +1771,42 @@
         {
           "niveau": 1,
           "pv": 1500,
-          "cout": null,
           "technologie": "halles",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 75,
+            "pierre": 150,
+            "or": 75
+          }
         },
         {
           "niveau": 2,
           "pv": 2400,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 110,
-            "or": 70
-          },
-          "temps_s": 75,
           "technologie": "halles_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 100,
+            "pierre": 195,
+            "or": 100
+          },
+          "temps_construction_s": 130
         },
         {
           "niveau": 3,
           "pv": 3750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 90,
-            "pierre": 220,
-            "or": 140
-          },
-          "temps_s": 150,
           "technologie": "halles_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 130,
+            "pierre": 255,
+            "or": 130
+          },
+          "temps_construction_s": 170
         }
       ]
     },
@@ -1692,37 +1829,42 @@
         {
           "niveau": 1,
           "pv": 1500,
-          "cout": null,
           "technologie": "reboisement_royal",
-          "effet": "Niveau de base"
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 75,
+            "pierre": 150,
+            "or": 75
+          }
         },
         {
           "niveau": 2,
           "pv": 2400,
-          "cout": {
-            "nourriture": 0,
-            "bois": 40,
-            "pierre": 110,
-            "or": 70
-          },
-          "temps_s": 75,
           "technologie": "bois_royal_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 100,
+            "pierre": 195,
+            "or": 100
+          },
+          "temps_construction_s": 130
         },
         {
           "niveau": 3,
           "pv": 3750,
-          "cout": {
-            "nourriture": 0,
-            "bois": 90,
-            "pierre": 220,
-            "or": 140
-          },
-          "temps_s": 150,
           "technologie": "bois_royal_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 130,
+            "pierre": 255,
+            "or": 130
+          },
+          "temps_construction_s": 170
         }
       ]
     }

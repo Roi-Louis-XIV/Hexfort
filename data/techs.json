@@ -1,5 +1,5 @@
 {
-  "_note": "Arbre de technologie (onglet Technologies du doc). L'option non choisie d'un choix exclusif coûte x5 PR (x2 avec archives_royales ; bibliotheque_universelle en débloque une au prix normal). Durées : +50 % pour bâtiments et unités, -50 % pour les améliorations. Les effets sont décrits en texte : leur traduction en modificateurs reste à faire. Les 205 technologies de l'arbre sont suivies des recherches d'amélioration des bâtiments (type amelioration_batiment, à moitié prix et deux fois plus rapides).",
+  "_note": "Arbre de technologie (onglet Technologies du doc). L'option non choisie d'un choix exclusif coûte x5 PR (x2 avec archives_royales ; bibliotheque_universelle en débloque une au prix normal). Durées : +50 % pour bâtiments et unités, -50 % pour les améliorations. Les effets sont décrits en texte : leur traduction en modificateurs reste à faire. Les 205 technologies de l'arbre sont suivies des recherches d'amélioration des bâtiments (type amelioration_batiment, au prix normal de leur âge : elles améliorent tous les bâtiments du type d'un coup).",
   "multiplicateur_choix_non_pris": 5,
   "multiplicateur_avec_archives_royales": 2,
   "technologies": [
@@ -2267,9 +2267,9 @@
       "exclusif_avec": null,
       "requiert": null,
       "batiment": "centre_ville",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "centre_ville_niveau_3",
@@ -2280,9 +2280,9 @@
       "exclusif_avec": null,
       "requiert": "centre_ville_niveau_2",
       "batiment": "centre_ville",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "maison_niveau_2",
@@ -2293,9 +2293,9 @@
       "exclusif_avec": null,
       "requiert": null,
       "batiment": "maison",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "maison_niveau_3",
@@ -2306,9 +2306,9 @@
       "exclusif_avec": null,
       "requiert": "maison_niveau_2",
       "batiment": "maison",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "camp_de_bucherons_niveau_2",
@@ -2319,9 +2319,9 @@
       "exclusif_avec": null,
       "requiert": null,
       "batiment": "camp_de_bucherons",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "camp_de_bucherons_niveau_3",
@@ -2332,9 +2332,9 @@
       "exclusif_avec": null,
       "requiert": "camp_de_bucherons_niveau_2",
       "batiment": "camp_de_bucherons",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "ferme_niveau_2",
@@ -2345,9 +2345,9 @@
       "exclusif_avec": null,
       "requiert": null,
       "batiment": "ferme",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "ferme_niveau_3",
@@ -2358,9 +2358,9 @@
       "exclusif_avec": null,
       "requiert": "ferme_niveau_2",
       "batiment": "ferme",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "marche_niveau_2",
@@ -2371,9 +2371,9 @@
       "exclusif_avec": null,
       "requiert": "marche",
       "batiment": "marche",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "marche_niveau_3",
@@ -2384,9 +2384,9 @@
       "exclusif_avec": null,
       "requiert": "marche_niveau_2",
       "batiment": "marche",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "caserne_niveau_2",
@@ -2397,9 +2397,9 @@
       "exclusif_avec": null,
       "requiert": "caserne",
       "batiment": "caserne",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "caserne_niveau_3",
@@ -2410,9 +2410,9 @@
       "exclusif_avec": null,
       "requiert": "caserne_niveau_2",
       "batiment": "caserne",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "archerie_niveau_2",
@@ -2423,9 +2423,9 @@
       "exclusif_avec": null,
       "requiert": "archerie",
       "batiment": "archerie",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "archerie_niveau_3",
@@ -2436,9 +2436,9 @@
       "exclusif_avec": null,
       "requiert": "archerie_niveau_2",
       "batiment": "archerie",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "ecurie_niveau_2",
@@ -2449,9 +2449,9 @@
       "exclusif_avec": null,
       "requiert": "ecurie",
       "batiment": "ecurie",
-      "cout_pr": 75,
-      "duree_s": 45,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "ecurie_niveau_3",
@@ -2462,9 +2462,9 @@
       "exclusif_avec": null,
       "requiert": "ecurie_niveau_2",
       "batiment": "ecurie",
-      "cout_pr": 300,
-      "duree_s": 90,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "atelier_de_siege_niveau_2",
@@ -2475,9 +2475,9 @@
       "exclusif_avec": null,
       "requiert": "atelier_de_siege",
       "batiment": "atelier_de_siege",
-      "cout_pr": 75,
-      "duree_s": 45,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "atelier_de_siege_niveau_3",
@@ -2488,9 +2488,9 @@
       "exclusif_avec": null,
       "requiert": "atelier_de_siege_niveau_2",
       "batiment": "atelier_de_siege",
-      "cout_pr": 300,
-      "duree_s": 90,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "hospitaliers_niveau_2",
@@ -2501,9 +2501,9 @@
       "exclusif_avec": null,
       "requiert": "hospitaliers",
       "batiment": "hospitaliers",
-      "cout_pr": 300,
-      "duree_s": 90,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "hospitaliers_niveau_3",
@@ -2514,9 +2514,9 @@
       "exclusif_avec": null,
       "requiert": "hospitaliers_niveau_2",
       "batiment": "hospitaliers",
-      "cout_pr": 900,
-      "duree_s": 150,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "academie_militaire_niveau_2",
@@ -2527,9 +2527,9 @@
       "exclusif_avec": null,
       "requiert": "academie_militaire",
       "batiment": "academie_militaire",
-      "cout_pr": 500,
-      "duree_s": 120,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "academie_militaire_niveau_3",
@@ -2540,9 +2540,9 @@
       "exclusif_avec": null,
       "requiert": "academie_militaire_niveau_2",
       "batiment": "academie_militaire",
-      "cout_pr": 1500,
-      "duree_s": 180,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "ordre_de_chevalerie_niveau_2",
@@ -2553,9 +2553,9 @@
       "exclusif_avec": null,
       "requiert": "ordre_de_chevalerie",
       "batiment": "ordre_de_chevalerie",
-      "cout_pr": 1500,
-      "duree_s": 180,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "ordre_de_chevalerie_niveau_3",
@@ -2566,9 +2566,9 @@
       "exclusif_avec": null,
       "requiert": "ordre_de_chevalerie_niveau_2",
       "batiment": "ordre_de_chevalerie",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "arsenal_niveau_2",
@@ -2579,9 +2579,9 @@
       "exclusif_avec": null,
       "requiert": "arsenal",
       "batiment": "arsenal",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "arsenal_niveau_3",
@@ -2592,9 +2592,9 @@
       "exclusif_avec": null,
       "requiert": "arsenal_niveau_2",
       "batiment": "arsenal",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "grande_bibliotheque_niveau_2",
@@ -2605,9 +2605,9 @@
       "exclusif_avec": null,
       "requiert": "grande_bibliotheque",
       "batiment": "grande_bibliotheque",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "grande_bibliotheque_niveau_3",
@@ -2618,9 +2618,9 @@
       "exclusif_avec": null,
       "requiert": "grande_bibliotheque_niveau_2",
       "batiment": "grande_bibliotheque",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "mine_de_pierre_niveau_2",
@@ -2631,9 +2631,9 @@
       "exclusif_avec": null,
       "requiert": "mine_de_pierre",
       "batiment": "mine_de_pierre",
-      "cout_pr": 75,
-      "duree_s": 45,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "mine_de_pierre_niveau_3",
@@ -2644,9 +2644,9 @@
       "exclusif_avec": null,
       "requiert": "mine_de_pierre_niveau_2",
       "batiment": "mine_de_pierre",
-      "cout_pr": 300,
-      "duree_s": 90,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "cabane_de_cueilleur_niveau_2",
@@ -2657,9 +2657,9 @@
       "exclusif_avec": null,
       "requiert": "cueillette",
       "batiment": "cabane_de_cueilleur",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "cabane_de_cueilleur_niveau_3",
@@ -2670,9 +2670,9 @@
       "exclusif_avec": null,
       "requiert": "cabane_de_cueilleur_niveau_2",
       "batiment": "cabane_de_cueilleur",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "cabane_de_chasseur_niveau_2",
@@ -2683,9 +2683,9 @@
       "exclusif_avec": null,
       "requiert": "chasse",
       "batiment": "cabane_de_chasseur",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "cabane_de_chasseur_niveau_3",
@@ -2696,9 +2696,9 @@
       "exclusif_avec": null,
       "requiert": "cabane_de_chasseur_niveau_2",
       "batiment": "cabane_de_chasseur",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "grenier_niveau_2",
@@ -2709,9 +2709,9 @@
       "exclusif_avec": null,
       "requiert": "grenier",
       "batiment": "grenier",
-      "cout_pr": 40,
-      "duree_s": 30,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "grenier_niveau_3",
@@ -2722,9 +2722,9 @@
       "exclusif_avec": null,
       "requiert": "grenier_niveau_2",
       "batiment": "grenier",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "moulin_niveau_2",
@@ -2735,9 +2735,9 @@
       "exclusif_avec": null,
       "requiert": "moulin",
       "batiment": "moulin",
-      "cout_pr": 75,
-      "duree_s": 45,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "moulin_niveau_3",
@@ -2748,9 +2748,9 @@
       "exclusif_avec": null,
       "requiert": "moulin_niveau_2",
       "batiment": "moulin",
-      "cout_pr": 300,
-      "duree_s": 90,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "mine_profonde_niveau_2",
@@ -2761,9 +2761,9 @@
       "exclusif_avec": null,
       "requiert": "mine_profonde",
       "batiment": "mine_profonde",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "mine_profonde_niveau_3",
@@ -2774,9 +2774,9 @@
       "exclusif_avec": null,
       "requiert": "mine_profonde_niveau_2",
       "batiment": "mine_profonde",
-      "cout_pr": 500,
-      "duree_s": 120,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "entrepot_niveau_2",
@@ -2787,9 +2787,9 @@
       "exclusif_avec": null,
       "requiert": "entrepot",
       "batiment": "entrepot",
-      "cout_pr": 150,
-      "duree_s": 60,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "entrepot_niveau_3",
@@ -2800,9 +2800,9 @@
       "exclusif_avec": null,
       "requiert": "entrepot_niveau_2",
       "batiment": "entrepot",
-      "cout_pr": 500,
-      "duree_s": 120,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "scierie_hydraulique_niveau_2",
@@ -2813,9 +2813,9 @@
       "exclusif_avec": null,
       "requiert": "scie_hydraulique",
       "batiment": "scierie_hydraulique",
-      "cout_pr": 300,
-      "duree_s": 90,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "scierie_hydraulique_niveau_3",
@@ -2826,9 +2826,9 @@
       "exclusif_avec": null,
       "requiert": "scierie_hydraulique_niveau_2",
       "batiment": "scierie_hydraulique",
-      "cout_pr": 900,
-      "duree_s": 150,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "vivier_niveau_2",
@@ -2839,9 +2839,9 @@
       "exclusif_avec": null,
       "requiert": "pisciculture",
       "batiment": "vivier",
-      "cout_pr": 300,
-      "duree_s": 90,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "vivier_niveau_3",
@@ -2852,9 +2852,9 @@
       "exclusif_avec": null,
       "requiert": "vivier_niveau_2",
       "batiment": "vivier",
-      "cout_pr": 900,
-      "duree_s": 150,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "maison_garde_forestier_niveau_2",
@@ -2865,9 +2865,9 @@
       "exclusif_avec": null,
       "requiert": "repeuplement_du_gibier",
       "batiment": "maison_garde_forestier",
-      "cout_pr": 500,
-      "duree_s": 120,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "maison_garde_forestier_niveau_3",
@@ -2878,9 +2878,9 @@
       "exclusif_avec": null,
       "requiert": "maison_garde_forestier_niveau_2",
       "batiment": "maison_garde_forestier",
-      "cout_pr": 1500,
-      "duree_s": 180,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "fonderie_niveau_2",
@@ -2891,9 +2891,9 @@
       "exclusif_avec": null,
       "requiert": "fonderie",
       "batiment": "fonderie",
-      "cout_pr": 500,
-      "duree_s": 120,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "fonderie_niveau_3",
@@ -2904,9 +2904,9 @@
       "exclusif_avec": null,
       "requiert": "fonderie_niveau_2",
       "batiment": "fonderie",
-      "cout_pr": 1500,
-      "duree_s": 180,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "pepiniere_niveau_2",
@@ -2917,9 +2917,9 @@
       "exclusif_avec": null,
       "requiert": "sylviculture",
       "batiment": "pepiniere",
-      "cout_pr": 900,
-      "duree_s": 150,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "pepiniere_niveau_3",
@@ -2930,9 +2930,9 @@
       "exclusif_avec": null,
       "requiert": "pepiniere_niveau_2",
       "batiment": "pepiniere",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "elevage_niveau_2",
@@ -2943,9 +2943,9 @@
       "exclusif_avec": null,
       "requiert": "elevage",
       "batiment": "elevage",
-      "cout_pr": 900,
-      "duree_s": 150,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "elevage_niveau_3",
@@ -2956,9 +2956,9 @@
       "exclusif_avec": null,
       "requiert": "elevage_niveau_2",
       "batiment": "elevage",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "manufacture_niveau_2",
@@ -2969,9 +2969,9 @@
       "exclusif_avec": null,
       "requiert": "manufacture",
       "batiment": "manufacture",
-      "cout_pr": 1500,
-      "duree_s": 180,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "manufacture_niveau_3",
@@ -2982,9 +2982,9 @@
       "exclusif_avec": null,
       "requiert": "manufacture_niveau_2",
       "batiment": "manufacture",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "aqueduc_niveau_2",
@@ -2995,9 +2995,9 @@
       "exclusif_avec": null,
       "requiert": "aqueduc",
       "batiment": "aqueduc",
-      "cout_pr": 1500,
-      "duree_s": 180,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "aqueduc_niveau_3",
@@ -3008,9 +3008,9 @@
       "exclusif_avec": null,
       "requiert": "aqueduc_niveau_2",
       "batiment": "aqueduc",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "halles_niveau_2",
@@ -3021,9 +3021,9 @@
       "exclusif_avec": null,
       "requiert": "halles",
       "batiment": "halles",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "halles_niveau_3",
@@ -3034,9 +3034,9 @@
       "exclusif_avec": null,
       "requiert": "halles_niveau_2",
       "batiment": "halles",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     },
     {
       "id": "bois_royal_niveau_2",
@@ -3047,9 +3047,9 @@
       "exclusif_avec": null,
       "requiert": "reboisement_royal",
       "batiment": "bois_royal",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 2 : +60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
     },
     {
       "id": "bois_royal_niveau_3",
@@ -3060,9 +3060,9 @@
       "exclusif_avec": null,
       "requiert": "bois_royal_niveau_2",
       "batiment": "bois_royal",
-      "cout_pr": 3000,
-      "duree_s": 240,
-      "effet": "Débloque le niveau 3 : PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
     }
   ]
 }
