@@ -20,8 +20,10 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 4. **Performances** : objectif 50 000 unités, 60 FPS et 20 ticks/s sur le PC de développement
    (i7, 64 Go, RTX 4070 Ti). Données en tableaux parallèles, grille spatiale, champs de flux partagés,
    recherches de cibles étalées sur plusieurs ticks, rendu par MultiMesh. Pas d'allocation par unité et par tick.
-5. **Jeu piloté par les données** (à faire) : les stats de `UnitDefs` doivent migrer vers des fichiers de données
-   (`data/*.json`) pour équilibrer sans recompiler.
+5. **Jeu piloté par les données** : aucune stat ni aucun nom en dur dans le code. Stats, coûts, noms d'unités, de bâtiments,
+   de technologies et d'âges, et textes d'interface viennent de `data/*.json` (textes à extraire dans `data/textes/fr.json`),
+   pour équilibrer et renommer sans recompiler.
+6. **Bâtiments à niveaux** : chaque bâtiment a 3 niveaux (PV, coût, efficacité) ; les niveaux 2 et 3 se débloquent par la recherche.
 
 ## Architecture actuelle
 

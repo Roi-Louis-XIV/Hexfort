@@ -1,5 +1,5 @@
 {
-  "_note": "Onglet Unités et bâtiments du doc. cout/temps/pv null = non chiffré dans le doc (bâtiments d'économie : entre 80 et 300 ressources selon l'âge). Valeurs indicatives.",
+  "_note": "Onglet Unités et bâtiments du doc. Chaque bâtiment a 3 niveaux : le niveau 2 (âge de base +2) et le niveau 3 (âge +4) se débloquent par une recherche (techs.json, type amelioration_batiment), puis s'achètent bâtiment par bâtiment. Le centre-ville progresse aussi avec les passages d'âge et la citadelle. Coûts des bâtiments d'économie fixés de 80 à 300 selon l'âge. Valeurs indicatives, à équilibrer.",
   "regles": {
     "acceleration_par_paysan_pourcent": 60,
     "paysans_max_par_chantier": 8,
@@ -25,7 +25,44 @@
         "roi_guerrier"
       ],
       "technologie": null,
-      "role": "Au départ ; loge 10 habitants, 4 emplacements ; passage d'âge ; cible prioritaire des vagues"
+      "role": "Au départ ; loge 10 habitants, 4 emplacements ; passage d'âge ; cible prioritaire des vagues",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 5000,
+          "cout": null,
+          "technologie": null,
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 8000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 190,
+            "or": 110
+          },
+          "temps_s": 45,
+          "technologie": "centre_ville_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 12500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 150,
+            "pierre": 380,
+            "or": 220
+          },
+          "temps_s": 90,
+          "technologie": "centre_ville_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "maison",
@@ -41,7 +78,44 @@
       "pv": 200,
       "forme_unites": [],
       "technologie": null,
-      "role": "+10 de population (+20 en pierre à l'âge IV, +40 à l'âge VII)"
+      "role": "+10 de population (+20 en pierre à l'âge IV, +40 à l'âge VII)",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 200,
+          "cout": null,
+          "technologie": null,
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 300,
+          "cout": {
+            "nourriture": 0,
+            "bois": 0,
+            "pierre": 10,
+            "or": 10
+          },
+          "temps_s": 11,
+          "technologie": "maison_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 10,
+            "pierre": 20,
+            "or": 10
+          },
+          "temps_s": 22,
+          "technologie": "maison_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "camp_de_bucherons",
@@ -57,7 +131,44 @@
       "pv": 400,
       "forme_unites": [],
       "technologie": null,
-      "role": "Point de dépôt du bois"
+      "role": "Point de dépôt du bois",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 400,
+          "cout": null,
+          "technologie": null,
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 650,
+          "cout": {
+            "nourriture": 0,
+            "bois": 10,
+            "pierre": 20,
+            "or": 10
+          },
+          "temps_s": 15,
+          "technologie": "camp_de_bucherons_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 1000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 40,
+            "or": 20
+          },
+          "temps_s": 30,
+          "technologie": "camp_de_bucherons_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "ferme",
@@ -73,7 +184,44 @@
       "pv": 300,
       "forme_unites": [],
       "technologie": null,
-      "role": "Nourriture"
+      "role": "Nourriture",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 300,
+          "cout": null,
+          "technologie": null,
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 10,
+            "pierre": 20,
+            "or": 10
+          },
+          "temps_s": 15,
+          "technologie": "ferme_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 40,
+            "or": 30
+          },
+          "temps_s": 30,
+          "technologie": "ferme_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "marche",
@@ -92,7 +240,44 @@
         "espion"
       ],
       "technologie": "marche",
-      "role": "Échanges et caravanes"
+      "role": "Échanges et caravanes",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1000,
+          "cout": null,
+          "technologie": "marche",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1600,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 60,
+            "or": 30
+          },
+          "temps_s": 34,
+          "technologie": "marche_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 2500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 110,
+            "or": 70
+          },
+          "temps_s": 68,
+          "technologie": "marche_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "caserne",
@@ -119,7 +304,44 @@
         "homme_d_armes_lourd"
       ],
       "technologie": "caserne",
-      "role": "Infanterie"
+      "role": "Infanterie",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1200,
+          "cout": null,
+          "technologie": "caserne",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1900,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 60,
+            "or": 30
+          },
+          "temps_s": 30,
+          "technologie": "caserne_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 110,
+            "or": 70
+          },
+          "temps_s": 60,
+          "technologie": "caserne_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "archerie",
@@ -144,7 +366,44 @@
         "tireur_elite"
       ],
       "technologie": "archerie",
-      "role": "Tireurs (sauf l'arquebusier)"
+      "role": "Tireurs (sauf l'arquebusier)",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1200,
+          "cout": null,
+          "technologie": "archerie",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1900,
+          "cout": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 60,
+            "or": 40
+          },
+          "temps_s": 30,
+          "technologie": "archerie_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 50,
+            "pierre": 130,
+            "or": 80
+          },
+          "temps_s": 60,
+          "technologie": "archerie_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "ecurie",
@@ -170,7 +429,44 @@
         "elephant_de_guerre"
       ],
       "technologie": "ecurie",
-      "role": "Cavalerie"
+      "role": "Cavalerie",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1200,
+          "cout": null,
+          "technologie": "ecurie",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1900,
+          "cout": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 80,
+            "or": 40
+          },
+          "temps_s": 34,
+          "technologie": "ecurie_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 60,
+            "pierre": 150,
+            "or": 90
+          },
+          "temps_s": 68,
+          "technologie": "ecurie_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "atelier_de_siege",
@@ -193,7 +489,44 @@
         "ingenieur"
       ],
       "technologie": "atelier_de_siege",
-      "role": "Engins légers, ingénieurs"
+      "role": "Engins légers, ingénieurs",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1500,
+          "cout": null,
+          "technologie": "atelier_de_siege",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 2400,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 100,
+            "or": 50
+          },
+          "temps_s": 38,
+          "technologie": "atelier_de_siege_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 190,
+            "or": 110
+          },
+          "temps_s": 75,
+          "technologie": "atelier_de_siege_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "hospitaliers",
@@ -211,7 +544,44 @@
         "medecin"
       ],
       "technologie": "hospitaliers",
-      "role": "Médecins ; soigne aussi les unités à proximité"
+      "role": "Médecins ; soigne aussi les unités à proximité",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1500,
+          "cout": null,
+          "technologie": "hospitaliers",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 2400,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 100,
+            "or": 50
+          },
+          "temps_s": 45,
+          "technologie": "hospitaliers_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 190,
+            "or": 110
+          },
+          "temps_s": 90,
+          "technologie": "hospitaliers_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "academie_militaire",
@@ -230,7 +600,44 @@
         "officier"
       ],
       "technologie": "academie_militaire",
-      "role": "Officiers, champions"
+      "role": "Officiers, champions",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 2000,
+          "cout": null,
+          "technologie": "academie_militaire",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 3200,
+          "cout": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 190,
+            "or": 110
+          },
+          "temps_s": 68,
+          "technologie": "academie_militaire_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 5000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 150,
+            "pierre": 380,
+            "or": 220
+          },
+          "temps_s": 135,
+          "technologie": "academie_militaire_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "ordre_de_chevalerie",
@@ -248,7 +655,44 @@
         "chevalier_ordre"
       ],
       "technologie": "ordre_de_chevalerie",
-      "role": "Chevaliers de l'Ordre ; chevaliers moins chers"
+      "role": "Chevaliers de l'Ordre ; chevaliers moins chers",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 2500,
+          "cout": null,
+          "technologie": "ordre_de_chevalerie",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 4000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 100,
+            "pierre": 260,
+            "or": 160
+          },
+          "temps_s": 90,
+          "technologie": "ordre_de_chevalerie_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 6250,
+          "cout": {
+            "nourriture": 0,
+            "bois": 210,
+            "pierre": 520,
+            "or": 320
+          },
+          "temps_s": 180,
+          "technologie": "ordre_de_chevalerie_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "arsenal",
@@ -272,7 +716,44 @@
         "grand_trebuchet_royal"
       ],
       "technologie": "arsenal",
-      "role": "Poudre noire, grands engins ; engins 30 % moins chers"
+      "role": "Poudre noire, grands engins ; engins 30 % moins chers",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 3000,
+          "cout": null,
+          "technologie": "arsenal",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 4800,
+          "cout": {
+            "nourriture": 0,
+            "bois": 120,
+            "pierre": 300,
+            "or": 180
+          },
+          "temps_s": 90,
+          "technologie": "arsenal_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 7500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 240,
+            "pierre": 600,
+            "or": 360
+          },
+          "temps_s": 180,
+          "technologie": "arsenal_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "grande_bibliotheque",
@@ -288,7 +769,44 @@
       "pv": 3000,
       "forme_unites": [],
       "technologie": "grande_bibliotheque",
-      "role": "Recherche +30 %"
+      "role": "Recherche +30 %",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 3000,
+          "cout": null,
+          "technologie": "grande_bibliotheque",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 4800,
+          "cout": {
+            "nourriture": 0,
+            "bois": 140,
+            "pierre": 340,
+            "or": 200
+          },
+          "temps_s": 135,
+          "technologie": "grande_bibliotheque_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 7500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 270,
+            "pierre": 680,
+            "or": 400
+          },
+          "temps_s": 270,
+          "technologie": "grande_bibliotheque_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "merveille",
@@ -304,7 +822,8 @@
       "pv": 20000,
       "forme_unites": [],
       "technologie": null,
-      "role": "Unique par joueur"
+      "role": "Unique par joueur",
+      "niveaux": []
     },
     {
       "id": "mine_de_pierre",
@@ -320,183 +839,892 @@
       "pv": 400,
       "forme_unites": [],
       "technologie": "mine_de_pierre",
-      "role": "Point de dépôt de la pierre"
+      "role": "Point de dépôt de la pierre",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 400,
+          "cout": null,
+          "technologie": "mine_de_pierre",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 650,
+          "cout": {
+            "nourriture": 0,
+            "bois": 10,
+            "pierre": 20,
+            "or": 10
+          },
+          "temps_s": 15,
+          "technologie": "mine_de_pierre_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 1000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 40,
+            "or": 30
+          },
+          "temps_s": 30,
+          "technologie": "mine_de_pierre_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "cabane_de_cueilleur",
       "nom": "Cabane de cueilleur",
       "age": 1,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 80,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": 300,
       "forme_unites": [],
       "technologie": "cueillette",
-      "role": "Nourriture des buissons, sans ferme"
+      "role": "Nourriture des buissons, sans ferme",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 300,
+          "cout": null,
+          "technologie": "cueillette",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 10,
+            "pierre": 30,
+            "or": 20
+          },
+          "temps_s": 15,
+          "technologie": "cabane_de_cueilleur_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 60,
+            "or": 40
+          },
+          "temps_s": 30,
+          "technologie": "cabane_de_cueilleur_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "cabane_de_chasseur",
       "nom": "Cabane de chasseur",
       "age": 1,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 80,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": 300,
       "forme_unites": [],
       "technologie": "chasse",
-      "role": "Nourriture du gibier"
+      "role": "Nourriture du gibier",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 300,
+          "cout": null,
+          "technologie": "chasse",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 10,
+            "pierre": 30,
+            "or": 20
+          },
+          "temps_s": 15,
+          "technologie": "cabane_de_chasseur_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 60,
+            "or": 40
+          },
+          "temps_s": 30,
+          "technologie": "cabane_de_chasseur_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "grenier",
       "nom": "Grenier",
       "age": 1,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 80,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 20,
+      "pv": 300,
       "forme_unites": [],
       "technologie": "grenier",
-      "role": "Stockage"
+      "role": "Stockage",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 300,
+          "cout": null,
+          "technologie": "grenier",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 10,
+            "pierre": 30,
+            "or": 20
+          },
+          "temps_s": 15,
+          "technologie": "grenier_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 60,
+            "or": 40
+          },
+          "temps_s": 30,
+          "technologie": "grenier_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "moulin",
       "nom": "Moulin",
       "age": 2,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 110,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 30,
+      "pv": 450,
       "forme_unites": [],
       "technologie": "moulin",
-      "role": "+15 % de nourriture des fermes proches"
+      "role": "+15 % de nourriture des fermes proches",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 450,
+          "cout": null,
+          "technologie": "moulin",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 700,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 40,
+            "or": 20
+          },
+          "temps_s": 22,
+          "technologie": "moulin_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 1100,
+          "cout": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 80,
+            "or": 50
+          },
+          "temps_s": 45,
+          "technologie": "moulin_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "mine_profonde",
       "nom": "Mine profonde",
       "age": 3,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 70,
+        "pierre": 70,
+        "or": 0
+      },
+      "temps_construction_s": 40,
+      "pv": 600,
       "forme_unites": [],
       "technologie": "mine_profonde",
-      "role": "Extraction d'or"
+      "role": "Extraction d'or",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 600,
+          "cout": null,
+          "technologie": "mine_profonde",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 950,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 50,
+            "or": 30
+          },
+          "temps_s": 30,
+          "technologie": "mine_profonde_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 1500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 100,
+            "or": 70
+          },
+          "temps_s": 60,
+          "technologie": "mine_profonde_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "entrepot",
       "nom": "Entrepôt",
       "age": 3,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 70,
+        "pierre": 70,
+        "or": 0
+      },
+      "temps_construction_s": 40,
+      "pv": 600,
       "forme_unites": [],
       "technologie": "entrepot",
-      "role": "Dépôt avancé pour toutes les ressources"
+      "role": "Dépôt avancé pour toutes les ressources",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 600,
+          "cout": null,
+          "technologie": "entrepot",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 950,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 50,
+            "or": 30
+          },
+          "temps_s": 30,
+          "technologie": "entrepot_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 1500,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 100,
+            "or": 70
+          },
+          "temps_s": 60,
+          "technologie": "entrepot_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "scierie_hydraulique",
       "nom": "Scierie hydraulique",
       "age": 4,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 80,
+        "pierre": 80,
+        "or": 0
+      },
+      "temps_construction_s": 50,
+      "pv": 750,
       "forme_unites": [],
       "technologie": "scie_hydraulique",
-      "role": "+20 % de bois, au bord d'une rivière"
+      "role": "+20 % de bois, au bord d'une rivière",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 750,
+          "cout": null,
+          "technologie": "scie_hydraulique",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1200,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 60,
+            "or": 40
+          },
+          "temps_s": 38,
+          "technologie": "scierie_hydraulique_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 1900,
+          "cout": {
+            "nourriture": 0,
+            "bois": 50,
+            "pierre": 120,
+            "or": 70
+          },
+          "temps_s": 75,
+          "technologie": "scierie_hydraulique_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "vivier",
       "nom": "Vivier",
       "age": 4,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 80,
+        "pierre": 80,
+        "or": 0
+      },
+      "temps_construction_s": 50,
+      "pv": 750,
       "forme_unites": [],
       "technologie": "pisciculture",
-      "role": "Poissons qui se renouvellent dans les rivières"
+      "role": "Poissons qui se renouvellent dans les rivières",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 750,
+          "cout": null,
+          "technologie": "pisciculture",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1200,
+          "cout": {
+            "nourriture": 0,
+            "bois": 20,
+            "pierre": 60,
+            "or": 40
+          },
+          "temps_s": 38,
+          "technologie": "vivier_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 1900,
+          "cout": {
+            "nourriture": 0,
+            "bois": 50,
+            "pierre": 120,
+            "or": 70
+          },
+          "temps_s": 75,
+          "technologie": "vivier_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "maison_garde_forestier",
       "nom": "Maison du garde forestier",
       "age": 5,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 95,
+        "pierre": 95,
+        "or": 0
+      },
+      "temps_construction_s": 60,
+      "pv": 900,
       "forme_unites": [],
       "technologie": "repeuplement_du_gibier",
-      "role": "Le gibier revient dans les forêts proches"
+      "role": "Le gibier revient dans les forêts proches",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 900,
+          "cout": null,
+          "technologie": "repeuplement_du_gibier",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1450,
+          "cout": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 70,
+            "or": 40
+          },
+          "temps_s": 45,
+          "technologie": "maison_garde_forestier_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 2250,
+          "cout": {
+            "nourriture": 0,
+            "bois": 60,
+            "pierre": 140,
+            "or": 80
+          },
+          "temps_s": 90,
+          "technologie": "maison_garde_forestier_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "fonderie",
       "nom": "Fonderie",
       "age": 5,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 95,
+        "pierre": 95,
+        "or": 0
+      },
+      "temps_construction_s": 60,
+      "pv": 900,
       "forme_unites": [],
       "technologie": "fonderie",
-      "role": "Améliorations moins chères"
+      "role": "Améliorations moins chères",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 900,
+          "cout": null,
+          "technologie": "fonderie",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1450,
+          "cout": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 70,
+            "or": 40
+          },
+          "temps_s": 45,
+          "technologie": "fonderie_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 2250,
+          "cout": {
+            "nourriture": 0,
+            "bois": 60,
+            "pierre": 140,
+            "or": 80
+          },
+          "temps_s": 90,
+          "technologie": "fonderie_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "pepiniere",
       "nom": "Pépinière",
       "age": 6,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 55,
+        "pierre": 110,
+        "or": 55
+      },
+      "temps_construction_s": 70,
+      "pv": 1050,
       "forme_unites": [],
       "technologie": "sylviculture",
-      "role": "Replante les arbres là où la forêt a été coupée"
+      "role": "Replante les arbres là où la forêt a été coupée",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1050,
+          "cout": null,
+          "technologie": "sylviculture",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1700,
+          "cout": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 80,
+            "or": 50
+          },
+          "temps_s": 52,
+          "technologie": "pepiniere_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 2600,
+          "cout": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 160,
+            "or": 100
+          },
+          "temps_s": 105,
+          "technologie": "pepiniere_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "elevage",
       "nom": "Élevage",
       "age": 6,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 55,
+        "pierre": 110,
+        "or": 55
+      },
+      "temps_construction_s": 70,
+      "pv": 1050,
       "forme_unites": [],
       "technologie": "elevage",
-      "role": "Nourriture continue, sans épuisement"
+      "role": "Nourriture continue, sans épuisement",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1050,
+          "cout": null,
+          "technologie": "elevage",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1700,
+          "cout": {
+            "nourriture": 0,
+            "bois": 30,
+            "pierre": 80,
+            "or": 50
+          },
+          "temps_s": 52,
+          "technologie": "elevage_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 2600,
+          "cout": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 160,
+            "or": 100
+          },
+          "temps_s": 105,
+          "technologie": "elevage_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "manufacture",
       "nom": "Manufacture",
       "age": 7,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 60,
+        "pierre": 120,
+        "or": 60
+      },
+      "temps_construction_s": 80,
+      "pv": 1200,
       "forme_unites": [],
       "technologie": "manufacture",
-      "role": "Production automatique lente"
+      "role": "Production automatique lente",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1200,
+          "cout": null,
+          "technologie": "manufacture",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1900,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 90,
+            "or": 50
+          },
+          "temps_s": 60,
+          "technologie": "manufacture_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 180,
+            "or": 110
+          },
+          "temps_s": 120,
+          "technologie": "manufacture_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "aqueduc",
       "nom": "Aqueduc",
       "age": 7,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 60,
+        "pierre": 120,
+        "or": 60
+      },
+      "temps_construction_s": 80,
+      "pv": 1200,
       "forme_unites": [],
       "technologie": "aqueduc",
-      "role": "+30 % de population maximale"
+      "role": "+30 % de population maximale",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1200,
+          "cout": null,
+          "technologie": "aqueduc",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 1900,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 90,
+            "or": 50
+          },
+          "temps_s": 60,
+          "technologie": "aqueduc_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3000,
+          "cout": {
+            "nourriture": 0,
+            "bois": 70,
+            "pierre": 180,
+            "or": 110
+          },
+          "temps_s": 120,
+          "technologie": "aqueduc_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "halles",
       "nom": "Halles",
       "age": 9,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 75,
+        "pierre": 150,
+        "or": 75
+      },
+      "temps_construction_s": 100,
+      "pv": 1500,
       "forme_unites": [],
       "technologie": "halles",
-      "role": "Convertit une ressource en une autre"
+      "role": "Convertit une ressource en une autre",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1500,
+          "cout": null,
+          "technologie": "halles",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 2400,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 110,
+            "or": 70
+          },
+          "temps_s": 75,
+          "technologie": "halles_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 90,
+            "pierre": 220,
+            "or": 140
+          },
+          "temps_s": 150,
+          "technologie": "halles_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     },
     {
       "id": "bois_royal",
       "nom": "Bois royal",
       "age": 9,
-      "cout": null,
-      "temps_construction_s": null,
-      "pv": null,
+      "cout": {
+        "nourriture": 0,
+        "bois": 75,
+        "pierre": 150,
+        "or": 75
+      },
+      "temps_construction_s": 100,
+      "pv": 1500,
       "forme_unites": [],
       "technologie": "reboisement_royal",
-      "role": "Fait pousser une forêt n'importe où : ressource et obstacle défensif"
+      "role": "Fait pousser une forêt n'importe où : ressource et obstacle défensif",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 1500,
+          "cout": null,
+          "technologie": "reboisement_royal",
+          "effet": "Niveau de base"
+        },
+        {
+          "niveau": 2,
+          "pv": 2400,
+          "cout": {
+            "nourriture": 0,
+            "bois": 40,
+            "pierre": 110,
+            "or": 70
+          },
+          "temps_s": 75,
+          "technologie": "bois_royal_niveau_2",
+          "efficacite_pourcent": 115,
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)"
+        },
+        {
+          "niveau": 3,
+          "pv": 3750,
+          "cout": {
+            "nourriture": 0,
+            "bois": 90,
+            "pierre": 220,
+            "or": 140
+          },
+          "temps_s": 150,
+          "technologie": "bois_royal_niveau_3",
+          "efficacite_pourcent": 130,
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité"
+        }
+      ]
     }
   ],
   "fortifications": [
