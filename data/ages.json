@@ -1,0 +1,75 @@
+{
+  "_note": "10 âges. Noms, coûts et durées de passage à reporter depuis le doc (null = à remplir).",
+  "ages": [
+    {
+      "age": 1,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 20
+    },
+    {
+      "age": 2,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 20
+    },
+    {
+      "age": 3,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 21
+    },
+    {
+      "age": 4,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 21
+    },
+    {
+      "age": 5,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 21
+    },
+    {
+      "age": 6,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 21
+    },
+    {
+      "age": 7,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 20
+    },
+    {
+      "age": 8,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 20
+    },
+    {
+      "age": 9,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 21
+    },
+    {
+      "age": 10,
+      "nom": null,
+      "cout": null,
+      "duree_s": null,
+      "technologies": 20
+    }
+  ]
+}

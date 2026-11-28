@@ -47,3 +47,10 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 3. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
 4. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement
    et plafond d'unités fixé par le PC le plus lent.
+
+## Données (`data/`)
+
+Fichiers JSON tirés du doc de conception, pas encore lus par le code :
+`units.json` (48 unités), `enemies.json` (10 ennemis), `techs.json` (205 technologies, choix exclusifs reliés),
+`research.json`, `waves.json`, `buildings.json` et `ages.json` (champs `null` à compléter depuis le doc).
+Prochaine étape : un chargeur dans `src/Sim` (sans Godot, valeurs converties en entiers : mm, ticks) qui remplace `UnitDefs`.

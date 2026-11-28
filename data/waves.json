@@ -1,0 +1,36 @@
+{
+  "_note": "Valeurs du prototype (src/Sim/Simulation.cs). Jamais le même côté deux fois de suite.",
+  "premiere_vague_s": 60,
+  "intervalle_s": 45,
+  "etalement_apparition_s": 6,
+  "effectif_initial": 30,
+  "croissance_effectif_pourcent": 7,
+  "cotes_min": 1,
+  "cotes_max": 3,
+  "jamais_meme_cote_deux_fois": true,
+  "boss_toutes_les_n_vagues": 10,
+  "composition": [
+    {
+      "ennemi": "orque",
+      "des_la_vague": 4,
+      "part_pourcent": 25
+    },
+    {
+      "ennemi": "troll",
+      "des_la_vague": 8,
+      "part_pourcent": 1.5
+    }
+  ],
+  "premieres_vagues_par_ennemi": {
+    "gobelin": 1,
+    "loup_geant": 1,
+    "orque": 4,
+    "archer_orque": 6,
+    "belier": 10,
+    "echelle": 10,
+    "troll": 8,
+    "chef_de_guerre": 21,
+    "demon": 30,
+    "seigneur_demon": 30
+  }
+}
