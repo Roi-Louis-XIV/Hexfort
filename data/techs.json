@@ -2259,6 +2259,127 @@
       "effet": "Les dons aux alliés sont doublés à l'arrivée"
     },
     {
+      "id": "formation_milicien",
+      "nom": "Formation : Milicien",
+      "branche": "militaire",
+      "age": 1,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Débloque l'unité Milicien (caserne)"
+    },
+    {
+      "id": "formation_pavoisier",
+      "nom": "Formation : Pavoisier",
+      "branche": "militaire",
+      "age": 4,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Débloque l'unité Pavoisier (caserne)"
+    },
+    {
+      "id": "formation_hallebardier",
+      "nom": "Formation : Hallebardier",
+      "branche": "militaire",
+      "age": 5,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Débloque l'unité Hallebardier (caserne)"
+    },
+    {
+      "id": "formation_epeiste_deux_mains",
+      "nom": "Formation : Épéiste à deux mains",
+      "branche": "militaire",
+      "age": 6,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "Débloque l'unité Épéiste à deux mains (caserne)"
+    },
+    {
+      "id": "formation_homme_d_armes_lourd",
+      "nom": "Formation : Homme d'armes lourd",
+      "branche": "militaire",
+      "age": 8,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "Débloque l'unité Homme d'armes lourd (caserne)"
+    },
+    {
+      "id": "formation_frondeur",
+      "nom": "Formation : Frondeur",
+      "branche": "militaire",
+      "age": 1,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Débloque l'unité Frondeur (archerie)"
+    },
+    {
+      "id": "formation_javelinier",
+      "nom": "Formation : Javelinier",
+      "branche": "militaire",
+      "age": 2,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 67,
+      "effet": "Débloque l'unité Javelinier (archerie)"
+    },
+    {
+      "id": "formation_arbaletrier_pavois",
+      "nom": "Formation : Arbalétrier à pavois",
+      "branche": "militaire",
+      "age": 5,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Débloque l'unité Arbalétrier à pavois (archerie)"
+    },
+    {
+      "id": "formation_coursier",
+      "nom": "Formation : Coursier",
+      "branche": "militaire",
+      "age": 3,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Débloque l'unité Coursier (ecurie)"
+    },
+    {
+      "id": "formation_lancier_monte",
+      "nom": "Formation : Lancier monté",
+      "branche": "militaire",
+      "age": 4,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Débloque l'unité Lancier monté (ecurie)"
+    },
+    {
+      "id": "formation_mangonneau",
+      "nom": "Formation : Mangonneau",
+      "branche": "militaire",
+      "age": 3,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Débloque l'unité Mangonneau (atelier de siege)"
+    },
+    {
       "id": "centre_ville_niveau_2",
       "nom": "Centre-ville renforcé(e)",
       "branche": "ingenierie",

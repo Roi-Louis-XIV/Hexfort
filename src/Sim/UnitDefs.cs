@@ -34,6 +34,7 @@ public sealed class UnitDef
     public int ArmorMelee;
     public int ArmorRanged;
     public bool Unique;
+    public bool Builder;            // construit et répare (paysan, ingénieur)
     public int Team;
     public int MaxHp;
     public int Damage;

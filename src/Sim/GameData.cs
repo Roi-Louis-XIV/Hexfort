@@ -21,6 +21,7 @@ public sealed class BuildingType
     public readonly int[] BuildTicks = new int[3];
     public readonly int[] EfficiencyPercent = { 100, 100, 100 };
     public readonly int[] Population = new int[3];
+    public readonly int[] ProductionSlots = { 1, 1, 1 }; // unités formées en même temps
     public readonly int[] LevelTech = { -1, -1, -1 }; // recherche qui débloque chaque niveau
 }
 
@@ -198,6 +199,7 @@ public sealed class GameData
                     type.Hp[n] = Int(lv, "pv", baseHp);
                     type.EfficiencyPercent[n] = Int(lv, "efficacite_pourcent", 100);
                     type.Population[n] = Int(lv, "population", 0);
+                    type.ProductionSlots[n] = System.Math.Max(1, Int(lv, "emplacements_production", 1));
                     if (lv.TryGetProperty("cout_construction", out JsonElement lc) && lc.ValueKind == JsonValueKind.Object) type.Cost[n] = Cost(lc);
                     if (lv.TryGetProperty("temps_construction_s", out JsonElement lt) && lt.ValueKind == JsonValueKind.Number) type.BuildTicks[n] = Ticks(lt.GetDecimal());
                     if (n > 0) type.LevelTech[n] = data.TechIndexOf(Str(lv, "technologie"));
@@ -277,6 +279,7 @@ public sealed class GameData
             TrainTicks = Ticks(Dec(u, "temps_formation_s", 0m)),
             Population = Int(u, "population", horde ? 0 : 1),
             Unique = u.TryGetProperty("unique", out JsonElement uq) && uq.ValueKind == JsonValueKind.True,
+            Builder = u.TryGetProperty("constructeur", out JsonElement bu) && bu.ValueKind == JsonValueKind.True,
         };
         decimal range = Dec(u, "portee_cases", 0m);
         def.Ranged = range >= minRanged && def.Damage > 0;

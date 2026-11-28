@@ -13,7 +13,9 @@
     "armure_reduction_max_pourcent": 80,
     "amelioration_par_recherche_globale": true,
     "pv_actuels_proportionnels_au_changement_de_niveau": true,
-    "batiments_disponibles_des_le_depart": "Centre-ville, maison, ferme, camp de bûcherons, caserne et archerie : aucune recherche nécessaire."
+    "batiments_disponibles_des_le_depart": "Centre-ville, maison, ferme, camp de bûcherons, caserne et archerie : aucune recherche nécessaire.",
+    "production": "Un bâtiment de production ne sait former au départ que son unité de base (unite_de_base) ; chaque autre unité se débloque par une recherche. Il forme 1 unité à la fois au niveau 1, puis 2 et 3 en même temps aux niveaux 2 et 3 (emplacements_production).",
+    "reparation": "Les paysans (et ingénieurs) réparent les bâtiments abîmés à la vitesse de construction, pour la moitié du prix de construction, au prorata des PV rendus."
   },
   "batiments": [
     {
@@ -36,30 +38,34 @@
           "technologie": null,
           "effet": "Niveau de base",
           "cout_construction": null,
-          "population": 10
+          "population": 10,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 8000,
           "technologie": "centre_ville_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 1 unités formées en même temps",
           "cout_construction": null,
           "temps_construction_s": null,
-          "population": 15
+          "population": 15,
+          "emplacements_production": 1
         },
         {
           "niveau": 3,
           "pv": 12500,
           "technologie": "centre_ville_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 2 unités formées en même temps",
           "cout_construction": null,
           "temps_construction_s": null,
-          "population": 20
+          "population": 20,
+          "emplacements_production": 2
         }
       ],
-      "taille_cases": 6
+      "taille_cases": 6,
+      "unite_de_base": "paysan"
     },
     {
       "id": "maison",
@@ -88,7 +94,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 10
+          "population": 10,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -103,7 +110,8 @@
             "or": 0
           },
           "temps_construction_s": 20,
-          "population": 20
+          "population": 20,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -118,10 +126,12 @@
             "or": 0
           },
           "temps_construction_s": 26,
-          "population": 40
+          "population": 40,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 2
+      "taille_cases": 2,
+      "unite_de_base": null
     },
     {
       "id": "camp_de_bucherons",
@@ -150,7 +160,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -165,7 +176,8 @@
             "or": 0
           },
           "temps_construction_s": 26,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -180,10 +192,12 @@
             "or": 0
           },
           "temps_construction_s": 34,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "ferme",
@@ -212,7 +226,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -227,7 +242,8 @@
             "or": 0
           },
           "temps_construction_s": 26,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -242,10 +258,12 @@
             "or": 0
           },
           "temps_construction_s": 34,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": null
     },
     {
       "id": "marche",
@@ -277,14 +295,15 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 1600,
           "technologie": "marche_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 195,
@@ -292,14 +311,15 @@
             "or": 0
           },
           "temps_construction_s": 58,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 2500,
           "technologie": "marche_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 255,
@@ -307,10 +327,12 @@
             "or": 0
           },
           "temps_construction_s": 76,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": "caravane"
     },
     {
       "id": "caserne",
@@ -350,14 +372,15 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 1900,
           "technologie": "caserne_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 195,
@@ -365,14 +388,15 @@
             "or": 0
           },
           "temps_construction_s": 52,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 3000,
           "technologie": "caserne_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 255,
@@ -380,10 +404,12 @@
             "or": 0
           },
           "temps_construction_s": 68,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": "homme_d_armes"
     },
     {
       "id": "archerie",
@@ -421,14 +447,15 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 1900,
           "technologie": "archerie_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 230,
@@ -436,14 +463,15 @@
             "or": 0
           },
           "temps_construction_s": 52,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 3000,
           "technologie": "archerie_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 300,
@@ -451,10 +479,12 @@
             "or": 0
           },
           "temps_construction_s": 68,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": "archer"
     },
     {
       "id": "ecurie",
@@ -493,14 +523,15 @@
             "pierre": 0,
             "or": 50
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 1900,
           "technologie": "ecurie_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 195,
@@ -508,14 +539,15 @@
             "or": 65
           },
           "temps_construction_s": 58,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 3000,
           "technologie": "ecurie_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 255,
@@ -523,10 +555,12 @@
             "or": 85
           },
           "temps_construction_s": 76,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": "cavalier"
     },
     {
       "id": "atelier_de_siege",
@@ -562,14 +596,15 @@
             "pierre": 50,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 2400,
           "technologie": "atelier_de_siege_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 260,
@@ -577,14 +612,15 @@
             "or": 0
           },
           "temps_construction_s": 65,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 3750,
           "technologie": "atelier_de_siege_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 340,
@@ -592,10 +628,12 @@
             "or": 0
           },
           "temps_construction_s": 85,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": "baliste"
     },
     {
       "id": "hospitaliers",
@@ -626,14 +664,15 @@
             "pierre": 150,
             "or": 100
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 2400,
           "technologie": "hospitaliers_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -641,14 +680,15 @@
             "or": 130
           },
           "temps_construction_s": 78,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 3750,
           "technologie": "hospitaliers_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -656,10 +696,12 @@
             "or": 170
           },
           "temps_construction_s": 102,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": "medecin"
     },
     {
       "id": "academie_militaire",
@@ -691,14 +733,15 @@
             "pierre": 300,
             "or": 200
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 3200,
           "technologie": "academie_militaire_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -706,14 +749,15 @@
             "or": 260
           },
           "temps_construction_s": 117,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 5000,
           "technologie": "academie_militaire_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -721,10 +765,12 @@
             "or": 340
           },
           "temps_construction_s": 153,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": "officier"
     },
     {
       "id": "ordre_de_chevalerie",
@@ -755,14 +801,15 @@
             "pierre": 400,
             "or": 300
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 4000,
           "technologie": "ordre_de_chevalerie_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -770,14 +817,15 @@
             "or": 390
           },
           "temps_construction_s": 156,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 6250,
           "technologie": "ordre_de_chevalerie_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -785,10 +833,12 @@
             "or": 510
           },
           "temps_construction_s": 204,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 5
+      "taille_cases": 5,
+      "unite_de_base": "chevalier_ordre"
     },
     {
       "id": "arsenal",
@@ -825,14 +875,15 @@
             "pierre": 400,
             "or": 400
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 1
         },
         {
           "niveau": 2,
           "pv": 4800,
           "technologie": "arsenal_niveau_2",
           "efficacite_pourcent": 115,
-          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet)",
+          "effet": "+60 % de PV, +15 % d'efficacité (production, récolte ou effet) ; 2 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -840,14 +891,15 @@
             "or": 520
           },
           "temps_construction_s": 156,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 2
         },
         {
           "niveau": 3,
           "pv": 7500,
           "technologie": "arsenal_niveau_3",
           "efficacite_pourcent": 130,
-          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité",
+          "effet": "PV x2,5 par rapport au niveau 1, +30 % d'efficacité ; 3 unités formées en même temps",
           "cout_construction": {
             "nourriture": 0,
             "bois": 0,
@@ -855,10 +907,12 @@
             "or": 680
           },
           "temps_construction_s": 204,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 3
         }
       ],
-      "taille_cases": 5
+      "taille_cases": 5,
+      "unite_de_base": "bombarde"
     },
     {
       "id": "grande_bibliotheque",
@@ -887,7 +941,8 @@
             "pierre": 500,
             "or": 400
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -902,7 +957,8 @@
             "or": 520
           },
           "temps_construction_s": 234,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -917,10 +973,12 @@
             "or": 680
           },
           "temps_construction_s": 306,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 4
+      "taille_cases": 4,
+      "unite_de_base": null
     },
     {
       "id": "merveille",
@@ -938,7 +996,8 @@
       "technologie": null,
       "role": "Unique par joueur",
       "niveaux": [],
-      "taille_cases": 8
+      "taille_cases": 8,
+      "unite_de_base": null
     },
     {
       "id": "mine_de_pierre",
@@ -967,7 +1026,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -982,7 +1042,8 @@
             "or": 0
           },
           "temps_construction_s": 26,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -997,10 +1058,12 @@
             "or": 0
           },
           "temps_construction_s": 34,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "cabane_de_cueilleur",
@@ -1029,7 +1092,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1044,7 +1108,8 @@
             "or": 0
           },
           "temps_construction_s": 26,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1059,10 +1124,12 @@
             "or": 0
           },
           "temps_construction_s": 34,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "cabane_de_chasseur",
@@ -1091,7 +1158,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1106,7 +1174,8 @@
             "or": 0
           },
           "temps_construction_s": 26,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1121,10 +1190,12 @@
             "or": 0
           },
           "temps_construction_s": 34,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "grenier",
@@ -1153,7 +1224,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1168,7 +1240,8 @@
             "or": 0
           },
           "temps_construction_s": 26,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1183,10 +1256,12 @@
             "or": 0
           },
           "temps_construction_s": 34,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "moulin",
@@ -1215,7 +1290,8 @@
             "pierre": 0,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1230,7 +1306,8 @@
             "or": 0
           },
           "temps_construction_s": 39,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1245,10 +1322,12 @@
             "or": 0
           },
           "temps_construction_s": 51,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "mine_profonde",
@@ -1277,7 +1356,8 @@
             "pierre": 70,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1292,7 +1372,8 @@
             "or": 0
           },
           "temps_construction_s": 52,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1307,10 +1388,12 @@
             "or": 0
           },
           "temps_construction_s": 68,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "entrepot",
@@ -1339,7 +1422,8 @@
             "pierre": 70,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1354,7 +1438,8 @@
             "or": 0
           },
           "temps_construction_s": 52,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1369,10 +1454,12 @@
             "or": 0
           },
           "temps_construction_s": 68,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "scierie_hydraulique",
@@ -1401,7 +1488,8 @@
             "pierre": 80,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1416,7 +1504,8 @@
             "or": 0
           },
           "temps_construction_s": 65,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1431,10 +1520,12 @@
             "or": 0
           },
           "temps_construction_s": 85,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "vivier",
@@ -1463,7 +1554,8 @@
             "pierre": 80,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1478,7 +1570,8 @@
             "or": 0
           },
           "temps_construction_s": 65,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1493,10 +1586,12 @@
             "or": 0
           },
           "temps_construction_s": 85,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "maison_garde_forestier",
@@ -1525,7 +1620,8 @@
             "pierre": 95,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1540,7 +1636,8 @@
             "or": 0
           },
           "temps_construction_s": 78,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1555,10 +1652,12 @@
             "or": 0
           },
           "temps_construction_s": 102,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "fonderie",
@@ -1587,7 +1686,8 @@
             "pierre": 95,
             "or": 0
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1602,7 +1702,8 @@
             "or": 0
           },
           "temps_construction_s": 78,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1617,10 +1718,12 @@
             "or": 0
           },
           "temps_construction_s": 102,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "pepiniere",
@@ -1649,7 +1752,8 @@
             "pierre": 110,
             "or": 55
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1664,7 +1768,8 @@
             "or": 70
           },
           "temps_construction_s": 91,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1679,10 +1784,12 @@
             "or": 95
           },
           "temps_construction_s": 119,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "elevage",
@@ -1711,7 +1818,8 @@
             "pierre": 110,
             "or": 55
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1726,7 +1834,8 @@
             "or": 70
           },
           "temps_construction_s": 91,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1741,10 +1850,12 @@
             "or": 95
           },
           "temps_construction_s": 119,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "manufacture",
@@ -1773,7 +1884,8 @@
             "pierre": 120,
             "or": 60
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1788,7 +1900,8 @@
             "or": 80
           },
           "temps_construction_s": 104,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1803,10 +1916,12 @@
             "or": 100
           },
           "temps_construction_s": 136,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "aqueduc",
@@ -1835,7 +1950,8 @@
             "pierre": 120,
             "or": 60
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1850,7 +1966,8 @@
             "or": 80
           },
           "temps_construction_s": 104,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1865,10 +1982,12 @@
             "or": 100
           },
           "temps_construction_s": 136,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "halles",
@@ -1897,7 +2016,8 @@
             "pierre": 150,
             "or": 75
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1912,7 +2032,8 @@
             "or": 100
           },
           "temps_construction_s": 130,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1927,10 +2048,12 @@
             "or": 130
           },
           "temps_construction_s": 170,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     },
     {
       "id": "bois_royal",
@@ -1959,7 +2082,8 @@
             "pierre": 150,
             "or": 75
           },
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 2,
@@ -1974,7 +2098,8 @@
             "or": 100
           },
           "temps_construction_s": 130,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         },
         {
           "niveau": 3,
@@ -1989,10 +2114,12 @@
             "or": 130
           },
           "temps_construction_s": 170,
-          "population": 0
+          "population": 0,
+          "emplacements_production": 0
         }
       ],
-      "taille_cases": 3
+      "taille_cases": 3,
+      "unite_de_base": null
     }
   ],
   "fortifications": [

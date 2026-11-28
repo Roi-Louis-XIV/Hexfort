@@ -14,8 +14,10 @@ public sealed class Building
     public int Builders;                               // paysans au travail sur le chantier ce tick
     internal FlowField Field;                          // chemin des paysans vers le chantier
     public bool Alive = true;
-    public readonly List<int> Queue = new List<int>(); // types d'unités en attente
-    public long Progress;                              // avancement de l'unité en tête, en ticks × efficacité %
+    public readonly List<int> Queue = new List<int>();     // types d'unités en attente
+    public readonly List<long> Progress = new List<long>(); // avancement de chaque unité de la file, en ticks × efficacité %
+    public int Repairers;                                  // paysans qui réparent ce tick
+    public readonly long[] RepairPaid = new long[4];       // reste de paiement de réparation (fractions)
 
     public bool Built => BuildRemainingTicks == 0;
 }
@@ -169,9 +171,12 @@ public sealed partial class Simulation
         if (cmd.Builders != null) AssignBuilders(cmd.Builders, cmd.BuilderGenerations, index);
     }
 
+    /// <summary>Construire un chantier, ou réparer un bâtiment abîmé.</summary>
     private void ApplyConstruct(ConstructCommand cmd)
     {
-        if (cmd.Building < 0 || cmd.Building >= Buildings.Count || !Buildings[cmd.Building].Alive || Buildings[cmd.Building].Built) return;
+        if (cmd.Building < 0 || cmd.Building >= Buildings.Count) return;
+        Building target = Buildings[cmd.Building];
+        if (!target.Alive || (target.Built && target.Hp >= target.MaxHp)) return;
         AssignBuilders(cmd.Units, cmd.Generations, cmd.Building);
     }
 
@@ -180,7 +185,7 @@ public sealed partial class Simulation
         for (int k = 0; k < units.Length; k++)
         {
             int i = units[k];
-            if (!IsValidPlayerUnit(i, generations[k]) || Kind[i] != (byte)UnitKind.Peasant) continue;
+            if (!IsValidPlayerUnit(i, generations[k]) || !UnitDefs.All[Kind[i]].Builder) continue;
             _buildTarget[i] = building;
             WorkState[i] = WorkConstruct;
             Order[i] = 0;
@@ -194,7 +199,7 @@ public sealed partial class Simulation
     {
         int index = _buildTarget[i];
         Building b = index >= 0 && index < Buildings.Count ? Buildings[index] : null;
-        if (b == null || !b.Alive || b.Built)
+        if (b == null || !b.Alive || (b.Built && b.Hp >= b.MaxHp))
         {
             _buildTarget[i] = -1;
             WorkState[i] = _harvestCell[i] >= 0 ? WorkToResource : WorkIdle;
@@ -207,7 +212,7 @@ public sealed partial class Simulation
         int dy = Y[i] < top ? top - Y[i] : (Y[i] > bottom ? Y[i] - bottom : 0);
         if (dx <= 1500 && dy <= 1500)
         {
-            b.Builders++;
+            if (b.Built) b.Repairers++; else b.Builders++;
             return;
         }
         FlowField field = BuildingField(index, b);
@@ -254,6 +259,7 @@ public sealed partial class Simulation
             if (!CanPay(def.Cost)) { Event("evt_ressources", def.Name); return; }
             Pay(def.Cost);
             b.Queue.Add(cmd.Kind);
+            b.Progress.Add(0);
         }
     }
 
@@ -337,29 +343,66 @@ public sealed partial class Simulation
                 continue;
             }
             cap += bt.Population[b.Level - 1];
+            UpdateRepair(b, bt);
             UpdateProduction(k, b, bt);
         }
         PopulationCap = cap;
     }
 
+    /// <summary>
+    /// Production : les premières unités de la file avancent en même temps, autant que le bâtiment a
+    /// d'emplacements à son niveau (1, puis 2 et 3 grâce aux recherches d'amélioration).
+    /// </summary>
     private void UpdateProduction(int index, Building b, BuildingType bt)
     {
-        if (b.Queue.Count == 0) return;
-        int kind = b.Queue[0];
-        UnitDef def = UnitDefs.All[kind];
-        long needed = (long)System.Math.Max(1, def.TrainTicks) * 100;
-        if (b.Progress < needed)
+        int slots = bt.ProductionSlots[b.Level - 1];
+        for (int q = 0; q < b.Queue.Count && q < slots; q++)
         {
-            b.Progress += bt.EfficiencyPercent[b.Level - 1];
-            return;
+            UnitDef def = UnitDefs.All[b.Queue[q]];
+            long needed = (long)System.Math.Max(1, def.TrainTicks) * 100;
+            if (b.Progress[q] < needed)
+            {
+                b.Progress[q] += bt.EfficiencyPercent[b.Level - 1];
+                continue;
+            }
+            // Prête : il faut de la place dans la population (seules les maisons et le centre-ville la font monter).
+            if (def.Population > 0 && PopulationUsed + def.Population > PopulationCap) continue;
+            int cell = FreeCellAround(b);
+            if (cell < 0) continue;
+            SpawnUnit((UnitKind)b.Queue[q], Grid.CenterMmX(cell), Grid.CenterMmY(cell));
+            b.Queue.RemoveAt(q);
+            b.Progress.RemoveAt(q);
+            q--;
         }
-        // Prêt : il faut de la place dans la population (seules les maisons et le centre-ville la font monter).
-        if (def.Population > 0 && PopulationUsed + def.Population > PopulationCap) return;
-        int cell = FreeCellAround(b);
-        if (cell < 0) return;
-        SpawnUnit((UnitKind)kind, Grid.CenterMmX(cell), Grid.CenterMmY(cell));
-        b.Queue.RemoveAt(0);
-        b.Progress = 0;
+    }
+
+    /// <summary>
+    /// Réparation : les paysans au contact rendent des PV à la vitesse de construction, et le joueur paie
+    /// la moitié du prix de construction au prorata des PV rendus. Sans ressources, la réparation s'arrête.
+    /// </summary>
+    private void UpdateRepair(Building b, BuildingType bt)
+    {
+        int repairers = System.Math.Min(b.Repairers, Data.MaxBuilders);
+        b.Repairers = 0;
+        if (repairers == 0 || b.Hp >= b.MaxHp) return;
+        int work = 100 + (repairers - 1) * Data.BuilderBonusPercent;
+        long hp = System.Math.Max(1L, (long)b.MaxHp * work / ((long)System.Math.Max(1, b.BuildTotalTicks) * 100));
+        hp = System.Math.Min(hp, b.MaxHp - b.Hp);
+        int[] cost = bt.Cost[b.Level - 1];
+        if (cost != null)
+        {
+            // Montant dû en fractions : coût × PV / (2 × PV max) ; on ne paie que les unités entières.
+            long denom = 2L * b.MaxHp;
+            var due = new int[4];
+            for (int r = 0; r < 4; r++) due[r] = (int)((b.RepairPaid[r] + cost[r] * hp) / denom);
+            for (int r = 0; r < 4; r++) if (Resources[r] < due[r]) return;
+            for (int r = 0; r < 4; r++)
+            {
+                Resources[r] -= due[r];
+                b.RepairPaid[r] = b.RepairPaid[r] + cost[r] * hp - due[r] * denom;
+            }
+        }
+        b.Hp += (int)hp;
     }
 
     /// <summary>Première case libre sur le pourtour du bâtiment, en commençant par le côté sud (vers le joueur).</summary>
@@ -419,6 +462,7 @@ public sealed partial class Simulation
         if (b.Hp > 0) return;
         b.Alive = false;
         b.Queue.Clear();
+        b.Progress.Clear();
         ReleaseBuildingField(b);
         for (int dy = 0; dy < b.Size; dy++)
         for (int dx = 0; dx < b.Size; dx++)
@@ -444,7 +488,7 @@ public sealed partial class Simulation
         {
             h = h * 31 + (b.Alive ? b.Hp : -1);
             h = h * 31 + b.Queue.Count;
-            h = h * 31 + b.Progress;
+            foreach (long p in b.Progress) h = h * 31 + p;
             h = h * 31 + b.BuildWork;
         }
         return h;

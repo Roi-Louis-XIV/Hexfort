@@ -200,10 +200,23 @@ public static class Program
         Check(!sim.Buildings[1].Built, "la maison sans paysan ne se construit pas toute seule");
 
         int milicien = UnitDefs.IndexOf("milicien");
-        int before = CountKind(sim, (UnitKind)milicien);
-        sim.Enqueue(new TrainUnitsCommand { Building = 0, Kind = milicien, Count = 3 });
-        for (int t = 0; t < 20 * 40; t++) sim.Step();
-        Check(CountKind(sim, (UnitKind)milicien) == before + 3, $"3 miliciens formés à la caserne ({CountKind(sim, (UnitKind)milicien) - before})");
+        int soldat = UnitDefs.IndexOf("homme_d_armes");
+        sim.Enqueue(new TrainUnitsCommand { Building = 0, Kind = milicien, Count = 1 });
+        sim.Step();
+        Check(sim.Buildings[0].Queue.Count == 0, "le milicien demande sa recherche : la caserne ne forme que son unité de base");
+        int before = CountKind(sim, UnitKind.ManAtArms);
+        sim.Enqueue(new TrainUnitsCommand { Building = 0, Kind = soldat, Count = 3 });
+        for (int t = 0; t < 20 * 50; t++) sim.Step();
+        Check(CountKind(sim, UnitKind.ManAtArms) == before + 3, $"3 hommes d'armes formés l'un après l'autre ({CountKind(sim, UnitKind.ManAtArms) - before})");
+
+        // Réparation : on abîme la caserne, les paysans la réparent contre des ressources.
+        Building caserneB = sim.Buildings[0];
+        caserneB.Hp = caserneB.MaxHp / 2;
+        long woodBefore = sim.Resources[(int)ResourceKind.Wood];
+        sim.Enqueue(new ConstructCommand { Units = peasants.ToArray(), Generations = gens.ToArray(), Building = 0 });
+        for (int t = 0; t < 20 * 30; t++) sim.Step();
+        Check(caserneB.Hp > caserneB.MaxHp / 2 && sim.Resources[(int)ResourceKind.Wood] < woodBefore,
+            $"les paysans réparent la caserne ({caserneB.Hp} / {caserneB.MaxHp} PV, bois {woodBefore} -> {sim.Resources[(int)ResourceKind.Wood]})");
 
         int hpBefore = sim.Buildings[0].MaxHp;
         sim.Enqueue(new StartResearchCommand { Tech = _data.TechIndexOf("caserne_niveau_2") });

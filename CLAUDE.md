@@ -37,6 +37,9 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
   niveaux de bâtiments appliqués à tous les bâtiments du type, passage d'âge, dégâts de la horde sur les bâtiments.
   Les chantiers n'avancent qu'avec des paysans (100 % pour le premier, +60 % par paysan suivant, 8 au plus).
   Caserne et archerie sont disponibles dès le départ, sans recherche.
+  Chaque bâtiment de production ne forme au départ que son unité de base (`unite_de_base`) ; les autres unités
+  se débloquent par recherche. Unités formées en même temps : 1 / 2 / 3 selon le niveau (`emplacements_production`).
+  Réparation par les paysans et ingénieurs (`constructeur`), à moitié prix au prorata des PV rendus.
 - Paysans : ils ne se battent pas ; un ennemi à moins de 12 cases les fait fuir vers le centre-ville,
   et ils reprennent leur travail 6 s après (réglages dans `partie.json`).
 - `src/Sim/Grid.cs` : grille 1 case = 1 m (vide, rocher, mur, centre-ville, baies, arbre, pierre, or),
@@ -56,8 +59,7 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 
 1. Faire compiler le jeu et les tests (le code a été écrit sans compilateur), mesurer 50 000 unités.
 2. Code écrit sans compilateur à vérifier : chargement des données, bâtiments, production, recherche, âges (test `TestKingdom`).
-   À faire ensuite : effets chiffrés des technologies (aujourd'hui seul leur texte existe), réparation par les paysans,
-   fermes et points de dépôt, emplacement d'apparition et point de ralliement, interface en boutons.
+   À faire ensuite : effets chiffrés des technologies (aujourd'hui seul leur texte existe),    fermes et points de dépôt, emplacement d'apparition et point de ralliement, interface en boutons.
 3. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
 4. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement
    et plafond d'unités fixé par le PC le plus lent.

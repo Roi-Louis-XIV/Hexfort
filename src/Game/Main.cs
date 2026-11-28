@@ -367,7 +367,7 @@ public partial class Main : Node3D
         for (int k = 0; k < _selected.Count; k++)
         {
             int i = _selected[k];
-            if (_sim.IsValidPlayerUnit(i, _selectedGen[k]) && _sim.Kind[i] == (byte)UnitKind.Peasant) { u.Add(i); g.Add(_selectedGen[k]); }
+            if (_sim.IsValidPlayerUnit(i, _selectedGen[k]) && UnitDefs.All[_sim.Kind[i]].Builder) { u.Add(i); g.Add(_selectedGen[k]); }
         }
         units = u.ToArray();
         gens = g.ToArray();
@@ -420,12 +420,14 @@ public partial class Main : Node3D
         var harvestersGen = new List<int>();
         bool onResource = cell >= 0 && _sim.Grid.IsResource(cell);
 
-        // Clic droit sur un chantier : les paysans sélectionnés vont le construire.
+        // Clic droit sur un chantier ou un bâtiment abîmé : les paysans sélectionnés vont le construire ou le réparer.
         int site = cell >= 0 ? _sim.Grid.BuildingAt[cell] : -1;
-        if (site >= 0 && site < _sim.Buildings.Count && !_sim.Buildings[site].Built)
+        if (site >= 0 && site < _sim.Buildings.Count)
         {
+            Building target = _sim.Buildings[site];
             SelectedPeasants(out int[] builders, out int[] builderGens);
-            if (builders.Length > 0) _sim.Enqueue(new ConstructCommand { Units = builders, Generations = builderGens, Building = site });
+            if (builders.Length > 0 && (!target.Built || target.Hp < target.MaxHp))
+                _sim.Enqueue(new ConstructCommand { Units = builders, Generations = builderGens, Building = site });
         }
         for (int k = 0; k < _selected.Count; k++)
         {
@@ -588,7 +590,7 @@ public partial class Main : Node3D
         if (!b.Alive) { _selectedBuilding = -1; return ""; }
         BuildingType bt = _data.Buildings[b.Type];
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine(Textes.T("panneau_batiment", bt.Name, b.Level, b.Hp, b.MaxHp));
+        sb.AppendLine(Textes.T("panneau_batiment", bt.Name, b.Level, b.Hp, b.MaxHp, bt.ProductionSlots[b.Level - 1]));
         if (!b.Built)
         {
             sb.AppendLine(Textes.T("panneau_chantier", b.BuildRemainingTicks / Simulation.TicksPerSecond, b.Builders));
