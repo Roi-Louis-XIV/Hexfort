@@ -23,6 +23,12 @@ public sealed class BuildingType
     public readonly int[] Population = new int[3];
     public readonly int[] ProductionSlots = { 1, 1, 1 }; // unités formées en même temps
     public readonly int[] LevelTech = { -1, -1, -1 }; // recherche qui débloque chaque niveau
+    public readonly bool[] Depot = new bool[4];        // ressources qu'on peut y déposer
+    public int FarmStock, FarmReplantWood;             // ferme : nourriture par semis, bois pour ressemer
+    public CellType RegrowCell = CellType.Empty;       // repousse d'arbres ou de baies autour
+    public int RegrowRadius, RegrowTicks;
+    public int[] PassivePerMinute;                     // production sans paysan
+    public int PostSlots;                              // tours : unités postées
 }
 
 /// <summary>Technologie ou recherche d'amélioration (data/techs.json).</summary>
@@ -41,6 +47,7 @@ public sealed class TechDef
     public int CostPr;
     public int DurationTicks;
     public string Effect;
+    public readonly List<Modifier> Mods = new List<Modifier>();
 }
 
 public sealed class AgeDef
@@ -56,7 +63,7 @@ public sealed class AgeDef
 /// une fois pour toutes en entiers (millimètres, ticks) avec des calculs en decimal : le résultat est identique
 /// sur tous les PC, ce qui préserve le déterminisme.
 /// </summary>
-public sealed class GameData
+public sealed partial class GameData
 {
     public UnitDef[] Units;
     public readonly List<BuildingType> Buildings = new List<BuildingType>();
@@ -151,7 +158,10 @@ public sealed class GameData
 
         data.Units = new UnitDef[ordered.Count];
         for (int k = 0; k < ordered.Count; k++)
+        {
             data.Units[k] = ReadUnit(ordered[k].El, ordered[k].Horde, speedPercent, meleeReach, minRanged);
+            ReadUnitExtra(data.Units[k], ordered[k].El);
+        }
 
         // Technologies (index d'abord, pour résoudre les références ensuite).
         var techList = new List<JsonElement>();
@@ -253,6 +263,7 @@ public sealed class GameData
             int kind = Array.FindIndex(data.Units, u => u.Id == id);
             if (kind >= 0) data.StartUnits.Add((kind, Int(su, "nombre", 0)));
         }
+        data.LoadExtra(dataDir, s, units.RootElement, buildings.RootElement, techList);
         return data;
     }
 
@@ -290,25 +301,25 @@ public sealed class GameData
 
     // ------------------------------------------------------------------ Outils JSON
 
-    private static JsonDocument Open(string dir, string file)
+    internal static JsonDocument Open(string dir, string file)
     {
         string path = Path.Combine(dir, file);
         return JsonDocument.Parse(File.ReadAllText(path), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
     }
 
-    private static string Str(JsonElement e, string name) =>
+    internal static string Str(JsonElement e, string name) =>
         e.TryGetProperty(name, out JsonElement v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 
-    private static decimal Dec(JsonElement e, string name, decimal fallback) =>
+    internal static decimal Dec(JsonElement e, string name, decimal fallback) =>
         e.TryGetProperty(name, out JsonElement v) && v.ValueKind == JsonValueKind.Number ? v.GetDecimal() : fallback;
 
-    private static int Int(JsonElement e, string name, int fallback) => Round(Dec(e, name, fallback));
+    internal static int Int(JsonElement e, string name, int fallback) => Round(Dec(e, name, fallback));
 
-    private static int Round(decimal d) => (int)Math.Round(d, MidpointRounding.AwayFromZero);
-    private static int Mm(decimal cases) => Round(cases * Grid.CellMm);
-    private static int Ticks(decimal seconds) => Round(seconds * Simulation.TicksPerSecond);
+    internal static int Round(decimal d) => (int)Math.Round(d, MidpointRounding.AwayFromZero);
+    internal static int Mm(decimal cases) => Round(cases * Grid.CellMm);
+    internal static int Ticks(decimal seconds) => Round(seconds * Simulation.TicksPerSecond);
 
-    private static int[] Cost(JsonElement c) => new[]
+    internal static int[] Cost(JsonElement c) => new[]
     {
         Int(c, "nourriture", 0), Int(c, "bois", 0), Int(c, "pierre", 0), Int(c, "or", 0),
     };

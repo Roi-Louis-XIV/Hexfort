@@ -52,6 +52,14 @@ par la version exacte de Godot installée (par exemple `4.5.1`).
 | Produire dans le bâtiment sélectionné | Alt + 1..9 (avec Maj : ×5) |
 | Recherches | G pour ouvrir, Alt + 1..9 pour lancer, F3 / F4 pour changer de page |
 | Passer à l'âge suivant | X |
+| Fortifications (mur, porte, fossé, douve, pont, pont-levis, pieux, pièges, talus) | B, F5 / F6 pour le type, glisser pour tracer (les paysans sélectionnés construisent) ; Ctrl + glisser = améliorer des murs |
+| Ouvrir / fermer les portes et ponts-levis | L |
+| Charger (attaque en mouvement) | Ctrl + clic droit |
+| Formation des prochains ordres (libre, ligne, colonne, carré) | F |
+| Posture de la sélection (agressive, défensive, tenir la position) | T |
+| Poster des soldats dans une tour | Clic droit sur la tour |
+| Cultiver une ferme | Paysans + clic droit sur la ferme |
+| Point de ralliement | Sélectionner le bâtiment, puis clic droit au sol |
 | Achat direct de test : 10 hommes d'armes / 10 archers / 5 paysans | H / J / K (avec Maj : ×5) |
 | +1 000 de chaque ressource et 1 000 points de recherche (test) | F8 |
 | Lancer la vague suivante | N |

@@ -35,6 +35,22 @@ public sealed class UnitDef
     public int ArmorRanged;
     public bool Unique;
     public bool Builder;            // construit et répare (paysan, ingénieur)
+    // Combat avancé (data/units.json et enemies.json)
+    public string[] Tags = new string[0];
+    public bool ResistsBonus;        // insensible aux bonus adverses (cavalerie lourde contre les piques)
+    public int ChargePercent;        // multiplicateur du premier coup après une course (0 : pas de charge)
+    public int AuraRadiusMm, AuraPercent;
+    public int HealPerSecond, HealRadiusMm;
+    public int BurnPerSecond, BurnTicks;
+    public int IgnoreArmorPercent;
+    public int ZoneMm;               // rayon des dégâts de zone (0 : une seule cible)
+    public int MinRangeMm;
+    public int FireWeaknessPercent = 100;
+    public bool FireDamage;          // dégâts de feu
+    public bool FireImmune;
+    public bool StructuresOnly;      // n'attaque que les murs, portes et bâtiments (bélier)
+    public int RegenPercentPerSecond;
+    public int WaveWeight, WaveRank, FirstWave;
     public int Team;
     public int MaxHp;
     public int Damage;

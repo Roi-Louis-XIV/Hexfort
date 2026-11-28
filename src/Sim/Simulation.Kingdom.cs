@@ -18,6 +18,12 @@ public sealed class Building
     public readonly List<long> Progress = new List<long>(); // avancement de chaque unité de la file, en ticks × efficacité %
     public int Repairers;                                  // paysans qui réparent ce tick
     public readonly long[] RepairPaid = new long[4];       // reste de paiement de réparation (fractions)
+    public int Occupants;                                  // unités postées (tours)
+    public bool HasRally;
+    public int RallyX, RallyY;                             // point de ralliement (mm)
+    public int FoodLeft;                                   // ferme : nourriture restante avant de ressemer
+    public int FieldVersion = -1, FieldTick = -1000;       // chemin vers le bâtiment (dépôts)
+    public int RegrowCursor;
 
     public bool Built => BuildRemainingTicks == 0;
 }
@@ -55,6 +61,7 @@ public sealed partial class Simulation
         TechState = new byte[data.Techs.Count];
         BuildingLevel = new int[data.Buildings.Count];
         for (int k = 0; k < BuildingLevel.Length; k++) BuildingLevel[k] = 1;
+        RecomputeModifiers();
         if (data.CoreBuildingIndex >= 0)
         {
             CoreMaxHp = data.Buildings[data.CoreBuildingIndex].Hp[0];
@@ -85,7 +92,7 @@ public sealed partial class Simulation
         return def.Team == Teams.Player && Age >= def.Age && IsTechDone(def.TechIndex);
     }
 
-    public int[] BuildingCost(int type) => Data.Buildings[type].Cost[BuildingLevel[type] - 1];
+    public int[] BuildingCost(int type) => ScaledCost(Data.Buildings[type].Cost[BuildingLevel[type] - 1], false);
 
     /// <summary>Coût en points de recherche, avec le surcoût de l'option non choisie d'un choix exclusif.</summary>
     public int TechCost(int tech)
@@ -140,7 +147,7 @@ public sealed partial class Simulation
         var b = new Building
         {
             Type = type, CellX = cmd.CellX, CellY = cmd.CellY, Size = size, Level = level,
-            MaxHp = bt.Hp[level - 1],
+            MaxHp = bt.Hp[level - 1] * (100 + ModBuildingHp) / 100,
             BuildTotalTicks = System.Math.Max(1, bt.BuildTicks[level - 1]),
         };
         b.BuildRemainingTicks = b.BuildTotalTicks;
@@ -256,8 +263,9 @@ public sealed partial class Simulation
         {
             if (b.Queue.Count >= Data.MaxQueue) { Event("evt_file_pleine", bt.Name); return; }
             if (def.Unique && CountUnitsAndQueued(cmd.Kind) > 0) { Event("evt_unique", def.Name); return; }
-            if (!CanPay(def.Cost)) { Event("evt_ressources", def.Name); return; }
-            Pay(def.Cost);
+            int[] cost = UnitCost(cmd.Kind);
+            if (!CanPay(cost)) { Event("evt_ressources", def.Name); return; }
+            Pay(cost);
             b.Queue.Add(cmd.Kind);
             b.Progress.Add(0);
         }
@@ -277,7 +285,7 @@ public sealed partial class Simulation
         ResearchPoints -= TechCost(cmd.Tech);
         TechState[cmd.Tech] = TechResearching;
         ActiveTech = cmd.Tech;
-        ResearchTotalTicks = System.Math.Max(1, Data.Techs[cmd.Tech].DurationTicks);
+        ResearchTotalTicks = System.Math.Max(1, Data.Techs[cmd.Tech].DurationTicks * 100 / System.Math.Max(10, 100 + ModResearch));
         ResearchRemainingTicks = ResearchTotalTicks;
     }
 
@@ -310,6 +318,7 @@ public sealed partial class Simulation
             ActiveTech = -1;
             TechState[done] = TechDone;
             CompleteTech(done);
+            RecomputeModifiers();
             Event("evt_recherche_finie", Data.Techs[done].Name);
         }
 
@@ -328,7 +337,7 @@ public sealed partial class Simulation
                 int builders = System.Math.Min(b.Builders, Data.MaxBuilders);
                 b.Builders = 0;
                 if (builders == 0) continue;
-                int work = 100 + (builders - 1) * Data.BuilderBonusPercent;
+                int work = (100 + (builders - 1) * Data.BuilderBonusPercent) * (100 + ModBuild) / 100;
                 work = System.Math.Min(work, b.BuildWork);
                 b.BuildWork -= work;
                 b.Hp = System.Math.Min(b.MaxHp, b.Hp + (int)System.Math.Max(1L, (long)b.MaxHp * 9 / 10 * work / b.BuildWorkTotal));
@@ -338,15 +347,18 @@ public sealed partial class Simulation
                     b.BuildRemainingTicks = 0;
                     b.Hp = System.Math.Max(b.Hp, b.MaxHp * 9 / 10);
                     ReleaseBuildingField(b);
+                    b.FoodLeft = bt.FarmStock;
                     Event("evt_construit", bt.Name);
                 }
                 continue;
             }
             cap += bt.Population[b.Level - 1];
+            UpdateBuildingEconomy(b, bt);
             UpdateRepair(b, bt);
             UpdateProduction(k, b, bt);
         }
-        PopulationCap = cap;
+        PopulationCap = cap * (100 + ModPopulation) / 100;
+        UpdateGlobalRegrow();
     }
 
     /// <summary>
@@ -362,14 +374,16 @@ public sealed partial class Simulation
             long needed = (long)System.Math.Max(1, def.TrainTicks) * 100;
             if (b.Progress[q] < needed)
             {
-                b.Progress[q] += bt.EfficiencyPercent[b.Level - 1];
+                int train = ModTrain.Length > b.Queue[q] ? ModTrain[b.Queue[q]] : 0;
+                b.Progress[q] += bt.EfficiencyPercent[b.Level - 1] * (100 + train) / 100;
                 continue;
             }
             // Prête : il faut de la place dans la population (seules les maisons et le centre-ville la font monter).
             if (def.Population > 0 && PopulationUsed + def.Population > PopulationCap) continue;
             int cell = FreeCellAround(b);
             if (cell < 0) continue;
-            SpawnUnit((UnitKind)b.Queue[q], Grid.CenterMmX(cell), Grid.CenterMmY(cell));
+            int unit = SpawnUnit((UnitKind)b.Queue[q], Grid.CenterMmX(cell), Grid.CenterMmY(cell));
+            if (unit >= 0 && b.HasRally) { _hasSlot[unit] = true; _slotX[unit] = b.RallyX; _slotY[unit] = b.RallyY; }
             b.Queue.RemoveAt(q);
             b.Progress.RemoveAt(q);
             q--;
@@ -434,7 +448,7 @@ public sealed partial class Simulation
         {
             int type = t.BuildingIndex;
             BuildingLevel[type] = t.Level;
-            int newMax = Data.Buildings[type].Hp[t.Level - 1];
+            int newMax = Data.Buildings[type].Hp[t.Level - 1] * (100 + ModBuildingHp) / 100;
             foreach (Building b in Buildings)
             {
                 if (!b.Alive || b.Type != type) continue;
@@ -461,6 +475,7 @@ public sealed partial class Simulation
         b.Hp -= damage;
         if (b.Hp > 0) return;
         b.Alive = false;
+        for (int i = 0; i < HighWater; i++) if (_post[i] == index) Unpost(i);
         b.Queue.Clear();
         b.Progress.Clear();
         ReleaseBuildingField(b);

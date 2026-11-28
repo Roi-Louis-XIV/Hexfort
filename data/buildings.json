@@ -15,7 +15,16 @@
     "pv_actuels_proportionnels_au_changement_de_niveau": true,
     "batiments_disponibles_des_le_depart": "Centre-ville, maison, ferme, camp de bûcherons, caserne et archerie : aucune recherche nécessaire.",
     "production": "Un bâtiment de production ne sait former au départ que son unité de base (unite_de_base) ; chaque autre unité se débloque par une recherche. Il forme 1 unité à la fois au niveau 1, puis 2 et 3 en même temps aux niveaux 2 et 3 (emplacements_production).",
-    "reparation": "Les paysans (et ingénieurs) réparent les bâtiments abîmés à la vitesse de construction, pour la moitié du prix de construction, au prorata des PV rendus."
+    "reparation": "Les paysans (et ingénieurs) réparent les bâtiments abîmés à la vitesse de construction, pour la moitié du prix de construction, au prorata des PV rendus.",
+    "vitesse_sur_case_pourcent": {
+      "fosse": 50,
+      "douve": 25,
+      "pieux": 50,
+      "gue": 60,
+      "pont_levis_leve": 25
+    },
+    "douves": "Douves et rivières : le joueur ne passe que par les ponts et les gués ; la horde peut traverser une douve à la nage, très lentement.",
+    "depots": "Les paysans rapportent chaque ressource au dépôt le plus proche qui l'accepte (depot) : centre-ville, camp de bûcherons, mine, moulin, entrepôt."
   },
   "batiments": [
     {
@@ -65,7 +74,13 @@
         }
       ],
       "taille_cases": 6,
-      "unite_de_base": "paysan"
+      "unite_de_base": "paysan",
+      "depot": [
+        "nourriture",
+        "bois",
+        "pierre",
+        "or"
+      ]
     },
     {
       "id": "maison",
@@ -197,7 +212,10 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "depot": [
+        "bois"
+      ]
     },
     {
       "id": "ferme",
@@ -263,7 +281,11 @@
         }
       ],
       "taille_cases": 4,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "ferme": {
+        "stock_nourriture": 300,
+        "replanter_bois": 30
+      }
     },
     {
       "id": "marche",
@@ -1063,7 +1085,11 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "depot": [
+        "pierre",
+        "or"
+      ]
     },
     {
       "id": "cabane_de_cueilleur",
@@ -1261,7 +1287,10 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "depot": [
+        "nourriture"
+      ]
     },
     {
       "id": "moulin",
@@ -1327,7 +1356,10 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "depot": [
+        "nourriture"
+      ]
     },
     {
       "id": "mine_profonde",
@@ -1393,7 +1425,11 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "depot": [
+        "or",
+        "pierre"
+      ]
     },
     {
       "id": "entrepot",
@@ -1459,7 +1495,13 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "depot": [
+        "nourriture",
+        "bois",
+        "pierre",
+        "or"
+      ]
     },
     {
       "id": "scierie_hydraulique",
@@ -1591,7 +1633,10 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "production_passive_par_minute": {
+        "nourriture": 30
+      }
     },
     {
       "id": "maison_garde_forestier",
@@ -1657,7 +1702,12 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "repousse": {
+        "ressource": "baies",
+        "rayon_cases": 10,
+        "intervalle_s": 20
+      }
     },
     {
       "id": "fonderie",
@@ -1789,7 +1839,12 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "repousse": {
+        "ressource": "arbre",
+        "rayon_cases": 10,
+        "intervalle_s": 15
+      }
     },
     {
       "id": "elevage",
@@ -1855,7 +1910,10 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "production_passive_par_minute": {
+        "nourriture": 60
+      }
     },
     {
       "id": "manufacture",
@@ -1921,7 +1979,13 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "production_passive_par_minute": {
+        "nourriture": 20,
+        "bois": 20,
+        "pierre": 20,
+        "or": 20
+      }
     },
     {
       "id": "aqueduc",
@@ -2119,7 +2183,114 @@
         }
       ],
       "taille_cases": 3,
-      "unite_de_base": null
+      "unite_de_base": null,
+      "repousse": {
+        "ressource": "arbre",
+        "rayon_cases": 5,
+        "intervalle_s": 5
+      }
+    },
+    {
+      "id": "tour_de_guet",
+      "nom": "Tour de guet",
+      "age": 1,
+      "cout": {
+        "nourriture": 0,
+        "bois": 80,
+        "pierre": 0,
+        "or": 0
+      },
+      "temps_construction_s": 30,
+      "pv": 600,
+      "forme_unites": [],
+      "technologie": "tour_de_guet",
+      "role": "Tour : 2 unités postées tirent avec +2 cases de portée et sont à l'abri",
+      "taille_cases": 2,
+      "emplacements_postes": 2,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 600,
+          "technologie": "tour_de_guet",
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 80,
+            "pierre": 0,
+            "or": 0
+          },
+          "population": 0,
+          "emplacements_production": 1
+        }
+      ]
+    },
+    {
+      "id": "tour_pierre",
+      "nom": "Tour de pierre",
+      "age": 3,
+      "cout": {
+        "nourriture": 0,
+        "bois": 50,
+        "pierre": 200,
+        "or": 0
+      },
+      "temps_construction_s": 60,
+      "pv": 2500,
+      "forme_unites": [],
+      "technologie": "tours_de_pierre",
+      "role": "Tour : 4 unités postées tirent avec +2 cases de portée et sont à l'abri",
+      "taille_cases": 3,
+      "emplacements_postes": 4,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 2500,
+          "technologie": "tours_de_pierre",
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 50,
+            "pierre": 200,
+            "or": 0
+          },
+          "population": 0,
+          "emplacements_production": 1
+        }
+      ]
+    },
+    {
+      "id": "donjon",
+      "nom": "Donjon",
+      "age": 5,
+      "cout": {
+        "nourriture": 0,
+        "bois": 500,
+        "pierre": 1500,
+        "or": 300
+      },
+      "temps_construction_s": 240,
+      "pv": 15000,
+      "forme_unites": [],
+      "technologie": "donjon",
+      "role": "Tour : 8 unités postées tirent avec +2 cases de portée et sont à l'abri",
+      "taille_cases": 5,
+      "emplacements_postes": 8,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "pv": 15000,
+          "technologie": "donjon",
+          "effet": "Niveau de base",
+          "cout_construction": {
+            "nourriture": 0,
+            "bois": 500,
+            "pierre": 1500,
+            "or": 300
+          },
+          "population": 0,
+          "emplacements_production": 1
+        }
+      ]
     }
   ],
   "fortifications": [
@@ -2139,7 +2310,12 @@
       "armure_distance": 6,
       "emplacements": 0,
       "grands_emplacements": 0,
-      "special": "Bois : brûle"
+      "special": "Bois : brûle",
+      "case": "mur",
+      "technologie": null,
+      "posable": true,
+      "famille": "mur",
+      "palier": 1
     },
     {
       "id": "porte_bois",
@@ -2157,7 +2333,12 @@
       "armure_distance": 6,
       "emplacements": 0,
       "grands_emplacements": 0,
-      "special": "Verrouillable"
+      "special": "Verrouillable",
+      "case": "porte",
+      "technologie": null,
+      "posable": true,
+      "famille": "porte",
+      "palier": 1
     },
     {
       "id": "barricade",
@@ -2175,7 +2356,10 @@
       "armure_distance": 4,
       "emplacements": 0,
       "grands_emplacements": 0,
-      "special": "Provisoire, disparaît après la vague"
+      "special": "Provisoire, disparaît après la vague",
+      "case": "mur",
+      "technologie": "barricades",
+      "posable": true
     },
     {
       "id": "tour_de_guet",
@@ -2193,7 +2377,8 @@
       "armure_distance": 6,
       "emplacements": 2,
       "grands_emplacements": 0,
-      "special": "Révèle la zone autour"
+      "special": "Révèle la zone autour",
+      "posable": false
     },
     {
       "id": "mur_pierre",
@@ -2211,7 +2396,12 @@
       "armure_distance": 10,
       "emplacements": 1,
       "grands_emplacements": 0,
-      "special": "Amélioration d'une palissade : on paie la différence"
+      "special": "Amélioration d'une palissade : on paie la différence",
+      "case": "mur",
+      "technologie": "murs_de_pierre",
+      "posable": true,
+      "famille": "mur",
+      "palier": 2
     },
     {
       "id": "porte_pierre",
@@ -2229,7 +2419,12 @@
       "armure_distance": 10,
       "emplacements": 0,
       "grands_emplacements": 0,
-      "special": "Verrouillable"
+      "special": "Verrouillable",
+      "case": "porte",
+      "technologie": "murs_de_pierre",
+      "posable": true,
+      "famille": "porte",
+      "palier": 2
     },
     {
       "id": "tour_pierre",
@@ -2247,7 +2442,8 @@
       "armure_distance": 10,
       "emplacements": 4,
       "grands_emplacements": 0,
-      "special": ""
+      "special": "",
+      "posable": false
     },
     {
       "id": "tour_sur_mur",
@@ -2265,7 +2461,8 @@
       "armure_distance": 10,
       "emplacements": 3,
       "grands_emplacements": 1,
-      "special": "Posée sur un segment de mur"
+      "special": "Posée sur un segment de mur",
+      "posable": false
     },
     {
       "id": "herse",
@@ -2283,7 +2480,8 @@
       "armure_distance": null,
       "emplacements": 0,
       "grands_emplacements": 0,
-      "special": "Ajoutée à une porte (+1 000 PV)"
+      "special": "Ajoutée à une porte (+1 000 PV)",
+      "posable": false
     },
     {
       "id": "donjon",
@@ -2301,7 +2499,8 @@
       "armure_distance": 10,
       "emplacements": 8,
       "grands_emplacements": 0,
-      "special": "Dernier refuge"
+      "special": "Dernier refuge",
+      "posable": false
     },
     {
       "id": "pont_levis",
@@ -2319,7 +2518,10 @@
       "armure_distance": 8,
       "emplacements": 0,
       "grands_emplacements": 0,
-      "special": "Se relève en 3 s"
+      "special": "Se relève en 3 s",
+      "case": "pont_levis",
+      "technologie": "ponts_levis",
+      "posable": true
     },
     {
       "id": "barbacane",
@@ -2337,7 +2539,8 @@
       "armure_distance": 10,
       "emplacements": 4,
       "grands_emplacements": 0,
-      "special": "Porte avancée devant une porte"
+      "special": "Porte avancée devant une porte",
+      "posable": false
     },
     {
       "id": "muraille_imperiale",
@@ -2355,7 +2558,12 @@
       "armure_distance": 10,
       "emplacements": 2,
       "grands_emplacements": 1,
-      "special": ""
+      "special": "",
+      "case": "mur",
+      "technologie": "murailles_imperiales",
+      "posable": true,
+      "famille": "mur",
+      "palier": 3
     },
     {
       "id": "citadelle",
@@ -2373,7 +2581,8 @@
       "armure_distance": 10,
       "emplacements": 8,
       "grands_emplacements": 4,
-      "special": "Amélioration du centre-ville"
+      "special": "Amélioration du centre-ville",
+      "posable": false
     }
   ],
   "amenagements": [
@@ -2388,8 +2597,12 @@
         "or": 0
       },
       "temps_construction_s": 8,
-      "pv": null,
-      "effet": "Ralentit de 50 %"
+      "pv": 0,
+      "effet": "Ralentit de 50 %",
+      "case": "fosse",
+      "technologie": "fosse",
+      "posable": true,
+      "vitesse_pourcent": 50
     },
     {
       "id": "pieux",
@@ -2403,7 +2616,11 @@
       },
       "temps_construction_s": 5,
       "pv": 100,
-      "effet": "5 dégâts au contact"
+      "effet": "5 dégâts au contact",
+      "case": "pieux",
+      "technologie": "pieux",
+      "posable": true,
+      "contact_degats_s": 5
     },
     {
       "id": "douve",
@@ -2416,8 +2633,12 @@
         "or": 0
       },
       "temps_construction_s": 15,
-      "pv": null,
-      "effet": "Infranchissable ; en eau près d'une rivière"
+      "pv": 0,
+      "effet": "Infranchissable ; en eau près d'une rivière",
+      "case": "douve",
+      "technologie": "douves",
+      "posable": true,
+      "vitesse_pourcent": 25
     },
     {
       "id": "talus",
@@ -2430,8 +2651,11 @@
         "or": 0
       },
       "temps_construction_s": 10,
-      "pv": null,
-      "effet": "+1 case de portée aux unités dessus"
+      "pv": 0,
+      "effet": "+1 case de portée aux unités dessus",
+      "case": "talus",
+      "technologie": null,
+      "posable": true
     },
     {
       "id": "fosse_piegee",
@@ -2444,8 +2668,16 @@
         "or": 0
       },
       "temps_construction_s": 15,
-      "pv": null,
-      "effet": "Cachée : 50 dégâts et immobilise 3 s"
+      "pv": 0,
+      "effet": "Cachée : 50 dégâts et immobilise 3 s",
+      "case": "piege",
+      "technologie": "pieges",
+      "posable": true,
+      "piege": {
+        "degats": 50,
+        "immobilise_s": 3,
+        "zone_cases": 0
+      }
     },
     {
       "id": "chausse_trapes",
@@ -2458,8 +2690,12 @@
         "or": 10
       },
       "temps_construction_s": 5,
-      "pv": null,
-      "effet": "Ralentit de 50 %"
+      "pv": 0,
+      "effet": "Ralentit de 50 %",
+      "case": "fosse",
+      "technologie": "pieges",
+      "posable": true,
+      "vitesse_pourcent": 50
     },
     {
       "id": "rondins",
@@ -2472,8 +2708,9 @@
         "or": 0
       },
       "temps_construction_s": 20,
-      "pv": null,
-      "effet": "Usage unique : 100 dégâts en ligne"
+      "pv": 0,
+      "effet": "Usage unique : 100 dégâts en ligne",
+      "posable": false
     },
     {
       "id": "barils_de_poix",
@@ -2486,8 +2723,9 @@
         "or": 20
       },
       "temps_construction_s": 10,
-      "pv": null,
-      "effet": "Usage unique : feu en zone de 3 cases"
+      "pv": 0,
+      "effet": "Usage unique : feu en zone de 3 cases",
+      "posable": false
     },
     {
       "id": "mine_explosive",
@@ -2500,8 +2738,16 @@
         "or": 80
       },
       "temps_construction_s": 10,
-      "pv": null,
-      "effet": "Usage unique : 300 dégâts en zone de 3 cases"
+      "pv": 0,
+      "effet": "Usage unique : 300 dégâts en zone de 3 cases",
+      "case": "piege",
+      "technologie": "mines_explosives",
+      "posable": true,
+      "piege": {
+        "degats": 300,
+        "immobilise_s": 0,
+        "zone_cases": 3
+      }
     },
     {
       "id": "pont_bois",
@@ -2515,7 +2761,10 @@
       },
       "temps_construction_s": 30,
       "pv": 800,
-      "effet": ""
+      "effet": "",
+      "case": "pont",
+      "technologie": null,
+      "posable": true
     },
     {
       "id": "pont_pierre",
@@ -2529,7 +2778,10 @@
       },
       "temps_construction_s": 60,
       "pv": 3000,
-      "effet": ""
+      "effet": "",
+      "case": "pont",
+      "technologie": null,
+      "posable": true
     }
   ]
 }

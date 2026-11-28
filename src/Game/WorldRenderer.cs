@@ -17,6 +17,9 @@ public partial class WorldRenderer : Node3D
     private int _resourceVersion = -1;
     private MeshInstance3D _core;
     private MultiMesh _buildings;
+    private MultiMesh _cells;               // portes, fossés, douves, ponts, pièges, eau, gués, chantiers, collines
+    private float[] _cellBuffer = new float[0];
+    private int _cellVersion = -1;
     private float[] _buildingBuffer = new float[0];
 
     public void Build(Simulation sim)
@@ -151,10 +154,67 @@ public partial class WorldRenderer : Node3D
         RenderingServer.MultimeshSetBuffer(_buildings.GetRid(), _buildingBuffer);
     }
 
+    /// <summary>Cases spéciales : un bloc coloré par case, haut ou plat selon le type. (Remplacé plus tard par des modèles.)</summary>
+    private void RenderCells(Grid grid)
+    {
+        if (_cells == null)
+        {
+            var mesh = new BoxMesh { Size = Vector3.One };
+            mesh.Material = new StandardMaterial3D { VertexColorUseAsAlbedo = true };
+            _cells = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh };
+            AddChild(new MultiMeshInstance3D { Multimesh = _cells });
+        }
+        int count = 0;
+        for (int i = 0; i < grid.Cells.Length; i++) if (CellLook(grid, i, out _, out _)) count++;
+        if (_cells.InstanceCount != count) { _cells.InstanceCount = count; _cellBuffer = new float[count * 16]; }
+        int o = 0;
+        for (int i = 0; i < grid.Cells.Length; i++)
+        {
+            if (!CellLook(grid, i, out float h, out Color c)) continue;
+            float[] f = _cellBuffer;
+            f[o + 0] = 1f; f[o + 1] = 0f; f[o + 2] = 0f; f[o + 3] = grid.CellX(i) + 0.5f;
+            f[o + 4] = 0f; f[o + 5] = h; f[o + 6] = 0f; f[o + 7] = h / 2f;
+            f[o + 8] = 0f; f[o + 9] = 0f; f[o + 10] = 1f; f[o + 11] = grid.CellY(i) + 0.5f;
+            f[o + 12] = c.R; f[o + 13] = c.G; f[o + 14] = c.B; f[o + 15] = 1f;
+            o += 16;
+        }
+        if (count > 0) RenderingServer.MultimeshSetBuffer(_cells.GetRid(), _cellBuffer);
+    }
+
+    private static bool CellLook(Grid grid, int i, out float height, out Color color)
+    {
+        height = 0.05f; color = Colors.White;
+        switch (grid.Cells[i])
+        {
+            case CellType.Water: color = new Color(0.2f, 0.4f, 0.75f); return true;
+            case CellType.Ford: color = new Color(0.45f, 0.62f, 0.8f); return true;
+            case CellType.Moat: color = new Color(0.15f, 0.3f, 0.6f); return true;
+            case CellType.Ditch: color = new Color(0.33f, 0.24f, 0.14f); return true;
+            case CellType.Trap: height = 0.03f; color = new Color(0.3f, 0.24f, 0.16f); return true;
+            case CellType.Bridge: height = 0.2f; color = new Color(0.55f, 0.4f, 0.22f); return true;
+            case CellType.Drawbridge:
+                height = grid.Open[i] ? 0.2f : 2.4f; color = new Color(0.5f, 0.35f, 0.18f); return true;
+            case CellType.Gate:
+                height = grid.Open[i] ? 0.9f : 2.3f;
+                color = new Color(0.55f, 0.18f, 0.15f).Lerp(new Color(0.45f, 0.29f, 0.14f), grid.StructureHp[i] / (float)Mathf.Max(1, grid.StructureMax[i]));
+                return true;
+            case CellType.Stakes: height = 0.7f; color = new Color(0.52f, 0.37f, 0.2f); return true;
+            case CellType.Site: height = 0.3f; color = new Color(0.95f, 0.85f, 0.4f); return true;
+        }
+        if (grid.Height[i] > 0 && grid.Cells[i] != CellType.Wall && grid.Cells[i] != CellType.Building)
+        {
+            height = 0.35f * grid.Height[i];
+            color = new Color(0.47f, 0.55f, 0.3f).Darkened(0.08f * grid.Height[i]);
+            return true;
+        }
+        return false;
+    }
+
     /// <summary>Reconstruit l'affichage des murs et des ressources quand ils changent.</summary>
     public void Render(Simulation sim)
     {
         if (sim.Tick % 5 == 0 || _buildings == null) RenderBuildings(sim);
+        if (sim.Grid.Version != _cellVersion || (sim.Tick % 10) == 0) { _cellVersion = sim.Grid.Version; RenderCells(sim.Grid); }
         Grid grid = sim.Grid;
         if (grid.Version != _resourceVersion)
         {
@@ -177,15 +237,17 @@ public partial class WorldRenderer : Node3D
         for (int i = 0; i < grid.Cells.Length; i++)
         {
             if (grid.Cells[i] != CellType.Wall) continue;
-            float health = grid.StructureHp[i] / (float)Grid.WallMaxHp;
+            float health = grid.StructureHp[i] / (float)Mathf.Max(1, grid.StructureMax[i]);
             float[] b = _wallBuffer;
             b[o + 0] = 1f; b[o + 1] = 0f; b[o + 2] = 0f; b[o + 3] = grid.CellX(i) + 0.5f;
             b[o + 4] = 0f; b[o + 5] = 1f; b[o + 6] = 0f; b[o + 7] = 1.1f;
             b[o + 8] = 0f; b[o + 9] = 0f; b[o + 10] = 1f; b[o + 11] = grid.CellY(i) + 0.5f;
-            // Pierre claire quand le mur est intact, rouge sombre quand il va céder.
-            b[o + 12] = Mathf.Lerp(0.55f, 0.78f, health);
-            b[o + 13] = Mathf.Lerp(0.18f, 0.74f, health);
-            b[o + 14] = Mathf.Lerp(0.15f, 0.66f, health);
+            // Pierre claire (ou bois pour une palissade) quand le mur est intact, rouge sombre quand il va céder.
+            Color intact = grid.StructureMax[i] <= 600 ? new Color(0.6f, 0.43f, 0.25f) : (grid.StructureMax[i] >= 4000 ? new Color(0.85f, 0.83f, 0.78f) : new Color(0.78f, 0.74f, 0.66f));
+            Color shade = new Color(0.55f, 0.18f, 0.15f).Lerp(intact, health);
+            b[o + 12] = shade.R;
+            b[o + 13] = shade.G;
+            b[o + 14] = shade.B;
             b[o + 15] = 1f;
             o += 16;
         }

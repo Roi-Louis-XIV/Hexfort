@@ -40,6 +40,13 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
   Chaque bâtiment de production ne forme au départ que son unité de base (`unite_de_base`) ; les autres unités
   se débloquent par recherche. Unités formées en même temps : 1 / 2 / 3 selon le niveau (`emplacements_production`).
   Réparation par les paysans et ingénieurs (`constructeur`), à moitié prix au prorata des PV rendus.
+- `Simulation.Combat.cs` : mise à jour d'une unité, bonus contre étiquettes (matrice `GameData.BonusPercent`), charge,
+  auras, soins, brûlure, zone, portée minimale, régénération, pièges et pieux, postures, attaque en mouvement,
+  formations (places en ligne droite), unités postées dans les tours.
+- `Simulation.Fortif.cs` : fortifications posées en chantiers bâtis par les paysans (lots `SiteJob`), portes et ponts-levis,
+  amélioration des murs par palier, terrain (rivière, gués, collines, portes de l'enceinte).
+- `Simulation.Economy.cs` : dépôts, fermes (stock, ressemis en bois), repousse, production passive.
+- `Simulation.Horde.cs` : vagues selon `poids_vague`, rangs des vagues organisées, boss. `Simulation.Modifiers.cs` : effets des technologies.
 - Paysans : ils ne se battent pas ; un ennemi à moins de 12 cases les fait fuir vers le centre-ville,
   et ils reprennent leur travail 6 s après (réglages dans `partie.json`).
 - `src/Sim/Grid.cs` : grille 1 case = 1 m (vide, rocher, mur, centre-ville, baies, arbre, pierre, or),
@@ -59,7 +66,8 @@ L'utilisateur est francophone : code commenté en français, messages et interfa
 
 1. Faire compiler le jeu et les tests (le code a été écrit sans compilateur), mesurer 50 000 unités.
 2. Code écrit sans compilateur à vérifier : chargement des données, bâtiments, production, recherche, âges (test `TestKingdom`).
-   À faire ensuite : effets chiffrés des technologies (aujourd'hui seul leur texte existe),    fermes et points de dépôt, emplacement d'apparition et point de ralliement, interface en boutons.
+   À faire ensuite : effets des technologies encore en texte seul, échelles de la horde (aujourd'hui elles frappent les murs),
+   pavoisier, herse et barbacane, rondins et poix, commerce, multijoueur, interface en boutons.
 3. Emplacements sur les murs et tours, portes verrouillables, engins de siège.
 4. Multijoueur lockstep via Steam (hôte, relais, vérification de l'empreinte), test de performance au lancement
    et plafond d'unités fixé par le PC le plus lent.

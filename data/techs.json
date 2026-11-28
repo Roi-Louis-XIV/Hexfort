@@ -1,5 +1,5 @@
 {
-  "_note": "Arbre de technologie (onglet Technologies du doc). L'option non choisie d'un choix exclusif coûte x5 PR (x2 avec archives_royales ; bibliotheque_universelle en débloque une au prix normal). Durées : +50 % pour bâtiments et unités, -50 % pour les améliorations. Les effets sont décrits en texte : leur traduction en modificateurs reste à faire. Les 205 technologies de l'arbre sont suivies des recherches d'amélioration des bâtiments (type amelioration_batiment, au prix normal de leur âge : elles améliorent tous les bâtiments du type d'un coup).",
+  "_note": "Arbre de technologie (onglet Technologies du doc). L'option non choisie d'un choix exclusif coûte x5 PR (x2 avec archives_royales ; bibliotheque_universelle en débloque une au prix normal). Durées : +50 % pour bâtiments et unités, -50 % pour les améliorations. Les effets sont décrits en texte : leur traduction en modificateurs reste à faire. Les 205 technologies de l'arbre sont suivies des recherches d'amélioration des bâtiments (type amelioration_batiment, au prix normal de leur âge : elles améliorent tous les bâtiments du type d'un coup). modificateurs : effets chiffrés (stat, cible = tous / catégorie / id d'unité ou de bâtiment / ressource, pourcent). Stats : degats, armure, pv, portee, portee_murs, vitesse, formation, recolte, transport, population, cout_unites, cout, recherche, pv_murs, pv_batiments, construction, charge, et les drapeaux ferme_inepuisable, forets_repoussent, ressources_inepuisables.",
   "multiplicateur_choix_non_pris": 5,
   "multiplicateur_avec_archives_royales": 2,
   "technologies": [
@@ -12,7 +12,14 @@
       "exclusif_avec": null,
       "cout_pr": 20,
       "duree_s": 15,
-      "effet": "Unités de la caserne formées 10 % plus vite"
+      "effet": "Unités de la caserne formées 10 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "formation",
+          "cible": "caserne",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "buttes_de_tir",
@@ -23,7 +30,14 @@
       "exclusif_avec": null,
       "cout_pr": 20,
       "duree_s": 15,
-      "effet": "Tireurs de l'archerie formés 10 % plus vite"
+      "effet": "Tireurs de l'archerie formés 10 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "formation",
+          "cible": "archerie",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "armes_affutees",
@@ -34,7 +48,19 @@
       "exclusif_avec": null,
       "cout_pr": 20,
       "duree_s": 15,
-      "effet": "+10 % de dégâts au corps à corps"
+      "effet": "+10 % de dégâts au corps à corps",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "infanterie",
+          "pourcent": 10
+        },
+        {
+          "stat": "degats",
+          "cible": "cavalerie",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "milice",
@@ -78,7 +104,14 @@
       "exclusif_avec": null,
       "cout_pr": 40,
       "duree_s": 22,
-      "effet": "+10 % d'armure pour toutes les unités"
+      "effet": "+10 % d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "entrainement",
@@ -89,7 +122,14 @@
       "exclusif_avec": null,
       "cout_pr": 40,
       "duree_s": 22,
-      "effet": "Unités formées 15 % plus vite"
+      "effet": "Unités formées 15 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "formation",
+          "cible": "tous",
+          "pourcent": 15
+        }
+      ]
     },
     {
       "id": "discipline_de_fer",
@@ -100,7 +140,14 @@
       "exclusif_avec": "tir_de_barrage",
       "cout_pr": 40,
       "duree_s": 45,
-      "effet": "Soldats +25 % d'armure, ne fuient jamais"
+      "effet": "Soldats +25 % d'armure, ne fuient jamais",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "infanterie",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "tir_de_barrage",
@@ -133,7 +180,14 @@
       "exclusif_avec": null,
       "cout_pr": 80,
       "duree_s": 30,
-      "effet": "+20 % de portée pour les archers"
+      "effet": "+20 % de portée pour les archers",
+      "modificateurs": [
+        {
+          "stat": "portee",
+          "cible": "tireurs",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "infirmerie",
@@ -166,7 +220,14 @@
       "exclusif_avec": "formation_en_tortue",
       "cout_pr": 80,
       "duree_s": 60,
-      "effet": "Cavaliers +50 % de dégâts au premier impact"
+      "effet": "Cavaliers +50 % de dégâts au premier impact",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "hospitaliers",
@@ -188,7 +249,14 @@
       "exclusif_avec": null,
       "cout_pr": 150,
       "duree_s": 45,
-      "effet": "+15 % d'armure pour toutes les unités"
+      "effet": "+15 % d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 15
+        }
+      ]
     },
     {
       "id": "arbaletriers",
@@ -221,7 +289,14 @@
       "exclusif_avec": "veterans",
       "cout_pr": 150,
       "duree_s": 90,
-      "effet": "Unités 25 % moins chères"
+      "effet": "Unités 25 % moins chères",
+      "modificateurs": [
+        {
+          "stat": "cout_unites",
+          "cible": "-",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "academie_militaire",
@@ -254,7 +329,14 @@
       "exclusif_avec": null,
       "cout_pr": 300,
       "duree_s": 60,
-      "effet": "Les unités près d'un étendard frappent 10 % plus fort"
+      "effet": "Les unités près d'un étendard frappent 10 % plus fort",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "garde_royale",
@@ -276,7 +358,19 @@
       "exclusif_avec": "garde_royale",
       "cout_pr": 300,
       "duree_s": 120,
-      "effet": "Unités 20 % moins chères et formées 30 % plus vite"
+      "effet": "Unités 20 % moins chères et formées 30 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "cout_unites",
+          "cible": "-",
+          "pourcent": 20
+        },
+        {
+          "stat": "formation",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "armures_de_plaques",
@@ -287,7 +381,14 @@
       "exclusif_avec": null,
       "cout_pr": 600,
       "duree_s": 90,
-      "effet": "+20 % d'armure pour toutes les unités"
+      "effet": "+20 % d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "fleches_enflammees",
@@ -309,7 +410,14 @@
       "exclusif_avec": null,
       "cout_pr": 600,
       "duree_s": 90,
-      "effet": "+25 % de précision et de cadence"
+      "effet": "+25 % de précision et de cadence",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tireurs",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "paladins",
@@ -331,7 +439,14 @@
       "exclusif_avec": "paladins",
       "cout_pr": 600,
       "duree_s": 180,
-      "effet": "Dégâts doublés, mais sans armure"
+      "effet": "Dégâts doublés, mais sans armure",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "berserker",
+          "pourcent": 100
+        }
+      ]
     },
     {
       "id": "ordre_de_chevalerie",
@@ -364,7 +479,14 @@
       "exclusif_avec": null,
       "cout_pr": 1000,
       "duree_s": 120,
-      "effet": "+25 % de dégâts sur les côtés et l'arrière"
+      "effet": "+25 % de dégâts sur les côtés et l'arrière",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "archers_a_cheval",
@@ -408,7 +530,14 @@
       "exclusif_avec": null,
       "cout_pr": 1800,
       "duree_s": 450,
-      "effet": "+20 % de dégâts pour toutes les unités"
+      "effet": "+20 % de dégâts pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "logistique",
@@ -419,7 +548,14 @@
       "exclusif_avec": null,
       "cout_pr": 1800,
       "duree_s": 150,
-      "effet": "+50 % de population militaire maximale"
+      "effet": "+50 % de population militaire maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "legions_imperiales",
@@ -463,7 +599,19 @@
       "exclusif_avec": null,
       "cout_pr": 3000,
       "duree_s": 180,
-      "effet": "+20 % de dégâts et d'armure pour toutes les unités"
+      "effet": "+20 % de dégâts et d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 20
+        },
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "banniere_d_or",
@@ -474,7 +622,14 @@
       "exclusif_avec": null,
       "cout_pr": 3000,
       "duree_s": 180,
-      "effet": "+10 % de stats pour les unités alliées proches"
+      "effet": "+10 % de stats pour les unités alliées proches",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "tours_de_siege_mobiles",
@@ -507,7 +662,24 @@
       "exclusif_avec": null,
       "cout_pr": 6000,
       "duree_s": 240,
-      "effet": "+25 % à toutes les stats militaires"
+      "effet": "+25 % à toutes les stats militaires",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 25
+        },
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 25
+        },
+        {
+          "stat": "pv",
+          "cible": "tous",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "roi_guerrier",
@@ -540,7 +712,19 @@
       "exclusif_avec": "croisade",
       "cout_pr": 6000,
       "duree_s": 480,
-      "effet": "Unités +100 % de stats dans sa propre base"
+      "effet": "Unités +100 % de stats dans sa propre base",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 50
+        },
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "croisade",
@@ -562,7 +746,14 @@
       "exclusif_avec": null,
       "cout_pr": 20,
       "duree_s": 15,
-      "effet": "+20 % de récolte de bois"
+      "effet": "+20 % de récolte de bois",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "bois",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "charrue",
@@ -573,7 +764,14 @@
       "exclusif_avec": null,
       "cout_pr": 20,
       "duree_s": 15,
-      "effet": "+20 % de nourriture dans les fermes"
+      "effet": "+20 % de nourriture dans les fermes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "nourriture",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "grenier",
@@ -628,7 +826,14 @@
       "exclusif_avec": null,
       "cout_pr": 40,
       "duree_s": 67,
-      "effet": "+15 % de nourriture des fermes proches"
+      "effet": "+15 % de nourriture des fermes proches",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "nourriture",
+          "pourcent": 15
+        }
+      ]
     },
     {
       "id": "brouette",
@@ -639,7 +844,14 @@
       "exclusif_avec": null,
       "cout_pr": 40,
       "duree_s": 22,
-      "effet": "Les paysans transportent 50 % de plus"
+      "effet": "Les paysans transportent 50 % de plus",
+      "modificateurs": [
+        {
+          "stat": "transport",
+          "cible": "toutes",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "recolte_intensive",
@@ -650,7 +862,14 @@
       "exclusif_avec": "gestion_durable",
       "cout_pr": 40,
       "duree_s": 45,
-      "effet": "+30 % de récolte, mais les gisements s'épuisent 2 fois plus vite"
+      "effet": "+30 % de récolte, mais les gisements s'épuisent 2 fois plus vite",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "gestion_durable",
@@ -661,7 +880,19 @@
       "exclusif_avec": "recolte_intensive",
       "cout_pr": 40,
       "duree_s": 45,
-      "effet": "+10 % de récolte, et les forêts repoussent"
+      "effet": "+10 % de récolte, et les forêts repoussent",
+      "modificateurs": [
+        {
+          "stat": "forets_repoussent",
+          "cible": "tous",
+          "pourcent": 1
+        },
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "mine_profonde",
@@ -683,7 +914,14 @@
       "exclusif_avec": null,
       "cout_pr": 80,
       "duree_s": 30,
-      "effet": "Les fermes ne s'épuisent plus"
+      "effet": "Les fermes ne s'épuisent plus",
+      "modificateurs": [
+        {
+          "stat": "ferme_inepuisable",
+          "cible": "tous",
+          "pourcent": 1
+        }
+      ]
     },
     {
       "id": "entrepot",
@@ -705,7 +943,14 @@
       "exclusif_avec": "tailleurs_de_pierre",
       "cout_pr": 80,
       "duree_s": 60,
-      "effet": "+30 % de bois"
+      "effet": "+30 % de bois",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "bois",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "tailleurs_de_pierre",
@@ -716,7 +961,14 @@
       "exclusif_avec": "bucherons_experts",
       "cout_pr": 80,
       "duree_s": 60,
-      "effet": "+30 % de pierre"
+      "effet": "+30 % de pierre",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "pierre",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "irrigation",
@@ -727,7 +979,14 @@
       "exclusif_avec": null,
       "cout_pr": 150,
       "duree_s": 45,
-      "effet": "+25 % de nourriture des fermes"
+      "effet": "+25 % de nourriture des fermes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "nourriture",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "scie_hydraulique",
@@ -738,7 +997,14 @@
       "exclusif_avec": null,
       "cout_pr": 150,
       "duree_s": 135,
-      "effet": "+20 % de bois"
+      "effet": "+20 % de bois",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "bois",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "recensement",
@@ -749,7 +1015,14 @@
       "exclusif_avec": null,
       "cout_pr": 150,
       "duree_s": 45,
-      "effet": "+20 % de population maximale"
+      "effet": "+20 % de population maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "paysans_robustes",
@@ -760,7 +1033,14 @@
       "exclusif_avec": "paysans_habiles",
       "cout_pr": 150,
       "duree_s": 90,
-      "effet": "Paysans 2 fois plus résistants"
+      "effet": "Paysans 2 fois plus résistants",
+      "modificateurs": [
+        {
+          "stat": "pv",
+          "cible": "paysan",
+          "pourcent": 100
+        }
+      ]
     },
     {
       "id": "paysans_habiles",
@@ -771,7 +1051,14 @@
       "exclusif_avec": "paysans_robustes",
       "cout_pr": 150,
       "duree_s": 90,
-      "effet": "+15 % à toutes les récoltes"
+      "effet": "+15 % à toutes les récoltes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 15
+        }
+      ]
     },
     {
       "id": "guilde_d_artisans",
@@ -782,7 +1069,14 @@
       "exclusif_avec": null,
       "cout_pr": 300,
       "duree_s": 180,
-      "effet": "Paysans 25 % plus rapides pour construire"
+      "effet": "Paysans 25 % plus rapides pour construire",
+      "modificateurs": [
+        {
+          "stat": "construction",
+          "cible": "tous",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "fonderie",
@@ -826,7 +1120,14 @@
       "exclusif_avec": "industrie",
       "cout_pr": 300,
       "duree_s": 120,
-      "effet": "+50 % de population maximale"
+      "effet": "+50 % de population maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "carriere_profonde",
@@ -837,7 +1138,14 @@
       "exclusif_avec": null,
       "cout_pr": 600,
       "duree_s": 270,
-      "effet": "+30 % de pierre"
+      "effet": "+30 % de pierre",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "pierre",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "elevage",
@@ -859,7 +1167,14 @@
       "exclusif_avec": null,
       "cout_pr": 600,
       "duree_s": 90,
-      "effet": "+20 % à toutes les récoltes"
+      "effet": "+20 % à toutes les récoltes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "specialisation",
@@ -903,7 +1218,14 @@
       "exclusif_avec": null,
       "cout_pr": 1000,
       "duree_s": 360,
-      "effet": "+30 % de population maximale"
+      "effet": "+30 % de population maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "reserves_royales",
@@ -947,7 +1269,14 @@
       "exclusif_avec": null,
       "cout_pr": 1800,
       "duree_s": 450,
-      "effet": "+40 % d'or"
+      "effet": "+40 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 40
+        }
+      ]
     },
     {
       "id": "grands_domaines",
@@ -969,7 +1298,14 @@
       "exclusif_avec": null,
       "cout_pr": 1800,
       "duree_s": 150,
-      "effet": "-10 % sur tous les coûts"
+      "effet": "-10 % sur tous les coûts",
+      "modificateurs": [
+        {
+          "stat": "cout",
+          "cible": "tous",
+          "pourcent": -10
+        }
+      ]
     },
     {
       "id": "expansion",
@@ -991,7 +1327,14 @@
       "exclusif_avec": "expansion",
       "cout_pr": 1800,
       "duree_s": 300,
-      "effet": "+50 % de récolte autour du centre-ville"
+      "effet": "+50 % de récolte autour du centre-ville",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "halles",
@@ -1013,7 +1356,14 @@
       "exclusif_avec": null,
       "cout_pr": 3000,
       "duree_s": 180,
-      "effet": "+25 % à toutes les récoltes"
+      "effet": "+25 % à toutes les récoltes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 25
+        }
+      ]
     },
     {
       "id": "grande_bibliotheque",
@@ -1024,7 +1374,14 @@
       "exclusif_avec": null,
       "cout_pr": 3000,
       "duree_s": 540,
-      "effet": "Recherche 30 % plus rapide"
+      "effet": "Recherche 30 % plus rapide",
+      "modificateurs": [
+        {
+          "stat": "recherche",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "mines_d_argent",
@@ -1057,7 +1414,14 @@
       "exclusif_avec": null,
       "cout_pr": 6000,
       "duree_s": 240,
-      "effet": "Les ressources ne s'épuisent plus"
+      "effet": "Les ressources ne s'épuisent plus",
+      "modificateurs": [
+        {
+          "stat": "ressources_inepuisables",
+          "cible": "tous",
+          "pourcent": 1
+        }
+      ]
     },
     {
       "id": "merveille_de_prosperite",
@@ -1090,7 +1454,14 @@
       "exclusif_avec": "abondance_partagee",
       "cout_pr": 6000,
       "duree_s": 480,
-      "effet": "+50 % de récolte tant qu'on ne commerce pas"
+      "effet": "+50 % de récolte tant qu'on ne commerce pas",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "abondance_partagee",
@@ -1160,14 +1531,21 @@
     },
     {
       "id": "palissade",
-      "nom": "Palissade",
+      "nom": "Charpentiers",
       "branche": "ingenierie",
       "age": 1,
-      "type": "batiment",
+      "type": "amelioration",
       "exclusif_avec": null,
       "cout_pr": 20,
       "duree_s": 45,
-      "effet": "Murs et portes en bois, verrouillables"
+      "effet": "Palissades et portes en bois +30 % de solidité (la palissade est disponible dès le départ)",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "pieux",
@@ -1222,7 +1600,14 @@
       "exclusif_avec": null,
       "cout_pr": 40,
       "duree_s": 22,
-      "effet": "Murs et portes 3 fois plus solides"
+      "effet": "Murs et portes 3 fois plus solides",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 200
+        }
+      ]
     },
     {
       "id": "portes_renforcees",
@@ -1233,7 +1618,14 @@
       "exclusif_avec": null,
       "cout_pr": 40,
       "duree_s": 22,
-      "effet": "Portes +50 % de solidité, verrouillage instantané"
+      "effet": "Portes +50 % de solidité, verrouillage instantané",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "atelier_de_siege",
@@ -1310,7 +1702,14 @@
       "exclusif_avec": "murs_hauts",
       "cout_pr": 80,
       "duree_s": 60,
-      "effet": "Murs +50 % de solidité"
+      "effet": "Murs +50 % de solidité",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "murs_hauts",
@@ -1321,7 +1720,14 @@
       "exclusif_avec": "murs_epais",
       "cout_pr": 80,
       "duree_s": 60,
-      "effet": "+20 % de portée pour les unités sur les murs"
+      "effet": "+20 % de portée pour les unités sur les murs",
+      "modificateurs": [
+        {
+          "stat": "portee_murs",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "catapulte",
@@ -1475,7 +1881,14 @@
       "exclusif_avec": "fortifications_rapides",
       "cout_pr": 600,
       "duree_s": 180,
-      "effet": "Murs 2 fois plus solides, mais 50 % plus chers"
+      "effet": "Murs 2 fois plus solides, mais 50 % plus chers",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 100
+        }
+      ]
     },
     {
       "id": "fortifications_rapides",
@@ -1486,7 +1899,14 @@
       "exclusif_avec": "forteresse",
       "cout_pr": 600,
       "duree_s": 180,
-      "effet": "Construction des défenses 2 fois plus rapide"
+      "effet": "Construction des défenses 2 fois plus rapide",
+      "modificateurs": [
+        {
+          "stat": "construction",
+          "cible": "tous",
+          "pourcent": 100
+        }
+      ]
     },
     {
       "id": "poudre_noire",
@@ -1563,7 +1983,14 @@
       "exclusif_avec": null,
       "cout_pr": 1800,
       "duree_s": 450,
-      "effet": "Tours renforcées de fer, 2 fois plus solides"
+      "effet": "Tours renforcées de fer, 2 fois plus solides",
+      "modificateurs": [
+        {
+          "stat": "pv_batiments",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "arsenal",
@@ -1662,7 +2089,19 @@
       "exclusif_avec": null,
       "cout_pr": 6000,
       "duree_s": 240,
-      "effet": "+50 % de solidité pour toutes les structures"
+      "effet": "+50 % de solidité pour toutes les structures",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 50
+        },
+        {
+          "stat": "pv_batiments",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "grand_trebuchet_royal",
@@ -1706,7 +2145,14 @@
       "exclusif_avec": "levee_en_masse",
       "cout_pr": 6000,
       "duree_s": 480,
-      "effet": "Tours +100 % de dégâts quand la base est attaquée"
+      "effet": "Tours +100 % de dégâts quand la base est attaquée",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 100
+        }
+      ]
     },
     {
       "id": "marche",
@@ -1937,7 +2383,14 @@
       "exclusif_avec": null,
       "cout_pr": 300,
       "duree_s": 60,
-      "effet": "+20 % d'or"
+      "effet": "+20 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "assurance",
@@ -1981,7 +2434,14 @@
       "exclusif_avec": "libre_echange",
       "cout_pr": 300,
       "duree_s": 120,
-      "effet": "+30 % d'or tiré de sa propre base"
+      "effet": "+30 % d'or tiré de sa propre base",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 30
+        }
+      ]
     },
     {
       "id": "banque_royale",
@@ -2102,7 +2562,14 @@
       "exclusif_avec": null,
       "cout_pr": 1800,
       "duree_s": 150,
-      "effet": "+20 % d'or"
+      "effet": "+20 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 20
+        }
+      ]
     },
     {
       "id": "messagers_royaux",
@@ -2157,7 +2624,14 @@
       "exclusif_avec": null,
       "cout_pr": 3000,
       "duree_s": 180,
-      "effet": "+50 % d'or"
+      "effet": "+50 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 50
+        }
+      ]
     },
     {
       "id": "route_des_epices",
@@ -2212,7 +2686,14 @@
       "exclusif_avec": null,
       "cout_pr": 6000,
       "duree_s": 240,
-      "effet": "+10 % de récolte pour tous ses alliés"
+      "effet": "+10 % de récolte pour tous ses alliés",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 10
+        }
+      ]
     },
     {
       "id": "merveille_marchande",
@@ -2234,7 +2715,14 @@
       "exclusif_avec": null,
       "cout_pr": 6000,
       "duree_s": 240,
-      "effet": "-25 % sur tous les coûts"
+      "effet": "-25 % sur tous les coûts",
+      "modificateurs": [
+        {
+          "stat": "cout",
+          "cible": "tous",
+          "pourcent": -25
+        }
+      ]
     },
     {
       "id": "fortune",

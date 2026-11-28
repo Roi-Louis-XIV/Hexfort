@@ -12,7 +12,17 @@ public enum CellType : byte
     Tree = 5,    // bois
     Stone = 6,   // pierre
     Gold = 7,    // or
-    Building = 8, // bâtiment du joueur (voir Grid.BuildingAt)
+    Building = 8,   // bâtiment du joueur (voir Grid.BuildingAt)
+    Gate = 9,       // porte : ouverte, le joueur passe ; la horde doit la briser
+    Ditch = 10,     // fossé : ralentit
+    Moat = 11,      // douve : le joueur ne passe pas, la horde nage très lentement
+    Bridge = 12,    // pont (sur douve ou rivière)
+    Drawbridge = 13,// pont-levis : abaissé = pont, levé = douve
+    Stakes = 14,    // pieux : ralentissent et blessent la horde
+    Trap = 15,      // piège caché : se déclenche sous la horde
+    Water = 16,     // rivière : infranchissable
+    Ford = 17,      // gué : rivière peu profonde, lente
+    Site = 18,      // chantier de fortification (le type d'origine reste dans SiteUnder)
 }
 
 /// <summary>Les quatre ressources du jeu, dans l'ordre des tableaux de ressources.</summary>
@@ -38,6 +48,13 @@ public sealed class Grid
     public readonly int[] StructureHp;
     public readonly int[] Resource; // quantité restante dans une case de ressource
     public readonly int[] BuildingAt; // index du bâtiment qui occupe la case, ou -1
+    public readonly int[] StructureMax;  // PV maximum du mur ou de la porte
+    public readonly short[] Fort;        // type de fortification (GameData.Forts) de la case, ou -1
+    public readonly bool[] Open;         // porte ouverte / pont-levis abaissé
+    public readonly int[] SiteWork;      // travail restant sur un chantier (ticks × 100)
+    public readonly CellType[] SiteUnder;// type de case sous le chantier (eau pour un pont…)
+    public readonly byte[] Height;       // collines et talus : 0 à 3
+    public readonly CellType[] Original; // ressource d'origine (pour la repousse)
 
     /// <summary>Incrémenté à chaque changement de mur (pour le rendu et les champs de flux).</summary>
     public int Version;
@@ -50,6 +67,14 @@ public sealed class Grid
         StructureHp = new int[width * height];
         Resource = new int[width * height];
         BuildingAt = new int[width * height];
+        StructureMax = new int[width * height];
+        Fort = new short[width * height];
+        Open = new bool[width * height];
+        SiteWork = new int[width * height];
+        SiteUnder = new CellType[width * height];
+        Height = new byte[width * height];
+        Original = new CellType[width * height];
+        for (int i = 0; i < Fort.Length; i++) Fort[i] = -1;
         for (int i = 0; i < BuildingAt.Length; i++) BuildingAt[i] = -1;
     }
 
@@ -57,7 +82,7 @@ public sealed class Grid
     public bool IsResource(int index) => index >= 0 && IsResourceType(Cells[index]);
 
     /// <summary>Case infranchissable pour tout le monde (rocher ou ressource).</summary>
-    public static bool IsSolid(CellType t) => t == CellType.Rock || IsResourceType(t);
+    public static bool IsSolid(CellType t) => t == CellType.Rock || t == CellType.Water || IsResourceType(t);
 
     public static ResourceKind ResourceKindOf(CellType t)
     {
@@ -106,17 +131,26 @@ public sealed class Grid
         if (Cells[index] != CellType.Empty) return false;
         Cells[index] = CellType.Wall;
         StructureHp[index] = WallMaxHp;
+        StructureMax[index] = WallMaxHp;
         Version++;
         return true;
     }
 
     public void DestroyWall(int index)
     {
-        if (Cells[index] != CellType.Wall) return;
-        Cells[index] = CellType.Empty;
+        CellType t = Cells[index];
+        if (t != CellType.Wall && t != CellType.Gate && t != CellType.Stakes && t != CellType.Bridge && t != CellType.Drawbridge) return;
+        // Un pont détruit laisse l'eau ou la douve en dessous.
+        Cells[index] = (t == CellType.Bridge || t == CellType.Drawbridge) ? SiteUnder[index] : CellType.Empty;
         StructureHp[index] = 0;
+        StructureMax[index] = 0;
+        Fort[index] = -1;
         Version++;
     }
+
+    /// <summary>Structure que la horde frappe quand elle lui barre le chemin.</summary>
+    public static bool IsHordeObstacle(CellType t) =>
+        t == CellType.Wall || t == CellType.Core || t == CellType.Building || t == CellType.Gate;
 }
 
 /// <summary>
@@ -160,6 +194,17 @@ public sealed class FlowField
             case CellType.Building:
                 // Les bâtiments bloquent le joueur ; la horde peut les démolir pour passer.
                 return _forHorde ? 400 : -1;
+            case CellType.Gate:
+                if (_forHorde) return 200 + _grid.StructureHp[index] / 5;
+                return _grid.Open[index] ? 0 : -1;
+            case CellType.Ditch: return 15;
+            case CellType.Moat: return _forHorde ? 3000 : -1;
+            case CellType.Drawbridge: return _grid.Open[index] ? 0 : (_forHorde ? 3000 : -1);
+            case CellType.Stakes: return _forHorde ? 40 : 5;
+            case CellType.Ford: return 8;
+            case CellType.Site:
+                CellType under = _grid.SiteUnder[index];
+                return under == CellType.Water ? -1 : (under == CellType.Moat ? (_forHorde ? 3000 : -1) : 0);
             default: return 0;
         }
     }
@@ -168,7 +213,8 @@ public sealed class FlowField
     {
         CellType t = _grid.Cells[index];
         if (Grid.IsSolid(t) || t == CellType.Building) return true;
-        return _forHorde && (t == CellType.Wall || t == CellType.Core);
+        if (_forHorde) return t == CellType.Wall || t == CellType.Core || t == CellType.Gate;
+        return (t == CellType.Gate || t == CellType.Drawbridge) && !_grid.Open[index] || t == CellType.Moat;
     }
 
     private static readonly int[] Dx = { 1, -1, 0, 0, 1, 1, -1, -1 };

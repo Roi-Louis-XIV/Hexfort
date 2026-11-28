@@ -15,6 +15,8 @@ public sealed class MoveCommand : Command
     public int[] Generations;
     public int TargetXMm;
     public int TargetYMm;
+    public bool AttackMove;  // charge : combattre tout ce qu'on croise en chemin
+    public byte Formation;   // 0 libre, 1 ligne, 2 colonne, 3 carré
 }
 
 public sealed class BuildWallsCommand : Command
@@ -92,4 +94,57 @@ public sealed class StartResearchCommand : Command
 /// <summary>Lance le passage à l'âge suivant, au centre-ville.</summary>
 public sealed class AdvanceAgeCommand : Command
 {
+}
+
+/// <summary>Pose des chantiers de fortification (mur, porte, fossé, douve, pont, pièges…) sur une liste de cases.</summary>
+public sealed class BuildFortCommand : Command
+{
+    public int FortType;      // index dans GameData.Forts
+    public int[] Cells;
+    public int[] Builders;
+    public int[] BuilderGenerations;
+}
+
+/// <summary>Améliore des murs ou des portes au palier suivant (palissade → pierre → muraille impériale), en payant la différence.</summary>
+public sealed class UpgradeWallsCommand : Command
+{
+    public int[] Cells;
+}
+
+/// <summary>Ouvre ou ferme toutes les portes et abaisse ou lève tous les ponts-levis.</summary>
+public sealed class ToggleGatesCommand : Command
+{
+    public bool Open;
+}
+
+/// <summary>Envoie des paysans sur les chantiers de fortification autour d'une case.</summary>
+public sealed class ConstructSitesCommand : Command
+{
+    public int[] Units;
+    public int[] Generations;
+    public int Cell;
+}
+
+/// <summary>Posture : 0 agressive, 1 défensive, 2 tenir la position.</summary>
+public sealed class SetStanceCommand : Command
+{
+    public int[] Units;
+    public int[] Generations;
+    public int Stance;
+}
+
+/// <summary>Poste des unités dans une tour.</summary>
+public sealed class GarrisonCommand : Command
+{
+    public int[] Units;
+    public int[] Generations;
+    public int Building;
+}
+
+/// <summary>Point de ralliement des unités qui sortent d'un bâtiment.</summary>
+public sealed class SetRallyCommand : Command
+{
+    public int Building;
+    public int XMm;
+    public int YMm;
 }

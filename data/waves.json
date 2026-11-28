@@ -1,5 +1,5 @@
 {
-  "_note": "Valeurs du prototype (src/Sim/Simulation.cs). Jamais le même côté deux fois de suite.",
+  "_note": "Composition tirée au hasard selon poids_vague parmi les ennemis déjà apparus (premiere_vague). Dès vague_organisee_des, les ennemis arrivent par rangs (béliers et trolls devant, archers derrière, chefs à la fin). Un boss toutes les 10 vagues. PV et dégâts +2 % par vague.",
   "premiere_vague_s": 60,
   "intervalle_s": 45,
   "etalement_apparition_s": 6,
@@ -32,5 +32,12 @@
     "chef_de_guerre": 21,
     "demon": 30,
     "seigneur_demon": 30
-  }
+  },
+  "vague_organisee_des": 10,
+  "delai_par_rang_s": 5,
+  "boss": {
+    "ennemi": "seigneur_demon",
+    "toutes_les_n_vagues": 10
+  },
+  "croissance_stats_pourcent_par_vague": 2
 }

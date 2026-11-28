@@ -26,5 +26,23 @@
   "portee_minimale_tir_cases": 3,
   "file_production_max": 20,
   "paysans_fuite_portee_cases": 12,
-  "paysans_fuite_duree_s": 6
+  "paysans_fuite_duree_s": 6,
+  "riviere": true,
+  "gues": 4,
+  "collines": 12,
+  "bonus_portee_hauteur_cases": 2,
+  "vitesse_gue_pourcent": 60,
+  "postures": [
+    "agressive",
+    "defensive",
+    "tenir_position"
+  ],
+  "formations": [
+    "libre",
+    "ligne",
+    "colonne",
+    "carre"
+  ],
+  "espacement_formation_cases": 1.2,
+  "distance_charge_cases": 5
 }

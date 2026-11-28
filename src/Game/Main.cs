@@ -46,6 +46,11 @@ public partial class Main : Node3D
     private int _researchPage;
     private readonly List<int> _researchList = new List<int>();
 
+    // Fortifications, postures, formations.
+    private int _fortType;               // index dans GameData.Forts (mode B)
+    private byte _formation;             // 0 libre, 1 ligne, 2 colonne, 3 carré
+    private byte _stanceCycle;
+
     public override void _Ready()
     {
         StartNewGame();
@@ -70,6 +75,8 @@ public partial class Main : Node3D
         _data = GameData.Load(dataDir);
         Textes.Charger(dataDir);
         _placeType = Mathf.Max(0, _data.BuildingIndexOf("maison"));
+        _fortType = 0;
+        for (int f = 0; f < _data.Forts.Count; f++) if (_data.Forts[f].Id == "palissade") _fortType = f;
 
         _sim = new Simulation(Seed, _data);
 
@@ -167,7 +174,7 @@ public partial class Main : Node3D
                 CancelBuildDrag();
                 return;
             }
-            IssueMoveOrder(e.Position);
+            IssueMoveOrder(e.Position, e.CtrlPressed);
         }
     }
 
@@ -226,6 +233,25 @@ public partial class Main : Node3D
                 break;
             case Key.F1:
                 CyclePlaceType(-1);
+                break;
+            case Key.F5:
+                _fortType = (_fortType + _data.Forts.Count - 1) % Mathf.Max(1, _data.Forts.Count);
+                break;
+            case Key.F6:
+                _fortType = (_fortType + 1) % Mathf.Max(1, _data.Forts.Count);
+                break;
+            case Key.L:
+                _sim.Enqueue(new ToggleGatesCommand { Open = !_sim.GatesOpen });
+                break;
+            case Key.T:
+            {
+                _stanceCycle = (byte)((_stanceCycle + 1) % 3);
+                SelectedUnits(false, out int[] su, out int[] sg);
+                _sim.Enqueue(new SetStanceCommand { Units = su, Generations = sg, Stance = _stanceCycle });
+                break;
+            }
+            case Key.F:
+                _formation = (byte)((_formation + 1) % 4);
                 break;
             case Key.F2:
                 CyclePlaceType(1);
@@ -408,11 +434,42 @@ public partial class Main : Node3D
     /// Clic droit : sur une ressource, les paysans sélectionnés vont la récolter (les soldats s'y rendent) ;
     /// ailleurs, toute la sélection se déplace.
     /// </summary>
-    private void IssueMoveOrder(Vector2 screenPos)
+    private void IssueMoveOrder(Vector2 screenPos, bool charge)
     {
-        if (_selected.Count == 0) return;
         if (!_camera.ScreenToGround(screenPos, out Vector3 hit)) return;
         int cell = CellUnderMouse(screenPos);
+        // Bâtiment sélectionné, aucune unité : clic droit = point de ralliement.
+        if (_selected.Count == 0)
+        {
+            if (_selectedBuilding >= 0)
+                _sim.Enqueue(new SetRallyCommand { Building = _selectedBuilding, XMm = (int)(hit.X * 1000f), YMm = (int)(hit.Z * 1000f) });
+            return;
+        }
+        if (cell >= 0 && _sim.Grid.Cells[cell] == CellType.Site)
+        {
+            SelectedPeasants(out int[] su, out int[] sg);
+            if (su.Length > 0) { _sim.Enqueue(new ConstructSitesCommand { Units = su, Generations = sg, Cell = cell }); return; }
+        }
+        bool peasantsBusy = false; // paysans déjà envoyés cultiver, construire ou réparer : ils ne reçoivent pas d'ordre de marche
+        int targetBuilding = cell >= 0 ? _sim.Grid.BuildingAt[cell] : -1;
+        if (targetBuilding >= 0 && targetBuilding < _sim.Buildings.Count && _sim.Buildings[targetBuilding].Built)
+        {
+            BuildingType tbt = _data.Buildings[_sim.Buildings[targetBuilding].Type];
+            SelectedPeasants(out int[] pu, out int[] pg);
+            // Paysans sur une ferme : ils la cultivent.
+            if (tbt.FarmStock > 0 && pu.Length > 0 && _sim.Buildings[targetBuilding].Hp >= _sim.Buildings[targetBuilding].MaxHp)
+            {
+                _sim.Enqueue(new HarvestCommand { Units = pu, Generations = pg, Cell = cell });
+                peasantsBusy = true;
+            }
+            // Soldats sur une tour : ils s'y postent.
+            if (tbt.PostSlots > 0)
+            {
+                SelectedUnits(false, out int[] gu, out int[] gg);
+                _sim.Enqueue(new GarrisonCommand { Units = gu, Generations = gg, Building = targetBuilding });
+                return;
+            }
+        }
 
         var movers = new List<int>();
         var moversGen = new List<int>();
@@ -427,12 +484,16 @@ public partial class Main : Node3D
             Building target = _sim.Buildings[site];
             SelectedPeasants(out int[] builders, out int[] builderGens);
             if (builders.Length > 0 && (!target.Built || target.Hp < target.MaxHp))
+            {
                 _sim.Enqueue(new ConstructCommand { Units = builders, Generations = builderGens, Building = site });
+                peasantsBusy = true;
+            }
         }
         for (int k = 0; k < _selected.Count; k++)
         {
             int i = _selected[k];
             if (!_sim.IsValidPlayerUnit(i, _selectedGen[k])) continue;
+            if (peasantsBusy && UnitDefs.All[_sim.Kind[i]].Builder) continue;
             if (onResource && _sim.Kind[i] == (byte)UnitKind.Peasant)
             {
                 harvesters.Add(i);
@@ -457,6 +518,8 @@ public partial class Main : Node3D
                 Generations = moversGen.ToArray(),
                 TargetXMm = (int)(hit.X * 1000f),
                 TargetYMm = (int)(hit.Z * 1000f),
+                AttackMove = charge,   // Ctrl + clic droit : charge
+                Formation = _formation,
             });
         }
     }
@@ -494,10 +557,34 @@ public partial class Main : Node3D
         _world.SetGhost(_sim.Grid, _buildCells);
     }
 
+    /// <summary>Mode B : glisser pose une ligne de chantiers du type choisi (F5/F6) ; avec Ctrl, améliore les murs tracés.</summary>
     private void CommitWalls()
     {
-        if (_buildCells.Count > 0) _sim.Enqueue(new BuildWallsCommand { Cells = _buildCells.ToArray() });
+        if (_buildCells.Count > 0)
+        {
+            if (Input.IsKeyPressed(Key.Ctrl)) _sim.Enqueue(new UpgradeWallsCommand { Cells = _buildCells.ToArray() });
+            else
+            {
+                SelectedPeasants(out int[] units, out int[] gens);
+                _sim.Enqueue(new BuildFortCommand { FortType = _fortType, Cells = _buildCells.ToArray(), Builders = units, BuilderGenerations = gens });
+            }
+        }
         CancelBuildDrag();
+    }
+
+    private void SelectedUnits(bool buildersOnly, out int[] units, out int[] gens)
+    {
+        var u = new List<int>();
+        var g = new List<int>();
+        for (int k = 0; k < _selected.Count; k++)
+        {
+            int i = _selected[k];
+            if (!_sim.IsValidPlayerUnit(i, _selectedGen[k])) continue;
+            if (buildersOnly && !UnitDefs.All[_sim.Kind[i]].Builder) continue;
+            u.Add(i); g.Add(_selectedGen[k]);
+        }
+        units = u.ToArray();
+        gens = g.ToArray();
     }
 
     private void CancelBuildDrag()
@@ -563,7 +650,9 @@ public partial class Main : Node3D
             : "";
         string mode = _placeMode
             ? Textes.T("mode_batiment", _data.Buildings[_placeType].Name, Textes.Cout(_sim.BuildingCost(_placeType)))
-            : _buildMode ? Textes.T("mode_murs") : Textes.T("mode_commandement");
+            : _buildMode ? Textes.T("mode_murs", _data.Forts.Count > 0 ? _data.Forts[_fortType].Name : "", _data.Forts.Count > 0 ? Textes.Cout(_data.Forts[_fortType].Cost) : "",
+                                    _sim.IsFortUnlocked(_fortType) ? "" : Textes.T("verrouille"))
+            : Textes.T("mode_commandement");
 
         _hud.Info.Text =
             Textes.T("hud_ressources", res[0], res[1], res[2], res[3], _sim.PopulationUsed, _sim.PopulationCap) + "\n" +
@@ -575,7 +664,8 @@ public partial class Main : Node3D
             Textes.T("hud_recherche", _sim.Kills, _sim.ResearchPoints) + (research.Length > 0 ? "\n" + research : "") + "\n" +
             Textes.T("hud_perf", _tickMs.ToString("0.0"), Engine.GetFramesPerSecond()) + "\n" +
             Textes.T("hud_tick", _sim.Tick, _sim.StateHash.ToString("X16")) + "\n" +
-            Textes.T("hud_mode", mode, _selected.Count);
+            Textes.T("hud_mode", mode, _selected.Count) + "\n" +
+            Textes.T("hud_controle", Textes.T("formation_" + _formation), Textes.T("posture_" + _stanceCycle), Textes.T(_sim.GatesOpen ? "portes_ouvertes" : "portes_fermees"));
 
         _hud.Help.Text = Textes.T("aide", Simulation.WallWoodCost);
         _hud.Panel.Text = _researchOpen ? ResearchPanelText() : BuildingPanelText();

@@ -42,7 +42,7 @@ public sealed partial class Simulation
     private static readonly int[] ResourceAmountByType = { 0, 0, 0, 0, 150, 100, 400, 400 };
 
     /// <summary>États de travail d'un paysan.</summary>
-    private const byte WorkIdle = 0, WorkToResource = 1, WorkGathering = 2, WorkToCore = 3, WorkConstruct = 4;
+    private const byte WorkIdle = 0, WorkToResource = 1, WorkGathering = 2, WorkToCore = 3, WorkConstruct = 4, WorkFortSite = 5, WorkFarm = 6;
 
     private static readonly string[] SideNames = { "nord", "sud", "ouest", "est" };
 
@@ -122,6 +122,7 @@ public sealed partial class Simulation
         public int Id;
         public FlowField Field;
         public int ArrivalCost;
+        public bool AttackMove; // attaque en mouvement (charge) : on combat tout ce qu'on croise
     }
     private readonly List<OrderInfo> _orders = new List<OrderInfo>();
     private readonly Dictionary<int, OrderInfo> _ordersById = new Dictionary<int, OrderInfo>();
@@ -150,6 +151,7 @@ public sealed partial class Simulation
     public Simulation(ulong seed, GameData data = null)
     {
         if (data != null) UnitDefs.Use(data);
+        Data = data;
         _rng = new DetRng(seed);
         Grid = new Grid(MapSize, MapSize);
         _bucketsW = MapMm / BucketMm;
@@ -209,6 +211,7 @@ public sealed partial class Simulation
         UpdateHordeField(force: false);
         UpdateCoreField(force: false);
         BuildBuckets();
+        BuildAuraList();
 
         for (int i = 0; i < HighWater; i++)
         {
@@ -279,6 +282,7 @@ public sealed partial class Simulation
             Grid.TryPlaceWall(Grid.Index(c - WallRingHalfCells, c + i));
             Grid.TryPlaceWall(Grid.Index(c + WallRingHalfCells - 1, c + i));
         }
+        GenerateTerrain();
     }
 
     private void PlaceCluster(int cx, int cy, int radius, CellType type)
@@ -339,6 +343,13 @@ public sealed partial class Simulation
                 case StartResearchCommand research: ApplyStartResearch(research); break;
                 case AdvanceAgeCommand _: ApplyAdvanceAge(); break;
                 case ConstructCommand construct: ApplyConstruct(construct); break;
+                case BuildFortCommand fort: ApplyBuildFort(fort); break;
+                case UpgradeWallsCommand upgrade: ApplyUpgradeWalls(upgrade); break;
+                case ToggleGatesCommand gates: ApplyToggleGates(gates); break;
+                case ConstructSitesCommand sites: ApplyConstructSites(sites); break;
+                case SetStanceCommand stance: ApplyStance(stance); break;
+                case GarrisonCommand garrison: ApplyGarrison(garrison); break;
+                case SetRallyCommand rally: ApplyRally(rally); break;
             }
         }
     }
@@ -361,6 +372,7 @@ public sealed partial class Simulation
             Id = _nextOrderId++,
             Field = _fieldPool.Count > 0 ? _fieldPool.Pop() : new FlowField(Grid, false),
             ArrivalCost = 10 + (int)SimMath.ISqrt(valid) * 6,
+            AttackMove = move.AttackMove,
         };
         order.Field.Build(new List<int> { target });
         _orders.Add(order);
@@ -382,8 +394,12 @@ public sealed partial class Simulation
             {
                 Order[i] = order.Id;
                 WorkState[i] = WorkIdle; // un ordre de déplacement interrompt la récolte
+                _farm[i] = -1;
+                _hasSlot[i] = false;
+                Unpost(i);
             }
         }
+        if (move.Formation > 0 && valid > 1) AssignFormation(move, valid);
     }
 
     /// <summary>Achète autant d'unités que possible (jusqu'à count) avec le stock actuel.</summary>
@@ -402,6 +418,7 @@ public sealed partial class Simulation
 
     private void ApplyHarvest(HarvestCommand harvest)
     {
+        if (harvest.Cell >= 0 && Grid.Cells[harvest.Cell] == CellType.Building) { ApplyFarm(harvest); return; }
         if (!Grid.IsResource(harvest.Cell)) return;
         byte kind = (byte)Grid.ResourceKindOf(Grid.Cells[harvest.Cell]);
         for (int k = 0; k < harvest.Units.Length; k++)
@@ -448,7 +465,14 @@ public sealed partial class Simulation
 
         UnitDef def = UnitDefs.Get(kind);
         X[i] = x; Y[i] = y; PrevX[i] = x; PrevY[i] = y;
-        Hp[i] = def.MaxHp;
+        ResetCombatState(i);
+        ResetEconomyState(i);
+        // PV : bonus de recherche pour le joueur, bonus de vague pour la horde.
+        int maxHp = def.MaxHp;
+        if (def.Team == Teams.Player) { if (ModHp.Length > (int)kind) maxHp = maxHp * (100 + ModHp[(int)kind]) / 100; _bonusPct[i] = 0; }
+        else { _bonusPct[i] = Data != null ? System.Math.Max(0, Wave - 1) * Data.WaveGrowthPercent : 0; maxHp = maxHp * (100 + _bonusPct[i]) / 100; }
+        _maxHp[i] = maxHp;
+        Hp[i] = maxHp;
         Cooldown[i] = 0;
         Order[i] = 0;
         Carry[i] = 0;
@@ -481,51 +505,6 @@ public sealed partial class Simulation
         }
     }
 
-    private void StartWave()
-    {
-        Wave++;
-        long total = 30;
-        for (int w = 1; w < Wave; w++) total = total * 107 / 100;
-        total = total * WaveScalePercent / 100;
-        if (total < 1) total = 1;
-
-        int sideCount = Wave >= 3 ? 1 + _rng.Range(0, 3) : 1;
-        int first = _rng.Range(0, 4);
-        if (first == _lastFirstSide) first = (first + 1) % 4;
-        _lastFirstSide = first;
-
-        var sides = new int[sideCount];
-        var anchors = new int[sideCount];
-        string names = "";
-        for (int s = 0; s < sideCount; s++)
-        {
-            sides[s] = (first + s) % 4;
-            anchors[s] = _rng.Range(40 * Grid.CellMm, MapMm - 40 * Grid.CellMm);
-            names += (s > 0 ? ", " : "") + SideNames[sides[s]];
-        }
-
-        int trollPermille = Wave >= 8 ? 15 : 0;
-        int orcPermille = Wave >= 4 ? 250 : 0;
-
-        for (long k = 0; k < total; k++)
-        {
-            int r = _rng.Range(0, 1000);
-            UnitKind kind = r < trollPermille ? UnitKind.Troll : (r < trollPermille + orcPermille ? UnitKind.Orc : UnitKind.Goblin);
-            int s = (int)(k % sideCount);
-            EdgePosition(sides[s], anchors[s], 40 * Grid.CellMm, out int x, out int y);
-            _pending.Add(new PendingSpawn
-            {
-                Tick = Tick + (int)(k * WaveSpawnSpreadTicks / total),
-                Kind = kind,
-                X = x,
-                Y = y,
-            });
-        }
-
-        LastWaveSize = (int)total;
-        LastWaveSides = names;
-        NextWaveTick = Tick + WaveIntervalTicks;
-    }
 
     private void QueueBenchmark(int count)
     {
@@ -645,142 +624,6 @@ public sealed partial class Simulation
         return best;
     }
 
-    private void UpdateUnit(int i)
-    {
-        UnitDef def = UnitDefs.All[Kind[i]];
-        if (Cooldown[i] > 0) Cooldown[i]--;
-        int team = def.Team;
-        int cell = Grid.CellIndexAtMm(X[i], Y[i]);
-
-        // 0. Les paysans ne se battent pas : à l'approche d'un ennemi ils fuient vers le centre-ville,
-        //    puis reprennent leur travail (récolte ou chantier) quand le danger est passé.
-        if (Kind[i] == (byte)UnitKind.Peasant)
-        {
-            if (((i + Tick) & 3) == 0 && FindTarget(i, team, Data != null ? Data.FleeRangeMm : 12000) >= 0)
-                _fleeTicks[i] = Data != null ? Data.FleeTicks : 120;
-            if (_fleeTicks[i] > 0)
-            {
-                _fleeTicks[i]--;
-                if (_coreField.Dist[cell] > 14)
-                {
-                    int toCore = _coreField.Next[cell];
-                    if (toCore >= 0) MoveToward(i, def, Grid.CenterMmX(toCore), Grid.CenterMmY(toCore));
-                    else MoveToward(i, def, CoreCenterXMm, CoreCenterYMm);
-                }
-                Separate(i, def);
-                return;
-            }
-        }
-        if (WorkState[i] == WorkConstruct)
-        {
-            UpdateBuilder(i, def, cell);
-            Separate(i, def);
-            return;
-        }
-        if (WorkState[i] != WorkIdle)
-        {
-            UpdatePeasantWork(i, def, cell);
-            Separate(i, def);
-            return;
-        }
-
-        // 1. Combat : attaquer l'ennemi le plus proche à portée.
-        int range = def.RangeMm;
-        if (def.Ranged && Grid.Cells[cell] == CellType.Wall) range += HeightRangeBonusMm;
-        // La cible précédente est revalidée à chaque tick (peu coûteux) ; une nouvelle recherche
-        // n'a lieu qu'un tick sur quatre par unité, en décalé, pour tenir des dizaines de milliers d'unités.
-        int target = -1;
-        int cached = _target[i];
-        if (cached >= 0 && IsAliveTarget(cached, _targetGen[i]) && InReach(i, cached, range, def)) target = cached;
-        else if (((i + Tick) & 3) == 0)
-        {
-            target = FindTarget(i, team, range);
-            _target[i] = target;
-            _targetGen[i] = target >= 0 ? Generation[target] : 0;
-        }
-        if (target >= 0)
-        {
-            if (Cooldown[i] == 0)
-            {
-                Hp[target] -= DamageAgainst(def, Kind[target]);
-                Cooldown[i] = def.CooldownTicks;
-                if (def.Ranged && Shots.Count < 3000)
-                    Shots.Add(new Shot { FromX = X[i], FromY = Y[i], ToX = X[target], ToY = Y[target] });
-            }
-            // On reste sur place pour se battre, sauf une unité du joueur qui a reçu un ordre de déplacement.
-            if (team == Teams.Horde || Order[i] == 0)
-            {
-                Separate(i, def);
-                return;
-            }
-        }
-
-        // 2. Déplacement.
-        bool hasDest = false;
-        int destX = 0, destY = 0;
-        if (team == Teams.Horde)
-        {
-            int next = _hordeField.Next[cell];
-            if (next < 0)
-            {
-                destX = CoreCenterXMm; destY = CoreCenterYMm; hasDest = true;
-            }
-            else
-            {
-                CellType nt = Grid.Cells[next];
-                if (nt == CellType.Wall || nt == CellType.Core || nt == CellType.Building)
-                {
-                    long dx = Grid.CenterMmX(next) - X[i];
-                    long dy = Grid.CenterMmY(next) - Y[i];
-                    long reach = 500 + def.RadiusMm + def.RangeMm;
-                    if (dx * dx + dy * dy <= reach * reach)
-                    {
-                        if (Cooldown[i] == 0)
-                        {
-                            AttackStructure(next, def);
-                            Cooldown[i] = def.CooldownTicks;
-                        }
-                        Separate(i, def);
-                        return;
-                    }
-                }
-                destX = Grid.CenterMmX(next); destY = Grid.CenterMmY(next); hasDest = true;
-            }
-        }
-        else
-        {
-            if (Order[i] != 0 && _ordersById.TryGetValue(Order[i], out OrderInfo order))
-            {
-                int dist = order.Field.Dist[cell];
-                int next = order.Field.Next[cell];
-                if (dist <= order.ArrivalCost || next < 0) Order[i] = 0;
-                else { destX = Grid.CenterMmX(next); destY = Grid.CenterMmY(next); hasDest = true; }
-            }
-            else
-            {
-                Order[i] = 0;
-                if (!def.Ranged && Kind[i] != (byte)UnitKind.Peasant)
-                {
-                    // Attitude agressive : l'infanterie au repos va au-devant des ennemis proches.
-                    int foe = _chase[i];
-                    if (foe < 0 || !IsAliveTarget(foe, _chaseGen[i]))
-                    {
-                        foe = -1;
-                        if (((i + Tick) & 7) == 0)
-                        {
-                            foe = FindTarget(i, team, AggroRangeMm);
-                            _chase[i] = foe;
-                            _chaseGen[i] = foe >= 0 ? Generation[foe] : 0;
-                        }
-                    }
-                    if (foe >= 0) { destX = X[foe]; destY = Y[foe]; hasDest = true; }
-                }
-            }
-        }
-
-        if (hasDest) MoveToward(i, def, destX, destY);
-        Separate(i, def);
-    }
 
     // ------------------------------------------------------------------ Économie
 
@@ -794,7 +637,7 @@ public sealed partial class Simulation
             case WorkToResource:
                 if (!resourceLeft && !RetargetHarvest(i)) { WorkState[i] = Carry[i] > 0 ? WorkToCore : WorkIdle; return; }
                 hc = _harvestCell[i];
-                if (IsNearCell(i, hc, 1600)) { WorkState[i] = WorkGathering; Cooldown[i] = GatherTicks; return; }
+                if (IsNearCell(i, hc, 1600)) { WorkState[i] = WorkGathering; Cooldown[i] = GatherTicksFor((byte)Grid.ResourceKindOf(Grid.Cells[hc])); return; }
                 int next = GetResourceField(hc).Next[cell];
                 if (next >= 0) MoveToward(i, def, Grid.CenterMmX(next), Grid.CenterMmY(next));
                 else MoveToward(i, def, Grid.CenterMmX(hc), Grid.CenterMmY(hc));
@@ -812,28 +655,18 @@ public sealed partial class Simulation
                 if (Carry[i] > 0 && CarryKind[i] != kind) Carry[i] = 0;
                 CarryKind[i] = kind;
                 Carry[i]++;
-                Cooldown[i] = GatherTicks;
-                Grid.Resource[hc]--;
+                Cooldown[i] = GatherTicksFor(kind);
+                if (!ResourcesInexhaustible) Grid.Resource[hc]--;
                 if (Grid.Resource[hc] <= 0)
                 {
                     Grid.DepleteResource(hc);
                     ForgetResourceField(hc);
                 }
-                if (Carry[i] >= CarryCapacity) WorkState[i] = WorkToCore;
+                if (Carry[i] >= CarryCap()) WorkState[i] = WorkToCore;
                 return;
 
             case WorkToCore:
-                if (_coreField.Dist[cell] <= 14)
-                {
-                    Resources[CarryKind[i]] += Carry[i];
-                    Carry[i] = 0;
-                    if (resourceLeft || RetargetHarvest(i)) WorkState[i] = WorkToResource;
-                    else WorkState[i] = WorkIdle;
-                    return;
-                }
-                int toCore = _coreField.Next[cell];
-                if (toCore >= 0) MoveToward(i, def, Grid.CenterMmX(toCore), Grid.CenterMmY(toCore));
-                else MoveToward(i, def, CoreCenterXMm, CoreCenterYMm);
+                ReturnToDepot(i, def, cell, resourceLeft);
                 return;
         }
     }
@@ -937,72 +770,10 @@ public sealed partial class Simulation
         return dx * dx + dy * dy <= reach * reach;
     }
 
-    private void AttackStructure(int cell, UnitDef def)
-    {
-        int damage = def.Damage * def.StructureDamageMult;
-        if (Grid.Cells[cell] == CellType.Core)
-        {
-            CoreHp -= damage;
-            if (CoreHp <= 0) { CoreHp = 0; GameOver = true; }
-        }
-        else if (Grid.Cells[cell] == CellType.Wall)
-        {
-            Grid.StructureHp[cell] -= damage;
-            if (Grid.StructureHp[cell] <= 0) Grid.DestroyWall(cell);
-        }
-        else if (Grid.Cells[cell] == CellType.Building)
-        {
-            DamageBuilding(Grid.BuildingAt[cell], damage);
-        }
-    }
 
-    /// <summary>Dégâts après armure : chaque point d'armure (mêlée ou distance selon l'attaquant) retire un pourcentage, plafonné.</summary>
-    private int DamageAgainst(UnitDef attacker, int targetKind)
-    {
-        UnitDef target = UnitDefs.All[targetKind];
-        int armor = attacker.Ranged ? target.ArmorRanged : target.ArmorMelee;
-        int perPoint = Data != null ? Data.ArmorPercentPerPoint : 8;
-        int max = Data != null ? Data.ArmorMaxPercent : 80;
-        int reduction = SimMath.Clamp(armor * perPoint, 0, max);
-        int damage = attacker.Damage * (100 - reduction) / 100;
-        return attacker.Damage > 0 ? System.Math.Max(1, damage) : 0;
-    }
 
-    private void MoveToward(int i, UnitDef def, int destX, int destY)
-    {
-        long vx = destX - X[i];
-        long vy = destY - Y[i];
-        long d = SimMath.ISqrt(vx * vx + vy * vy);
-        if (d == 0) return;
-        int step = def.SpeedMmPerTick;
-        int nx, ny;
-        if (d <= step) { nx = destX; ny = destY; }
-        else
-        {
-            nx = X[i] + (int)(vx * step / d);
-            ny = Y[i] + (int)(vy * step / d);
-        }
-        TryMoveTo(i, def, nx, ny);
-    }
 
-    private bool IsBlocked(int team, CellType type)
-    {
-        if (Grid.IsSolid(type) || type == CellType.Building) return true;
-        if (team == Teams.Horde && (type == CellType.Wall || type == CellType.Core)) return true;
-        return false;
-    }
 
-    private void TryMoveTo(int i, UnitDef def, int nx, int ny)
-    {
-        nx = SimMath.Clamp(nx, 0, MapMm - 1);
-        ny = SimMath.Clamp(ny, 0, MapMm - 1);
-        // Une unité coincée dans un obstacle (bâtiment posé sur elle…) peut toujours en sortir.
-        bool stuck = IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(X[i], Y[i])]);
-        if (stuck || !IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(nx, ny)])) { X[i] = nx; Y[i] = ny; return; }
-        // Glisser le long de l'obstacle, un axe à la fois.
-        if (!IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(nx, Y[i])])) { X[i] = nx; return; }
-        if (!IsBlocked(def.Team, Grid.Cells[Grid.CellIndexAtMm(X[i], ny)])) { Y[i] = ny; }
-    }
 
     private void Separate(int i, UnitDef def)
     {

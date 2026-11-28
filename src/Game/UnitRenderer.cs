@@ -128,7 +128,9 @@ public partial class UnitRenderer : Node3D
             float x = (sim.PrevX[i] + dx * alpha) / 1000f;
             float z = (sim.PrevY[i] + dz * alpha) / 1000f;
             Layer layer = _layers[sim.Kind[i]];
-            Write(layer, x, layer.Height, z, _yaw[i]);
+            // Unités postées : en haut de la tour. Collines : légèrement surélevées.
+            float y = layer.Height + (sim.Posted[i] ? 3f : 0.35f * sim.Grid.Height[sim.Grid.CellIndexAtMm(sim.X[i], sim.Y[i])]);
+            Write(layer, x, y, z, _yaw[i]);
         }
 
         for (int k = 0; k < selected.Count; k++)

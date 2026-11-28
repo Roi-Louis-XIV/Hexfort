@@ -31,6 +31,7 @@ public static class Program
         TestWavesArrive();
         TestEconomy();
         TestKingdom();
+        TestFortificationsAndTechs();
         Benchmark(50000, 200);
 
         Console.WriteLine(_failures == 0 ? "\nTOUS LES TESTS PASSENT" : $"\n{_failures} TEST(S) EN ÉCHEC");
@@ -238,6 +239,48 @@ public static class Program
         sim.Enqueue(new PlaceBuildingCommand { BuildingType = caserne, CellX = cx, CellY = cy - 6 });
         sim.Step();
         Check(sim.Buildings.Count == 3 && sim.Buildings[2].Level == 2, "une nouvelle caserne naît au niveau 2");
+    }
+
+    private static void TestFortificationsAndTechs()
+    {
+        Console.WriteLine("\nFortifications, portes, effets des technologies, bonus de combat");
+        var sim = new Simulation(11, _data);
+        sim.Enqueue(new AddResourcesCommand { Amount = 5000, ResearchPoints = 5000 });
+
+        var peasants = new System.Collections.Generic.List<int>();
+        var gens = new System.Collections.Generic.List<int>();
+        for (int i = 0; i < sim.HighWater; i++)
+            if (sim.Alive[i] && sim.Kind[i] == (byte)UnitKind.Peasant && peasants.Count < 6) { peasants.Add(i); gens.Add(sim.Generation[i]); }
+
+        int palissade = _data.Forts.FindIndex(f => f.Id == "palissade");
+        int cx = sim.CoreCenterXMm / 1000, cy = sim.CoreCenterYMm / 1000 + 8;
+        var cells = new int[5];
+        for (int k = 0; k < 5; k++) cells[k] = sim.Grid.Index(cx - 2 + k, cy);
+        sim.Enqueue(new BuildFortCommand { FortType = palissade, Cells = cells, Builders = peasants.ToArray(), BuilderGenerations = gens.ToArray() });
+        sim.Step();
+        Check(sim.Grid.Cells[cells[0]] == CellType.Site, "la palissade commence en chantier");
+        for (int t = 0; t < 20 * 60; t++) sim.Step();
+        int built = 0;
+        foreach (int c in cells) if (sim.Grid.Cells[c] == CellType.Wall) built++;
+        Check(built == 5, $"les paysans bâtissent les 5 cases de palissade ({built})");
+
+        int gates = 0;
+        for (int c = 0; c < sim.Grid.Cells.Length; c++) if (sim.Grid.Cells[c] == CellType.Gate) gates++;
+        Check(gates == 8, $"l'enceinte de départ a 4 portes de 2 cases ({gates} cases)");
+        sim.Enqueue(new ToggleGatesCommand { Open = false });
+        sim.Step();
+        Check(!sim.GatesOpen, "les portes se ferment");
+
+        int soldier = (int)UnitKind.ManAtArms;
+        int before = sim.ModDamage[soldier];
+        sim.Enqueue(new StartResearchCommand { Tech = _data.TechIndexOf("armes_affutees") });
+        for (int t = 0; t < 20 * 120 && sim.ActiveTech >= 0; t++) sim.Step();
+        while (sim.ActiveTech >= 0) sim.Step();
+        Check(sim.ModDamage[soldier] == before + 10, $"Armes affûtées : +10 % de dégâts aux hommes d'armes ({sim.ModDamage[soldier]} %)");
+
+        int lancier = UnitDefs.IndexOf("lancier"), cavalier = UnitDefs.IndexOf("cavalier"), troll = (int)UnitKind.Troll, halle = UnitDefs.IndexOf("hallebardier");
+        Check(_data.Bonus(lancier, cavalier) == 300 && _data.Bonus(halle, troll) == 200 && _data.Bonus(lancier, troll) == 100,
+            "bonus : lancier ×3 contre la cavalerie, hallebardier ×2 contre les trolls");
     }
 
     private static int CountKind(Simulation sim, UnitKind kind)

@@ -29,7 +29,11 @@
       "faible_contre": "Cavalerie, tout ennemi en armure",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": []
     },
     {
       "id": "homme_d_armes",
@@ -59,7 +63,11 @@
       "faible_contre": "Archers, trolls",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": []
     },
     {
       "id": "lancier",
@@ -89,7 +97,20 @@
       "faible_contre": "Archers, infanterie lourde",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": [
+        {
+          "contre": "cavalerie",
+          "mult_pourcent": 300
+        },
+        {
+          "contre": "bete",
+          "mult_pourcent": 300
+        }
+      ]
     },
     {
       "id": "pavoisier",
@@ -119,7 +140,11 @@
       "faible_contre": "Trolls, démons",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": []
     },
     {
       "id": "hallebardier",
@@ -149,7 +174,24 @@
       "faible_contre": "Archers, gobelins rapides",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": [
+        {
+          "contre": "geant",
+          "mult_pourcent": 200
+        },
+        {
+          "contre": "cavalerie_lourde",
+          "mult_pourcent": 200
+        },
+        {
+          "contre": "armure_lourde",
+          "mult_pourcent": 200
+        }
+      ]
     },
     {
       "id": "garde_royale",
@@ -179,7 +221,12 @@
       "faible_contre": "Feu des démons, masses de gobelins",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie",
+        "armure_lourde"
+      ],
+      "bonus": []
     },
     {
       "id": "epeiste_deux_mains",
@@ -209,7 +256,11 @@
       "faible_contre": "Archers, cavalerie",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": []
     },
     {
       "id": "berserker",
@@ -239,7 +290,11 @@
       "faible_contre": "Archers, piques",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": []
     },
     {
       "id": "piquier",
@@ -269,7 +324,16 @@
       "faible_contre": "Cavalerie lourde, archers",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie"
+      ],
+      "bonus": [
+        {
+          "contre": "cavalerie",
+          "mult_pourcent": 400
+        }
+      ]
     },
     {
       "id": "homme_d_armes_lourd",
@@ -299,7 +363,12 @@
       "faible_contre": "Trolls, démons",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie",
+        "armure_lourde"
+      ],
+      "bonus": []
     },
     {
       "id": "champion",
@@ -329,7 +398,16 @@
       "faible_contre": "Masses de gobelins",
       "rayon_cases": 0.4,
       "unique": true,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "aura": {
+        "rayon_cases": 10,
+        "degats_pourcent": 15
+      }
     },
     {
       "id": "roi_guerrier",
@@ -359,7 +437,16 @@
       "faible_contre": "Visé en priorité ; en mode Roi, sa mort fait perdre",
       "rayon_cases": 0.4,
       "unique": true,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "infanterie",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "aura": {
+        "rayon_cases": 20,
+        "degats_pourcent": 25
+      }
     },
     {
       "id": "frondeur",
@@ -389,7 +476,11 @@
       "faible_contre": "Loups, cavalerie, archers orques",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": []
     },
     {
       "id": "archer",
@@ -419,7 +510,11 @@
       "faible_contre": "Loups, cavalerie",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": []
     },
     {
       "id": "javelinier",
@@ -449,7 +544,20 @@
       "faible_contre": "Archers (moins de portée)",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": [
+        {
+          "contre": "bete",
+          "mult_pourcent": 200
+        },
+        {
+          "contre": "cavalerie_legere",
+          "mult_pourcent": 200
+        }
+      ]
     },
     {
       "id": "archer_long",
@@ -479,7 +587,11 @@
       "faible_contre": "Corps à corps, cavalerie",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": []
     },
     {
       "id": "arbaletrier",
@@ -509,7 +621,12 @@
       "faible_contre": "Masses de gobelins, loups",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": [],
+      "ignore_armure_pourcent": 50
     },
     {
       "id": "arbaletrier_pavois",
@@ -539,7 +656,12 @@
       "faible_contre": "Cavalerie, trolls",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": [],
+      "ignore_armure_pourcent": 50
     },
     {
       "id": "archer_incendiaire",
@@ -569,7 +691,15 @@
       "faible_contre": "Démons (insensibles au feu), cavalerie",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": [],
+      "brulure": {
+        "degats_s": 3,
+        "duree_s": 4
+      }
     },
     {
       "id": "tireur_elite",
@@ -599,7 +729,11 @@
       "faible_contre": "Masses, corps à corps",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": []
     },
     {
       "id": "arquebusier",
@@ -629,7 +763,12 @@
       "faible_contre": "Loups, gobelins rapides",
       "rayon_cases": 0.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "tireurs"
+      ],
+      "bonus": [],
+      "ignore_armure_pourcent": 75
     },
     {
       "id": "eclaireur",
@@ -659,7 +798,12 @@
       "faible_contre": "Tout combat direct, piques",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_legere"
+      ],
+      "bonus": []
     },
     {
       "id": "cavalier",
@@ -689,7 +833,13 @@
       "faible_contre": "Piques, lanciers",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_legere"
+      ],
+      "bonus": [],
+      "charge_mult_pourcent": 200
     },
     {
       "id": "coursier",
@@ -719,7 +869,12 @@
       "faible_contre": "Orques, trolls",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_legere"
+      ],
+      "bonus": []
     },
     {
       "id": "lancier_monte",
@@ -749,7 +904,13 @@
       "faible_contre": "Piques, combat prolongé",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_lourde"
+      ],
+      "bonus": [],
+      "charge_mult_pourcent": 500
     },
     {
       "id": "chevalier",
@@ -779,7 +940,14 @@
       "faible_contre": "Piques, hallebardiers",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_lourde",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "charge_mult_pourcent": 200
     },
     {
       "id": "paladin",
@@ -809,7 +977,17 @@
       "faible_contre": "Archers en masse",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_lourde",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "soin": {
+        "pv_s": 5,
+        "rayon_cases": 5
+      }
     },
     {
       "id": "archer_a_cheval",
@@ -839,7 +1017,12 @@
       "faible_contre": "Archers longs, arbalétriers",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_legere"
+      ],
+      "bonus": []
     },
     {
       "id": "cavalerie_lourde",
@@ -869,7 +1052,14 @@
       "faible_contre": "Archers, arbalétriers",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_lourde",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "resiste_bonus": true
     },
     {
       "id": "chevalier_ordre",
@@ -899,7 +1089,14 @@
       "faible_contre": "Arbalétriers, piques en formation",
       "rayon_cases": 0.6,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_lourde",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "charge_mult_pourcent": 300
     },
     {
       "id": "elephant_de_guerre",
@@ -929,7 +1126,15 @@
       "faible_contre": "Arbalétriers, feu",
       "rayon_cases": 1.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "cavalerie",
+        "cavalerie_lourde",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "zone_cases": 1.5,
+      "faiblesse_feu_pourcent": 200
     },
     {
       "id": "baliste",
@@ -959,7 +1164,12 @@
       "faible_contre": "Masses, corps à corps",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 0.8
     },
     {
       "id": "mangonneau",
@@ -989,7 +1199,12 @@
       "faible_contre": "Cibles rapides",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 2
     },
     {
       "id": "catapulte",
@@ -1019,7 +1234,12 @@
       "faible_contre": "Loups, cibles rapides",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 3
     },
     {
       "id": "trebuchet",
@@ -1049,7 +1269,13 @@
       "faible_contre": "Tout ce qui est proche",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 3,
+      "portee_min_cases": 6
     },
     {
       "id": "scorpion",
@@ -1079,7 +1305,11 @@
       "faible_contre": "Trolls, armures lourdes",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": []
     },
     {
       "id": "bombarde",
@@ -1109,7 +1339,13 @@
       "faible_contre": "Cibles rapides",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 4,
+      "portee_min_cases": 4
     },
     {
       "id": "canon_leger",
@@ -1139,7 +1375,12 @@
       "faible_contre": "Trolls",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 2
     },
     {
       "id": "chariot_de_guerre",
@@ -1169,7 +1410,13 @@
       "faible_contre": "Démons (feu), trolls",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege",
+        "armure_lourde"
+      ],
+      "bonus": [],
+      "zone_cases": 1.5
     },
     {
       "id": "tour_de_siege_mobile",
@@ -1199,7 +1446,12 @@
       "faible_contre": "Feu des démons",
       "rayon_cases": 1.4,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege",
+        "armure_lourde"
+      ],
+      "bonus": []
     },
     {
       "id": "ribaudequin",
@@ -1229,7 +1481,12 @@
       "faible_contre": "Trolls, armures lourdes",
       "rayon_cases": 0.9,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 2
     },
     {
       "id": "grand_trebuchet_royal",
@@ -1259,7 +1516,13 @@
       "faible_contre": "Rien de proche",
       "rayon_cases": 1.4,
       "unique": true,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "siege"
+      ],
+      "bonus": [],
+      "zone_cases": 5,
+      "portee_min_cases": 20
     },
     {
       "id": "paysan",
@@ -1289,7 +1552,11 @@
       "faible_contre": "",
       "rayon_cases": 0.35,
       "unique": false,
-      "constructeur": true
+      "constructeur": true,
+      "etiquettes": [
+        "soutien"
+      ],
+      "bonus": []
     },
     {
       "id": "caravane",
@@ -1319,7 +1586,11 @@
       "faible_contre": "",
       "rayon_cases": 0.35,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "soutien"
+      ],
+      "bonus": []
     },
     {
       "id": "ingenieur",
@@ -1349,7 +1620,11 @@
       "faible_contre": "",
       "rayon_cases": 0.35,
       "unique": false,
-      "constructeur": true
+      "constructeur": true,
+      "etiquettes": [
+        "soutien"
+      ],
+      "bonus": []
     },
     {
       "id": "medecin",
@@ -1379,7 +1654,15 @@
       "faible_contre": "",
       "rayon_cases": 0.35,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "soutien"
+      ],
+      "bonus": [],
+      "soin": {
+        "pv_s": 6,
+        "rayon_cases": 4
+      }
     },
     {
       "id": "officier",
@@ -1409,7 +1692,15 @@
       "faible_contre": "",
       "rayon_cases": 0.35,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "soutien"
+      ],
+      "bonus": [],
+      "aura": {
+        "rayon_cases": 8,
+        "degats_pourcent": 10
+      }
     },
     {
       "id": "espion",
@@ -1439,7 +1730,11 @@
       "faible_contre": "",
       "rayon_cases": 0.35,
       "unique": false,
-      "constructeur": false
+      "constructeur": false,
+      "etiquettes": [
+        "soutien"
+      ],
+      "bonus": []
     }
   ]
 }
