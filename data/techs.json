@@ -1,0 +1,3677 @@
+{
+  "_note": "Arbre de technologie (onglet Technologies du doc). L'option non choisie d'un choix exclusif coûte x5 PR (x2 avec archives_royales ; bibliotheque_universelle en débloque une au prix normal). Durées : +50 % pour bâtiments et unités, -50 % pour les améliorations. Les effets sont décrits en texte : leur traduction en modificateurs reste à faire. Les 205 technologies de l'arbre sont suivies des recherches d'amélioration des bâtiments (type amelioration_batiment, au prix normal de leur âge : elles améliorent tous les bâtiments du type d'un coup). modificateurs : effets chiffrés (stat, cible = tous / catégorie / id d'unité ou de bâtiment / ressource, pourcent). Stats : degats, armure, pv, portee, portee_murs, vitesse, formation, recolte, transport, population, cout_unites, cout, recherche, pv_murs, pv_batiments, construction, charge, et les drapeaux ferme_inepuisable, forets_repoussent, ressources_inepuisables.",
+  "multiplicateur_choix_non_pris": 5,
+  "multiplicateur_avec_archives_royales": 2,
+  "technologies": [
+    {
+      "id": "exercices_militaires",
+      "nom": "Exercices militaires",
+      "branche": "militaire",
+      "age": 1,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 15,
+      "effet": "Unités de la caserne formées 10 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "formation",
+          "cible": "caserne",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "buttes_de_tir",
+      "nom": "Buttes de tir",
+      "branche": "militaire",
+      "age": 1,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 15,
+      "effet": "Tireurs de l'archerie formés 10 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "formation",
+          "cible": "archerie",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "armes_affutees",
+      "nom": "Armes affûtées",
+      "branche": "militaire",
+      "age": 1,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 15,
+      "effet": "+10 % de dégâts au corps à corps",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "infanterie",
+          "pourcent": 10
+        },
+        {
+          "stat": "degats",
+          "cible": "cavalerie",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "milice",
+      "nom": "Milice",
+      "branche": "militaire",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "eclaireurs",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "Les paysans peuvent combattre en urgence"
+    },
+    {
+      "id": "eclaireurs",
+      "nom": "Éclaireurs",
+      "branche": "militaire",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "milice",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "Unité rapide qui révèle la carte et repère les vagues"
+    },
+    {
+      "id": "ecurie",
+      "nom": "Écurie",
+      "branche": "militaire",
+      "age": 2,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 67,
+      "effet": "Débloque le Cavalier, rapide"
+    },
+    {
+      "id": "armures_de_cuir",
+      "nom": "Armures de cuir",
+      "branche": "militaire",
+      "age": 2,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 22,
+      "effet": "+10 % d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "entrainement",
+      "nom": "Entraînement",
+      "branche": "militaire",
+      "age": 2,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 22,
+      "effet": "Unités formées 15 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "formation",
+          "cible": "tous",
+          "pourcent": 15
+        }
+      ]
+    },
+    {
+      "id": "discipline_de_fer",
+      "nom": "Discipline de fer",
+      "branche": "militaire",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "tir_de_barrage",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "Soldats +25 % d'armure, ne fuient jamais",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "infanterie",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "tir_de_barrage",
+      "nom": "Tir de barrage",
+      "branche": "militaire",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "discipline_de_fer",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "Les archers tirent en volée sur une zone"
+    },
+    {
+      "id": "lanciers",
+      "nom": "Lanciers",
+      "branche": "militaire",
+      "age": 3,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Efficace contre la cavalerie"
+    },
+    {
+      "id": "arcs_longs",
+      "nom": "Arcs longs",
+      "branche": "militaire",
+      "age": 3,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 30,
+      "effet": "+20 % de portée pour les archers",
+      "modificateurs": [
+        {
+          "stat": "portee",
+          "cible": "tireurs",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "infirmerie",
+      "nom": "Infirmerie",
+      "branche": "militaire",
+      "age": 3,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Soigne les unités au repos"
+    },
+    {
+      "id": "formation_en_tortue",
+      "nom": "Formation en tortue",
+      "branche": "militaire",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "charge",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "-50 % de dégâts de projectiles en formation"
+    },
+    {
+      "id": "charge",
+      "nom": "Charge",
+      "branche": "militaire",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "formation_en_tortue",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Cavaliers +50 % de dégâts au premier impact",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "hospitaliers",
+      "nom": "Hospitaliers",
+      "branche": "militaire",
+      "age": 4,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Débloque le Médecin, qui soigne les unités proches"
+    },
+    {
+      "id": "cotte_de_mailles",
+      "nom": "Cotte de mailles",
+      "branche": "militaire",
+      "age": 4,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 45,
+      "effet": "+15 % d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 15
+        }
+      ]
+    },
+    {
+      "id": "arbaletriers",
+      "nom": "Arbalétriers",
+      "branche": "militaire",
+      "age": 4,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Perce les armures"
+    },
+    {
+      "id": "veterans",
+      "nom": "Vétérans",
+      "branche": "militaire",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "conscription",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Les unités gagnent de l'expérience en combattant"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription",
+      "branche": "militaire",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "veterans",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Unités 25 % moins chères",
+      "modificateurs": [
+        {
+          "stat": "cout_unites",
+          "cible": "-",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "academie_militaire",
+      "nom": "Académie militaire",
+      "branche": "militaire",
+      "age": 5,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Débloque l'Officier : +10 % aux unités proches"
+    },
+    {
+      "id": "chevaliers",
+      "nom": "Chevaliers",
+      "branche": "militaire",
+      "age": 5,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Cavalier lourd, très résistant"
+    },
+    {
+      "id": "etendards",
+      "nom": "Étendards",
+      "branche": "militaire",
+      "age": 5,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 60,
+      "effet": "Les unités près d'un étendard frappent 10 % plus fort",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "garde_royale",
+      "nom": "Garde royale",
+      "branche": "militaire",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "legion",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Unité d'élite, chère et très résistante"
+    },
+    {
+      "id": "legion",
+      "nom": "Légion",
+      "branche": "militaire",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "garde_royale",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Unités 20 % moins chères et formées 30 % plus vite",
+      "modificateurs": [
+        {
+          "stat": "cout_unites",
+          "cible": "-",
+          "pourcent": 20
+        },
+        {
+          "stat": "formation",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "armures_de_plaques",
+      "nom": "Armures de plaques",
+      "branche": "militaire",
+      "age": 6,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 90,
+      "effet": "+20 % d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "fleches_enflammees",
+      "nom": "Flèches enflammées",
+      "branche": "militaire",
+      "age": 6,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 90,
+      "effet": "Les archers infligent des dégâts de feu sur la durée"
+    },
+    {
+      "id": "archers_d_elite",
+      "nom": "Archers d'élite",
+      "branche": "militaire",
+      "age": 6,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 90,
+      "effet": "+25 % de précision et de cadence",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tireurs",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "paladins",
+      "nom": "Paladins",
+      "branche": "militaire",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "berserkers",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Chevaliers qui soignent les unités autour d'eux"
+    },
+    {
+      "id": "berserkers",
+      "nom": "Berserkers",
+      "branche": "militaire",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "paladins",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Dégâts doublés, mais sans armure",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "berserker",
+          "pourcent": 100
+        }
+      ]
+    },
+    {
+      "id": "ordre_de_chevalerie",
+      "nom": "Ordre de chevalerie",
+      "branche": "militaire",
+      "age": 7,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 360,
+      "effet": "Chevaliers 30 % moins chers et plus rapides à former"
+    },
+    {
+      "id": "cavalerie_lourde",
+      "nom": "Cavalerie lourde",
+      "branche": "militaire",
+      "age": 7,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 360,
+      "effet": "Traverse les lignes ennemies"
+    },
+    {
+      "id": "tactique_de_flanc",
+      "nom": "Tactique de flanc",
+      "branche": "militaire",
+      "age": 7,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 120,
+      "effet": "+25 % de dégâts sur les côtés et l'arrière",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "archers_a_cheval",
+      "nom": "Archers à cheval",
+      "branche": "militaire",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "piquiers",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tirent en se déplaçant"
+    },
+    {
+      "id": "piquiers",
+      "nom": "Piquiers",
+      "branche": "militaire",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "archers_a_cheval",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Murs de piques qui arrêtent net les charges"
+    },
+    {
+      "id": "chariots_de_guerre",
+      "nom": "Chariots de guerre",
+      "branche": "militaire",
+      "age": 8,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "Blindé, avance en écrasant tout"
+    },
+    {
+      "id": "forge_imperiale",
+      "nom": "Forge impériale",
+      "branche": "militaire",
+      "age": 8,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "+20 % de dégâts pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "logistique",
+      "nom": "Logistique",
+      "branche": "militaire",
+      "age": 8,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 150,
+      "effet": "+50 % de population militaire maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "legions_imperiales",
+      "nom": "Légions impériales",
+      "branche": "militaire",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "unites_d_elite",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Groupes de 50 unités commandés comme une seule"
+    },
+    {
+      "id": "unites_d_elite",
+      "nom": "Unités d'élite",
+      "branche": "militaire",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "legions_imperiales",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Unités 2 fois plus fortes et 2 fois plus chères"
+    },
+    {
+      "id": "champions",
+      "nom": "Champions",
+      "branche": "militaire",
+      "age": 9,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Un héros unique par joueur, avec ses propres pouvoirs"
+    },
+    {
+      "id": "acier_trempe",
+      "nom": "Acier trempé",
+      "branche": "militaire",
+      "age": 9,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 180,
+      "effet": "+20 % de dégâts et d'armure pour toutes les unités",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 20
+        },
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "banniere_d_or",
+      "nom": "Bannière d'or",
+      "branche": "militaire",
+      "age": 9,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 180,
+      "effet": "+10 % de stats pour les unités alliées proches",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "tours_de_siege_mobiles",
+      "nom": "Tours de siège mobiles",
+      "branche": "militaire",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "elephants_de_guerre",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Amènent des archers au cœur des combats"
+    },
+    {
+      "id": "elephants_de_guerre",
+      "nom": "Éléphants de guerre",
+      "branche": "militaire",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "tours_de_siege_mobiles",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Écrasent des groupes entiers"
+    },
+    {
+      "id": "armee_legendaire",
+      "nom": "Armée légendaire",
+      "branche": "militaire",
+      "age": 10,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 240,
+      "effet": "+25 % à toutes les stats militaires",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 25
+        },
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 25
+        },
+        {
+          "stat": "pv",
+          "cible": "tous",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "roi_guerrier",
+      "nom": "Roi-guerrier",
+      "branche": "militaire",
+      "age": 10,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 720,
+      "effet": "Votre roi en personne au combat, il galvanise toute l'armée"
+    },
+    {
+      "id": "garde_d_honneur",
+      "nom": "Garde d'honneur",
+      "branche": "militaire",
+      "age": 10,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 240,
+      "effet": "Les unités gravement blessées se retirent au lieu de mourir"
+    },
+    {
+      "id": "dernier_rempart",
+      "nom": "Dernier rempart",
+      "branche": "militaire",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "croisade",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Unités +100 % de stats dans sa propre base",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 50
+        },
+        {
+          "stat": "armure",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "croisade",
+      "nom": "Croisade",
+      "branche": "militaire",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "dernier_rempart",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Unités +50 % de stats hors de sa base, pour aider les alliés"
+    },
+    {
+      "id": "hache_de_bucheron",
+      "nom": "Hache de bûcheron",
+      "branche": "economie",
+      "age": 1,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 15,
+      "effet": "+20 % de récolte de bois",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "bois",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "charrue",
+      "nom": "Charrue",
+      "branche": "economie",
+      "age": 1,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 15,
+      "effet": "+20 % de nourriture dans les fermes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "nourriture",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "grenier",
+      "nom": "Grenier",
+      "branche": "economie",
+      "age": 1,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Augmente la capacité de stockage"
+    },
+    {
+      "id": "cueillette",
+      "nom": "Cueillette",
+      "branche": "economie",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "chasse",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "Nourriture des buissons sans ferme, lente mais stable"
+    },
+    {
+      "id": "chasse",
+      "nom": "Chasse",
+      "branche": "economie",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "cueillette",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "Nourriture du gibier, rapide mais limitée"
+    },
+    {
+      "id": "mine_de_pierre",
+      "nom": "Mine de pierre",
+      "branche": "economie",
+      "age": 2,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 67,
+      "effet": "Point de dépôt près des carrières"
+    },
+    {
+      "id": "moulin",
+      "nom": "Moulin",
+      "branche": "economie",
+      "age": 2,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 67,
+      "effet": "+15 % de nourriture des fermes proches",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "nourriture",
+          "pourcent": 15
+        }
+      ]
+    },
+    {
+      "id": "brouette",
+      "nom": "Brouette",
+      "branche": "economie",
+      "age": 2,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 22,
+      "effet": "Les paysans transportent 50 % de plus",
+      "modificateurs": [
+        {
+          "stat": "transport",
+          "cible": "toutes",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "recolte_intensive",
+      "nom": "Récolte intensive",
+      "branche": "economie",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "gestion_durable",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "+30 % de récolte, mais les gisements s'épuisent 2 fois plus vite",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "gestion_durable",
+      "nom": "Gestion durable",
+      "branche": "economie",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "recolte_intensive",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "+10 % de récolte, et les forêts repoussent",
+      "modificateurs": [
+        {
+          "stat": "forets_repoussent",
+          "cible": "tous",
+          "pourcent": 1
+        },
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "mine_profonde",
+      "nom": "Mine profonde",
+      "branche": "economie",
+      "age": 3,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Débloque l'extraction d'or"
+    },
+    {
+      "id": "rotation_des_cultures",
+      "nom": "Rotation des cultures",
+      "branche": "economie",
+      "age": 3,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 30,
+      "effet": "Les fermes ne s'épuisent plus",
+      "modificateurs": [
+        {
+          "stat": "ferme_inepuisable",
+          "cible": "tous",
+          "pourcent": 1
+        }
+      ]
+    },
+    {
+      "id": "entrepot",
+      "nom": "Entrepôt",
+      "branche": "economie",
+      "age": 3,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Point de dépôt avancé pour toutes les ressources"
+    },
+    {
+      "id": "bucherons_experts",
+      "nom": "Bûcherons experts",
+      "branche": "economie",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "tailleurs_de_pierre",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "+30 % de bois",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "bois",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "tailleurs_de_pierre",
+      "nom": "Tailleurs de pierre",
+      "branche": "economie",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "bucherons_experts",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "+30 % de pierre",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "pierre",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "irrigation",
+      "nom": "Irrigation",
+      "branche": "economie",
+      "age": 4,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 45,
+      "effet": "+25 % de nourriture des fermes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "nourriture",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "scie_hydraulique",
+      "nom": "Scie hydraulique",
+      "branche": "economie",
+      "age": 4,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "+20 % de bois",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "bois",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "recensement",
+      "nom": "Recensement",
+      "branche": "economie",
+      "age": 4,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 45,
+      "effet": "+20 % de population maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "paysans_robustes",
+      "nom": "Paysans robustes",
+      "branche": "economie",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "paysans_habiles",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Paysans 2 fois plus résistants",
+      "modificateurs": [
+        {
+          "stat": "pv",
+          "cible": "paysan",
+          "pourcent": 100
+        }
+      ]
+    },
+    {
+      "id": "paysans_habiles",
+      "nom": "Paysans habiles",
+      "branche": "economie",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "paysans_robustes",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "+15 % à toutes les récoltes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 15
+        }
+      ]
+    },
+    {
+      "id": "guilde_d_artisans",
+      "nom": "Guilde d'artisans",
+      "branche": "economie",
+      "age": 5,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Paysans 25 % plus rapides pour construire",
+      "modificateurs": [
+        {
+          "stat": "construction",
+          "cible": "tous",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "fonderie",
+      "nom": "Fonderie",
+      "branche": "economie",
+      "age": 5,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "-15 % sur le coût des améliorations"
+    },
+    {
+      "id": "calendrier_agricole",
+      "nom": "Calendrier agricole",
+      "branche": "economie",
+      "age": 5,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 60,
+      "effet": "Une grosse récolte bonus après chaque vague"
+    },
+    {
+      "id": "industrie",
+      "nom": "Industrie",
+      "branche": "economie",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "abondance",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Les bâtiments de production produisent un peu sans paysans"
+    },
+    {
+      "id": "abondance",
+      "nom": "Abondance",
+      "branche": "economie",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "industrie",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "+50 % de population maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "carriere_profonde",
+      "nom": "Carrière profonde",
+      "branche": "economie",
+      "age": 6,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "+30 % de pierre",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "pierre",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "elevage",
+      "nom": "Élevage",
+      "branche": "economie",
+      "age": 6,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "Nourriture continue, sans épuisement"
+    },
+    {
+      "id": "outils_en_acier",
+      "nom": "Outils en acier",
+      "branche": "economie",
+      "age": 6,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 90,
+      "effet": "+20 % à toutes les récoltes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "specialisation",
+      "nom": "Spécialisation",
+      "branche": "economie",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "polyvalence",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Paysans assignés à une ressource : +40 % sur celle-ci"
+    },
+    {
+      "id": "polyvalence",
+      "nom": "Polyvalence",
+      "branche": "economie",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "specialisation",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Paysans qui changent de tâche sans délai, +10 % partout"
+    },
+    {
+      "id": "manufacture",
+      "nom": "Manufacture",
+      "branche": "economie",
+      "age": 7,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 360,
+      "effet": "Production automatique lente de toutes les ressources"
+    },
+    {
+      "id": "aqueduc",
+      "nom": "Aqueduc",
+      "branche": "economie",
+      "age": 7,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 360,
+      "effet": "+30 % de population maximale",
+      "modificateurs": [
+        {
+          "stat": "population",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "reserves_royales",
+      "nom": "Réserves royales",
+      "branche": "economie",
+      "age": 7,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 120,
+      "effet": "Capacité de stockage doublée"
+    },
+    {
+      "id": "economie_de_guerre",
+      "nom": "Économie de guerre",
+      "branche": "economie",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "economie_de_paix",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Unités -20 %, bâtiments +20 %"
+    },
+    {
+      "id": "economie_de_paix",
+      "nom": "Économie de paix",
+      "branche": "economie",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "economie_de_guerre",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Bâtiments -20 %, unités +20 %"
+    },
+    {
+      "id": "mines_d_or_imperiales",
+      "nom": "Mines d'or impériales",
+      "branche": "economie",
+      "age": 8,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "+40 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 40
+        }
+      ]
+    },
+    {
+      "id": "grands_domaines",
+      "nom": "Grands domaines",
+      "branche": "economie",
+      "age": 8,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 150,
+      "effet": "Fermes 2 fois plus grandes"
+    },
+    {
+      "id": "administration",
+      "nom": "Administration",
+      "branche": "economie",
+      "age": 8,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 150,
+      "effet": "-10 % sur tous les coûts",
+      "modificateurs": [
+        {
+          "stat": "cout",
+          "cible": "tous",
+          "pourcent": -10
+        }
+      ]
+    },
+    {
+      "id": "expansion",
+      "nom": "Expansion",
+      "branche": "economie",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "concentration",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Avant-postes de récolte loin de la base"
+    },
+    {
+      "id": "concentration",
+      "nom": "Concentration",
+      "branche": "economie",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "expansion",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "+50 % de récolte autour du centre-ville",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "halles",
+      "nom": "Halles",
+      "branche": "economie",
+      "age": 9,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Convertit une ressource en une autre, avec une perte"
+    },
+    {
+      "id": "prosperite",
+      "nom": "Prospérité",
+      "branche": "economie",
+      "age": 9,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 180,
+      "effet": "+25 % à toutes les récoltes",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 25
+        }
+      ]
+    },
+    {
+      "id": "grande_bibliotheque",
+      "nom": "Grande bibliothèque",
+      "branche": "economie",
+      "age": 9,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Recherche 30 % plus rapide",
+      "modificateurs": [
+        {
+          "stat": "recherche",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "mines_d_argent",
+      "nom": "Mines d'argent",
+      "branche": "economie",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "salaisons",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Les carrières produisent aussi de l'or"
+    },
+    {
+      "id": "salaisons",
+      "nom": "Salaisons",
+      "branche": "economie",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "mines_d_argent",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Chaque unité consomme 30 % de nourriture en moins"
+    },
+    {
+      "id": "domaines_royaux",
+      "nom": "Domaines royaux",
+      "branche": "economie",
+      "age": 10,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 240,
+      "effet": "Les ressources ne s'épuisent plus",
+      "modificateurs": [
+        {
+          "stat": "ressources_inepuisables",
+          "cible": "tous",
+          "pourcent": 1
+        }
+      ]
+    },
+    {
+      "id": "merveille_de_prosperite",
+      "nom": "Merveille de prospérité",
+      "branche": "economie",
+      "age": 10,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 720,
+      "effet": "Bâtiment unique, +ressources pour tous les alliés"
+    },
+    {
+      "id": "bibliotheque_universelle",
+      "nom": "Bibliothèque universelle",
+      "branche": "economie",
+      "age": 10,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 720,
+      "effet": "Débloque une option non choisie au prix normal"
+    },
+    {
+      "id": "autarcie",
+      "nom": "Autarcie",
+      "branche": "economie",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "abondance_partagee",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "+50 % de récolte tant qu'on ne commerce pas",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "abondance_partagee",
+      "nom": "Abondance partagée",
+      "branche": "economie",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "autarcie",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Chaque récolte donne 5 % en plus à ses alliés"
+    },
+    {
+      "id": "jachere",
+      "nom": "Jachère",
+      "branche": "economie",
+      "age": 3,
+      "type": "ecosysteme",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Les sols des fermes se régénèrent 2 fois plus vite"
+    },
+    {
+      "id": "pisciculture",
+      "nom": "Pisciculture",
+      "branche": "economie",
+      "age": 4,
+      "type": "ecosysteme",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Débloque le Vivier : poissons qui se renouvellent"
+    },
+    {
+      "id": "repeuplement_du_gibier",
+      "nom": "Repeuplement du gibier",
+      "branche": "economie",
+      "age": 5,
+      "type": "ecosysteme",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Débloque la Maison du garde forestier : le gibier revient"
+    },
+    {
+      "id": "sylviculture",
+      "nom": "Sylviculture",
+      "branche": "economie",
+      "age": 6,
+      "type": "ecosysteme",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Débloque la Pépinière : replante les forêts coupées"
+    },
+    {
+      "id": "reboisement_royal",
+      "nom": "Reboisement royal",
+      "branche": "economie",
+      "age": 9,
+      "type": "ecosysteme",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Débloque le Bois royal : planter une forêt n'importe où"
+    },
+    {
+      "id": "palissade",
+      "nom": "Charpentiers",
+      "branche": "ingenierie",
+      "age": 1,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Palissades et portes en bois +30 % de solidité (la palissade est disponible dès le départ)",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "pieux",
+      "nom": "Pieux",
+      "branche": "ingenierie",
+      "age": 1,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Ralentissent et blessent les ennemis"
+    },
+    {
+      "id": "tour_de_guet",
+      "nom": "Tour de guet",
+      "branche": "ingenierie",
+      "age": 1,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Tour à 2 emplacements, révèle la zone autour"
+    },
+    {
+      "id": "fosse",
+      "nom": "Fossé",
+      "branche": "ingenierie",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "barricades",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "Tranchée qui ralentit fortement les ennemis"
+    },
+    {
+      "id": "barricades",
+      "nom": "Barricades",
+      "branche": "ingenierie",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "fosse",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "Murs provisoires construits en quelques secondes"
+    },
+    {
+      "id": "murs_de_pierre",
+      "nom": "Murs de pierre",
+      "branche": "ingenierie",
+      "age": 2,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 22,
+      "effet": "Murs et portes 3 fois plus solides",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 200
+        }
+      ]
+    },
+    {
+      "id": "portes_renforcees",
+      "nom": "Portes renforcées",
+      "branche": "ingenierie",
+      "age": 2,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 22,
+      "effet": "Portes +50 % de solidité, verrouillage instantané",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "atelier_de_siege",
+      "nom": "Atelier de siège",
+      "branche": "ingenierie",
+      "age": 2,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 67,
+      "effet": "Débloque la Baliste"
+    },
+    {
+      "id": "bastions",
+      "nom": "Bastions",
+      "branche": "ingenierie",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "pieges",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "Tours à 4 emplacements au lieu de 2"
+    },
+    {
+      "id": "pieges",
+      "nom": "Pièges",
+      "branche": "ingenierie",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "bastions",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "Fosses et pièges à ressort cachés"
+    },
+    {
+      "id": "tours_de_pierre",
+      "nom": "Tours de pierre",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Tours solides à 4 emplacements"
+    },
+    {
+      "id": "machicoulis",
+      "nom": "Mâchicoulis",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 30,
+      "effet": "Les murs attaquent les ennemis à leur pied"
+    },
+    {
+      "id": "ingenieurs",
+      "nom": "Ingénieurs",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Réparent murs, tours et engins"
+    },
+    {
+      "id": "murs_epais",
+      "nom": "Murs épais",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "murs_hauts",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Murs +50 % de solidité",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "murs_hauts",
+      "nom": "Murs hauts",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "murs_epais",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "+20 % de portée pour les unités sur les murs",
+      "modificateurs": [
+        {
+          "stat": "portee_murs",
+          "cible": "tous",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "catapulte",
+      "nom": "Catapulte",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Engin de siège, dégâts de zone"
+    },
+    {
+      "id": "douves",
+      "nom": "Douves",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Fossé d'eau infranchissable sans pont"
+    },
+    {
+      "id": "herse",
+      "nom": "Herse",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 45,
+      "effet": "Les portes se ferment instantanément en cas d'attaque"
+    },
+    {
+      "id": "trebuchet",
+      "nom": "Trébuchet",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "huile_bouillante",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Portée très longue, sur les grandes tours"
+    },
+    {
+      "id": "huile_bouillante",
+      "nom": "Huile bouillante",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "trebuchet",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Dégâts de zone au pied des murs"
+    },
+    {
+      "id": "donjon",
+      "nom": "Donjon",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Dernier refuge, très solide, protège le centre-ville"
+    },
+    {
+      "id": "chemin_de_ronde",
+      "nom": "Chemin de ronde",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 60,
+      "effet": "Les unités passent d'un emplacement à l'autre sur les murs"
+    },
+    {
+      "id": "scorpions",
+      "nom": "Scorpions",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Baliste légère à tir rapide"
+    },
+    {
+      "id": "tours_a_feu_gregeois",
+      "nom": "Tours à feu grégeois",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "tours_d_archers",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tours qui projettent du feu sur les ennemis proches"
+    },
+    {
+      "id": "tours_d_archers",
+      "nom": "Tours d'archers",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "tours_a_feu_gregeois",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tours à 6 emplacements"
+    },
+    {
+      "id": "double_enceinte",
+      "nom": "Double enceinte",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 90,
+      "effet": "Une deuxième ligne de murs autour de la base"
+    },
+    {
+      "id": "ponts_levis",
+      "nom": "Ponts-levis",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "Franchir ses douves et les couper à volonté"
+    },
+    {
+      "id": "mines_explosives",
+      "nom": "Mines explosives",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "Pièges qui explosent au passage des ennemis"
+    },
+    {
+      "id": "forteresse",
+      "nom": "Forteresse",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "fortifications_rapides",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Murs 2 fois plus solides, mais 50 % plus chers",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 100
+        }
+      ]
+    },
+    {
+      "id": "fortifications_rapides",
+      "nom": "Fortifications rapides",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "forteresse",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Construction des défenses 2 fois plus rapide",
+      "modificateurs": [
+        {
+          "stat": "construction",
+          "cible": "tous",
+          "pourcent": 100
+        }
+      ]
+    },
+    {
+      "id": "poudre_noire",
+      "nom": "Poudre noire",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 120,
+      "effet": "Débloque la Bombarde"
+    },
+    {
+      "id": "bastions_en_etoile",
+      "nom": "Bastions en étoile",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 120,
+      "effet": "Murs en angle : plus aucun angle mort"
+    },
+    {
+      "id": "reparation_automatique",
+      "nom": "Réparation automatique",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 120,
+      "effet": "Murs et tours se réparent lentement"
+    },
+    {
+      "id": "bombardes_lourdes",
+      "nom": "Bombardes lourdes",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "canons_legers",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Dégâts de zone énormes, tir lent"
+    },
+    {
+      "id": "canons_legers",
+      "nom": "Canons légers",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "bombardes_lourdes",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tir rapide, déplaçables"
+    },
+    {
+      "id": "murailles_imperiales",
+      "nom": "Murailles impériales",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "Mur géant avec emplacements intégrés"
+    },
+    {
+      "id": "tours_ferrees",
+      "nom": "Tours ferrées",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "Tours renforcées de fer, 2 fois plus solides",
+      "modificateurs": [
+        {
+          "stat": "pv_batiments",
+          "cible": "tous",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "arsenal",
+      "nom": "Arsenal",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "-30 % sur le coût des engins de siège"
+    },
+    {
+      "id": "champs_de_mines",
+      "nom": "Champs de mines",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "pluie_de_feu",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Zones piégées devant les murs"
+    },
+    {
+      "id": "pluie_de_feu",
+      "nom": "Pluie de feu",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "champs_de_mines",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Projectiles incendiaires pour tous les engins"
+    },
+    {
+      "id": "citadelle",
+      "nom": "Citadelle",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Centre-ville fortifié à 8 emplacements"
+    },
+    {
+      "id": "casemates",
+      "nom": "Casemates",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Abris qui réduisent de 30 % les dégâts sur les unités postées"
+    },
+    {
+      "id": "ribaudequins",
+      "nom": "Ribaudequins",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Petits canons groupés qui tirent en rafale"
+    },
+    {
+      "id": "tour_colossale",
+      "nom": "Tour colossale",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "reseau_de_tourelles",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Une tour géante à très longue portée"
+    },
+    {
+      "id": "reseau_de_tourelles",
+      "nom": "Réseau de tourelles",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "tour_colossale",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Beaucoup de petites tourelles bon marché"
+    },
+    {
+      "id": "forteresse_imprenable",
+      "nom": "Forteresse imprenable",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 240,
+      "effet": "+50 % de solidité pour toutes les structures",
+      "modificateurs": [
+        {
+          "stat": "pv_murs",
+          "cible": "tous",
+          "pourcent": 50
+        },
+        {
+          "stat": "pv_batiments",
+          "cible": "tous",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "grand_trebuchet_royal",
+      "nom": "Grand trébuchet royal",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 720,
+      "effet": "Arme ultime : un trébuchet géant qui porte très loin"
+    },
+    {
+      "id": "batisseurs_royaux",
+      "nom": "Bâtisseurs royaux",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 240,
+      "effet": "Murs et tours réparés 3 fois plus vite"
+    },
+    {
+      "id": "levee_en_masse",
+      "nom": "Levée en masse",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "contre_attaque",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les paysans prennent les armes et montent sur les murs pendant 60 secondes"
+    },
+    {
+      "id": "contre_attaque",
+      "nom": "Contre-attaque",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "levee_en_masse",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tours +100 % de dégâts quand la base est attaquée",
+      "modificateurs": [
+        {
+          "stat": "degats",
+          "cible": "tous",
+          "pourcent": 100
+        }
+      ]
+    },
+    {
+      "id": "marche",
+      "nom": "Marché",
+      "branche": "commerce",
+      "age": 1,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Échanges de ressources avec les autres joueurs"
+    },
+    {
+      "id": "routes",
+      "nom": "Routes",
+      "branche": "commerce",
+      "age": 1,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Caravanes et unités 30 % plus rapides dessus"
+    },
+    {
+      "id": "charrettes",
+      "nom": "Charrettes",
+      "branche": "commerce",
+      "age": 1,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 15,
+      "effet": "Caravanes +50 % de capacité"
+    },
+    {
+      "id": "troc",
+      "nom": "Troc",
+      "branche": "commerce",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "monnaie",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "Échanges directs entre ressources, à taux fixes"
+    },
+    {
+      "id": "monnaie",
+      "nom": "Monnaie",
+      "branche": "commerce",
+      "age": 1,
+      "type": "choix",
+      "exclusif_avec": "troc",
+      "cout_pr": 20,
+      "duree_s": 30,
+      "effet": "L'or sert d'intermédiaire, avec de meilleurs taux"
+    },
+    {
+      "id": "caravanes_escortees",
+      "nom": "Caravanes escortées",
+      "branche": "commerce",
+      "age": 2,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 22,
+      "effet": "Chaque caravane part avec 2 gardes"
+    },
+    {
+      "id": "comptoir",
+      "nom": "Comptoir",
+      "branche": "commerce",
+      "age": 2,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 67,
+      "effet": "Petit marché à construire près d'un allié"
+    },
+    {
+      "id": "pavage",
+      "nom": "Pavage",
+      "branche": "commerce",
+      "age": 2,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 22,
+      "effet": "Routes encore 20 % plus rapides"
+    },
+    {
+      "id": "banque",
+      "nom": "Banque",
+      "branche": "commerce",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "route_de_la_soie",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "L'or stocké rapporte 2 % par minute"
+    },
+    {
+      "id": "route_de_la_soie",
+      "nom": "Route de la soie",
+      "branche": "commerce",
+      "age": 2,
+      "type": "choix",
+      "exclusif_avec": "banque",
+      "cout_pr": 40,
+      "duree_s": 45,
+      "effet": "Caravanes 2 fois plus grandes"
+    },
+    {
+      "id": "guilde_des_marchands",
+      "nom": "Guilde des marchands",
+      "branche": "commerce",
+      "age": 3,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "-10 % de frais au marché"
+    },
+    {
+      "id": "relais",
+      "nom": "Relais",
+      "branche": "commerce",
+      "age": 3,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Les caravanes qui passent à côté accélèrent"
+    },
+    {
+      "id": "contrats",
+      "nom": "Contrats",
+      "branche": "commerce",
+      "age": 3,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 30,
+      "effet": "Échanges automatiques répétés avec un allié"
+    },
+    {
+      "id": "alliance_commerciale",
+      "nom": "Alliance commerciale",
+      "branche": "commerce",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "marche_noir",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Échanges entre alliés 50 % moins chers"
+    },
+    {
+      "id": "marche_noir",
+      "nom": "Marché noir",
+      "branche": "commerce",
+      "age": 3,
+      "type": "choix",
+      "exclusif_avec": "alliance_commerciale",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Acheter n'importe quelle ressource, au prix fort"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Mercenaires",
+      "branche": "commerce",
+      "age": 4,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Acheter des unités avec de l'or, sans temps de formation"
+    },
+    {
+      "id": "foires",
+      "nom": "Foires",
+      "branche": "commerce",
+      "age": 4,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Rapportent de l'or après chaque vague"
+    },
+    {
+      "id": "ambassadeurs",
+      "nom": "Ambassadeurs",
+      "branche": "commerce",
+      "age": 4,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 45,
+      "effet": "Voir la base et les ressources de ses alliés"
+    },
+    {
+      "id": "ambassade",
+      "nom": "Ambassade",
+      "branche": "commerce",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "monopole",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Partager une de ses technologies avec un allié"
+    },
+    {
+      "id": "monopole",
+      "nom": "Monopole",
+      "branche": "commerce",
+      "age": 4,
+      "type": "choix",
+      "exclusif_avec": "ambassade",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Meilleurs taux au marché et or bonus à chaque échange"
+    },
+    {
+      "id": "monnaie_royale",
+      "nom": "Monnaie royale",
+      "branche": "commerce",
+      "age": 5,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 60,
+      "effet": "+20 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "assurance",
+      "nom": "Assurance",
+      "branche": "commerce",
+      "age": 5,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 60,
+      "effet": "Caravanes détruites remboursées à 50 %"
+    },
+    {
+      "id": "entrepots_partages",
+      "nom": "Entrepôts partagés",
+      "branche": "commerce",
+      "age": 5,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Un stock commun avec un allié"
+    },
+    {
+      "id": "libre_echange",
+      "nom": "Libre-échange",
+      "branche": "commerce",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "protectionnisme",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Plus aucuns frais sur les échanges"
+    },
+    {
+      "id": "protectionnisme",
+      "nom": "Protectionnisme",
+      "branche": "commerce",
+      "age": 5,
+      "type": "choix",
+      "exclusif_avec": "libre_echange",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "+30 % d'or tiré de sa propre base",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 30
+        }
+      ]
+    },
+    {
+      "id": "banque_royale",
+      "nom": "Banque royale",
+      "branche": "commerce",
+      "age": 6,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "Stock d'or illimité, protégé des pertes"
+    },
+    {
+      "id": "routes_imperiales",
+      "nom": "Routes impériales",
+      "branche": "commerce",
+      "age": 6,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 90,
+      "effet": "Routes qui relient toutes les bases alliées"
+    },
+    {
+      "id": "espions",
+      "nom": "Espions",
+      "branche": "commerce",
+      "age": 6,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "Révèlent la composition des prochaines vagues"
+    },
+    {
+      "id": "credit",
+      "nom": "Crédit",
+      "branche": "commerce",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "epargne",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Dépenser jusqu'à 500 d'or en négatif"
+    },
+    {
+      "id": "epargne",
+      "nom": "Épargne",
+      "branche": "commerce",
+      "age": 6,
+      "type": "choix",
+      "exclusif_avec": "credit",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Intérêts de la Banque doublés"
+    },
+    {
+      "id": "bourse",
+      "nom": "Bourse",
+      "branche": "commerce",
+      "age": 7,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 360,
+      "effet": "Prix qui varient : acheter bas, revendre haut"
+    },
+    {
+      "id": "caravanes_blindees",
+      "nom": "Caravanes blindées",
+      "branche": "commerce",
+      "age": 7,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 120,
+      "effet": "Caravanes 3 fois plus résistantes"
+    },
+    {
+      "id": "archives_royales",
+      "nom": "Archives royales",
+      "branche": "commerce",
+      "age": 7,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1000,
+      "duree_s": 360,
+      "effet": "Les options non choisies coûtent x2 au lieu de x5"
+    },
+    {
+      "id": "mercenaires_d_elite",
+      "nom": "Mercenaires d'élite",
+      "branche": "commerce",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "compagnies_de_caravanes",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Unités d'élite à acheter avec de l'or"
+    },
+    {
+      "id": "compagnies_de_caravanes",
+      "nom": "Compagnies de caravanes",
+      "branche": "commerce",
+      "age": 7,
+      "type": "choix",
+      "exclusif_avec": "mercenaires_d_elite",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Caravanes entièrement automatiques"
+    },
+    {
+      "id": "empire_marchand",
+      "nom": "Empire marchand",
+      "branche": "commerce",
+      "age": 8,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 150,
+      "effet": "+20 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 20
+        }
+      ]
+    },
+    {
+      "id": "messagers_royaux",
+      "nom": "Messagers royaux",
+      "branche": "commerce",
+      "age": 8,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "Échanges 3 fois plus rapides"
+    },
+    {
+      "id": "taxes_imperiales",
+      "nom": "Taxes impériales",
+      "branche": "commerce",
+      "age": 8,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 150,
+      "effet": "Chaque habitant rapporte de l'or"
+    },
+    {
+      "id": "butin",
+      "nom": "Butin",
+      "branche": "commerce",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "mecenat",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Chaque ennemi tué rapporte des ressources"
+    },
+    {
+      "id": "mecenat",
+      "nom": "Mécénat",
+      "branche": "commerce",
+      "age": 8,
+      "type": "choix",
+      "exclusif_avec": "butin",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Dépenser de l'or pour accélérer la recherche"
+    },
+    {
+      "id": "grand_tresor",
+      "nom": "Grand trésor",
+      "branche": "commerce",
+      "age": 9,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 180,
+      "effet": "+50 % d'or",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "or",
+          "pourcent": 50
+        }
+      ]
+    },
+    {
+      "id": "route_des_epices",
+      "nom": "Route des épices",
+      "branche": "commerce",
+      "age": 9,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Caravane spéciale qui rapporte un gros bonus à l'arrivée"
+    },
+    {
+      "id": "ambassade_universelle",
+      "nom": "Ambassade universelle",
+      "branche": "commerce",
+      "age": 9,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 3000,
+      "duree_s": 540,
+      "effet": "Partager une technologie avec tous ses alliés"
+    },
+    {
+      "id": "tresor_de_guerre",
+      "nom": "Trésor de guerre",
+      "branche": "commerce",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "commerce_mondial",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Payer en or pour réparer instantanément"
+    },
+    {
+      "id": "commerce_mondial",
+      "nom": "Commerce mondial",
+      "branche": "commerce",
+      "age": 9,
+      "type": "choix",
+      "exclusif_avec": "tresor_de_guerre",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Taux d'échange parfaits, sans perte"
+    },
+    {
+      "id": "hegemonie",
+      "nom": "Hégémonie",
+      "branche": "commerce",
+      "age": 10,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 240,
+      "effet": "+10 % de récolte pour tous ses alliés",
+      "modificateurs": [
+        {
+          "stat": "recolte",
+          "cible": "toutes",
+          "pourcent": 10
+        }
+      ]
+    },
+    {
+      "id": "merveille_marchande",
+      "nom": "Merveille marchande",
+      "branche": "commerce",
+      "age": 10,
+      "type": "batiment",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 720,
+      "effet": "Bâtiment unique qui produit de l'or pour toute l'équipe"
+    },
+    {
+      "id": "economie_legendaire",
+      "nom": "Économie légendaire",
+      "branche": "commerce",
+      "age": 10,
+      "type": "amelioration",
+      "exclusif_avec": null,
+      "cout_pr": 6000,
+      "duree_s": 240,
+      "effet": "-25 % sur tous les coûts",
+      "modificateurs": [
+        {
+          "stat": "cout",
+          "cible": "tous",
+          "pourcent": -25
+        }
+      ]
+    },
+    {
+      "id": "fortune",
+      "nom": "Fortune",
+      "branche": "commerce",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "generosite",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Or doublé"
+    },
+    {
+      "id": "generosite",
+      "nom": "Générosité",
+      "branche": "commerce",
+      "age": 10,
+      "type": "choix",
+      "exclusif_avec": "fortune",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Les dons aux alliés sont doublés à l'arrivée"
+    },
+    {
+      "id": "formation_milicien",
+      "nom": "Formation : Milicien",
+      "branche": "militaire",
+      "age": 1,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Débloque l'unité Milicien (caserne)"
+    },
+    {
+      "id": "formation_pavoisier",
+      "nom": "Formation : Pavoisier",
+      "branche": "militaire",
+      "age": 4,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Débloque l'unité Pavoisier (caserne)"
+    },
+    {
+      "id": "formation_hallebardier",
+      "nom": "Formation : Hallebardier",
+      "branche": "militaire",
+      "age": 5,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Débloque l'unité Hallebardier (caserne)"
+    },
+    {
+      "id": "formation_epeiste_deux_mains",
+      "nom": "Formation : Épéiste à deux mains",
+      "branche": "militaire",
+      "age": 6,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 600,
+      "duree_s": 270,
+      "effet": "Débloque l'unité Épéiste à deux mains (caserne)"
+    },
+    {
+      "id": "formation_homme_d_armes_lourd",
+      "nom": "Formation : Homme d'armes lourd",
+      "branche": "militaire",
+      "age": 8,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 1800,
+      "duree_s": 450,
+      "effet": "Débloque l'unité Homme d'armes lourd (caserne)"
+    },
+    {
+      "id": "formation_frondeur",
+      "nom": "Formation : Frondeur",
+      "branche": "militaire",
+      "age": 1,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 20,
+      "duree_s": 45,
+      "effet": "Débloque l'unité Frondeur (archerie)"
+    },
+    {
+      "id": "formation_javelinier",
+      "nom": "Formation : Javelinier",
+      "branche": "militaire",
+      "age": 2,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 40,
+      "duree_s": 67,
+      "effet": "Débloque l'unité Javelinier (archerie)"
+    },
+    {
+      "id": "formation_arbaletrier_pavois",
+      "nom": "Formation : Arbalétrier à pavois",
+      "branche": "militaire",
+      "age": 5,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 300,
+      "duree_s": 180,
+      "effet": "Débloque l'unité Arbalétrier à pavois (archerie)"
+    },
+    {
+      "id": "formation_coursier",
+      "nom": "Formation : Coursier",
+      "branche": "militaire",
+      "age": 3,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Débloque l'unité Coursier (ecurie)"
+    },
+    {
+      "id": "formation_lancier_monte",
+      "nom": "Formation : Lancier monté",
+      "branche": "militaire",
+      "age": 4,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 150,
+      "duree_s": 135,
+      "effet": "Débloque l'unité Lancier monté (ecurie)"
+    },
+    {
+      "id": "formation_mangonneau",
+      "nom": "Formation : Mangonneau",
+      "branche": "militaire",
+      "age": 3,
+      "type": "unite",
+      "exclusif_avec": null,
+      "cout_pr": 80,
+      "duree_s": 90,
+      "effet": "Débloque l'unité Mangonneau (atelier de siege)"
+    },
+    {
+      "id": "centre_ville_niveau_2",
+      "nom": "Centre-ville renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": null,
+      "batiment": "centre_ville",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "centre_ville_niveau_3",
+      "nom": "Centre-ville fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "centre_ville_niveau_2",
+      "batiment": "centre_ville",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "maison_niveau_2",
+      "nom": "Maison renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": null,
+      "batiment": "maison",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "maison_niveau_3",
+      "nom": "Maison fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "maison_niveau_2",
+      "batiment": "maison",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "camp_de_bucherons_niveau_2",
+      "nom": "Camp de bûcherons renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": null,
+      "batiment": "camp_de_bucherons",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "camp_de_bucherons_niveau_3",
+      "nom": "Camp de bûcherons fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "camp_de_bucherons_niveau_2",
+      "batiment": "camp_de_bucherons",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "ferme_niveau_2",
+      "nom": "Ferme renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": null,
+      "batiment": "ferme",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "ferme_niveau_3",
+      "nom": "Ferme fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "ferme_niveau_2",
+      "batiment": "ferme",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "marche_niveau_2",
+      "nom": "Marché renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "marche",
+      "batiment": "marche",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "marche_niveau_3",
+      "nom": "Marché fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "marche_niveau_2",
+      "batiment": "marche",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "caserne_niveau_2",
+      "nom": "Caserne renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": null,
+      "batiment": "caserne",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "caserne_niveau_3",
+      "nom": "Caserne fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "caserne_niveau_2",
+      "batiment": "caserne",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "archerie_niveau_2",
+      "nom": "Archerie renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": null,
+      "batiment": "archerie",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "archerie_niveau_3",
+      "nom": "Archerie fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "archerie_niveau_2",
+      "batiment": "archerie",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "ecurie_niveau_2",
+      "nom": "Écurie renforcé(e)",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "ecurie",
+      "batiment": "ecurie",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "ecurie_niveau_3",
+      "nom": "Écurie fortifié(e)",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "ecurie_niveau_2",
+      "batiment": "ecurie",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "atelier_de_siege_niveau_2",
+      "nom": "Atelier de siège renforcé(e)",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "atelier_de_siege",
+      "batiment": "atelier_de_siege",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "atelier_de_siege_niveau_3",
+      "nom": "Atelier de siège fortifié(e)",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "atelier_de_siege_niveau_2",
+      "batiment": "atelier_de_siege",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "hospitaliers_niveau_2",
+      "nom": "Hospitaliers renforcé(e)",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "hospitaliers",
+      "batiment": "hospitaliers",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "hospitaliers_niveau_3",
+      "nom": "Hospitaliers fortifié(e)",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "hospitaliers_niveau_2",
+      "batiment": "hospitaliers",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "academie_militaire_niveau_2",
+      "nom": "Académie militaire renforcé(e)",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "academie_militaire",
+      "batiment": "academie_militaire",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "academie_militaire_niveau_3",
+      "nom": "Académie militaire fortifié(e)",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "academie_militaire_niveau_2",
+      "batiment": "academie_militaire",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "ordre_de_chevalerie_niveau_2",
+      "nom": "Ordre de chevalerie renforcé(e)",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "ordre_de_chevalerie",
+      "batiment": "ordre_de_chevalerie",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "ordre_de_chevalerie_niveau_3",
+      "nom": "Ordre de chevalerie fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "ordre_de_chevalerie_niveau_2",
+      "batiment": "ordre_de_chevalerie",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "arsenal_niveau_2",
+      "nom": "Arsenal renforcé(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "arsenal",
+      "batiment": "arsenal",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "arsenal_niveau_3",
+      "nom": "Arsenal fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "arsenal_niveau_2",
+      "batiment": "arsenal",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "grande_bibliotheque_niveau_2",
+      "nom": "Grande bibliothèque renforcé(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "grande_bibliotheque",
+      "batiment": "grande_bibliotheque",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "grande_bibliotheque_niveau_3",
+      "nom": "Grande bibliothèque fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "grande_bibliotheque_niveau_2",
+      "batiment": "grande_bibliotheque",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "mine_de_pierre_niveau_2",
+      "nom": "Mine de pierre renforcé(e)",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "mine_de_pierre",
+      "batiment": "mine_de_pierre",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "mine_de_pierre_niveau_3",
+      "nom": "Mine de pierre fortifié(e)",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "mine_de_pierre_niveau_2",
+      "batiment": "mine_de_pierre",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "cabane_de_cueilleur_niveau_2",
+      "nom": "Cabane de cueilleur renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "cueillette",
+      "batiment": "cabane_de_cueilleur",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "cabane_de_cueilleur_niveau_3",
+      "nom": "Cabane de cueilleur fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "cabane_de_cueilleur_niveau_2",
+      "batiment": "cabane_de_cueilleur",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "cabane_de_chasseur_niveau_2",
+      "nom": "Cabane de chasseur renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "chasse",
+      "batiment": "cabane_de_chasseur",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "cabane_de_chasseur_niveau_3",
+      "nom": "Cabane de chasseur fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "cabane_de_chasseur_niveau_2",
+      "batiment": "cabane_de_chasseur",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "grenier_niveau_2",
+      "nom": "Grenier renforcé(e)",
+      "branche": "ingenierie",
+      "age": 3,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "grenier",
+      "batiment": "grenier",
+      "cout_pr": 80,
+      "duree_s": 60,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "grenier_niveau_3",
+      "nom": "Grenier fortifié(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "grenier_niveau_2",
+      "batiment": "grenier",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "moulin_niveau_2",
+      "nom": "Moulin renforcé(e)",
+      "branche": "ingenierie",
+      "age": 4,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "moulin",
+      "batiment": "moulin",
+      "cout_pr": 150,
+      "duree_s": 90,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "moulin_niveau_3",
+      "nom": "Moulin fortifié(e)",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "moulin_niveau_2",
+      "batiment": "moulin",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "mine_profonde_niveau_2",
+      "nom": "Mine profonde renforcé(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "mine_profonde",
+      "batiment": "mine_profonde",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "mine_profonde_niveau_3",
+      "nom": "Mine profonde fortifié(e)",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "mine_profonde_niveau_2",
+      "batiment": "mine_profonde",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "entrepot_niveau_2",
+      "nom": "Entrepôt renforcé(e)",
+      "branche": "ingenierie",
+      "age": 5,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "entrepot",
+      "batiment": "entrepot",
+      "cout_pr": 300,
+      "duree_s": 120,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "entrepot_niveau_3",
+      "nom": "Entrepôt fortifié(e)",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "entrepot_niveau_2",
+      "batiment": "entrepot",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "scierie_hydraulique_niveau_2",
+      "nom": "Scierie hydraulique renforcé(e)",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "scie_hydraulique",
+      "batiment": "scierie_hydraulique",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "scierie_hydraulique_niveau_3",
+      "nom": "Scierie hydraulique fortifié(e)",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "scierie_hydraulique_niveau_2",
+      "batiment": "scierie_hydraulique",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "vivier_niveau_2",
+      "nom": "Vivier renforcé(e)",
+      "branche": "ingenierie",
+      "age": 6,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "pisciculture",
+      "batiment": "vivier",
+      "cout_pr": 600,
+      "duree_s": 180,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "vivier_niveau_3",
+      "nom": "Vivier fortifié(e)",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "vivier_niveau_2",
+      "batiment": "vivier",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "maison_garde_forestier_niveau_2",
+      "nom": "Maison du garde forestier renforcé(e)",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "repeuplement_du_gibier",
+      "batiment": "maison_garde_forestier",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "maison_garde_forestier_niveau_3",
+      "nom": "Maison du garde forestier fortifié(e)",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "maison_garde_forestier_niveau_2",
+      "batiment": "maison_garde_forestier",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "fonderie_niveau_2",
+      "nom": "Fonderie renforcé(e)",
+      "branche": "ingenierie",
+      "age": 7,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "fonderie",
+      "batiment": "fonderie",
+      "cout_pr": 1000,
+      "duree_s": 240,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "fonderie_niveau_3",
+      "nom": "Fonderie fortifié(e)",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "fonderie_niveau_2",
+      "batiment": "fonderie",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "pepiniere_niveau_2",
+      "nom": "Pépinière renforcé(e)",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "sylviculture",
+      "batiment": "pepiniere",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "pepiniere_niveau_3",
+      "nom": "Pépinière fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "pepiniere_niveau_2",
+      "batiment": "pepiniere",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "elevage_niveau_2",
+      "nom": "Élevage renforcé(e)",
+      "branche": "ingenierie",
+      "age": 8,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "elevage",
+      "batiment": "elevage",
+      "cout_pr": 1800,
+      "duree_s": 300,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "elevage_niveau_3",
+      "nom": "Élevage fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "elevage_niveau_2",
+      "batiment": "elevage",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "manufacture_niveau_2",
+      "nom": "Manufacture renforcé(e)",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "manufacture",
+      "batiment": "manufacture",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "manufacture_niveau_3",
+      "nom": "Manufacture fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "manufacture_niveau_2",
+      "batiment": "manufacture",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "aqueduc_niveau_2",
+      "nom": "Aqueduc renforcé(e)",
+      "branche": "ingenierie",
+      "age": 9,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "aqueduc",
+      "batiment": "aqueduc",
+      "cout_pr": 3000,
+      "duree_s": 360,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "aqueduc_niveau_3",
+      "nom": "Aqueduc fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "aqueduc_niveau_2",
+      "batiment": "aqueduc",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "halles_niveau_2",
+      "nom": "Halles renforcé(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "halles",
+      "batiment": "halles",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "halles_niveau_3",
+      "nom": "Halles fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "halles_niveau_2",
+      "batiment": "halles",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    },
+    {
+      "id": "bois_royal_niveau_2",
+      "nom": "Bois royal renforcé(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "reboisement_royal",
+      "batiment": "bois_royal",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 2, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 2"
+    },
+    {
+      "id": "bois_royal_niveau_3",
+      "nom": "Bois royal fortifié(e)",
+      "branche": "ingenierie",
+      "age": 10,
+      "type": "amelioration_batiment",
+      "exclusif_avec": null,
+      "requiert": "bois_royal_niveau_2",
+      "batiment": "bois_royal",
+      "cout_pr": 6000,
+      "duree_s": 480,
+      "effet": "Tous les bâtiments de ce type passent au niveau 3, immédiatement et sans coût ; ceux construits ensuite sont directement au niveau 3"
+    }
+  ]
+}

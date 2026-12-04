@@ -1,0 +1,74 @@
+{
+  "_note": "Réglages de début de partie et règles générales de la simulation. Les paysans fuient vers le centre-ville quand un ennemi approche à moins de paysans_fuite_portee_cases, et reprennent leur travail paysans_fuite_duree_s après le départ du dernier ennemi.",
+  "ressources_depart": {
+    "nourriture": 400,
+    "bois": 300,
+    "pierre": 200,
+    "or": 200
+  },
+  "unites_depart": [
+    {
+      "unite": "homme_d_armes",
+      "nombre": 100
+    },
+    {
+      "unite": "archer",
+      "nombre": 100
+    },
+    {
+      "unite": "paysan",
+      "nombre": 20
+    }
+  ],
+  "population_offerte_au_depart": 250,
+  "facteur_vitesse_pourcent": 60,
+  "portee_melee_en_plus_du_rayon_cases": 0.8,
+  "portee_minimale_tir_cases": 3,
+  "file_production_max": 20,
+  "paysans_fuite_portee_cases": 12,
+  "paysans_fuite_duree_s": 6,
+  "riviere": true,
+  "gues": 4,
+  "collines": 12,
+  "bonus_portee_hauteur_cases": 2,
+  "vitesse_gue_pourcent": 60,
+  "postures": [
+    "agressive",
+    "defensive",
+    "tenir_position"
+  ],
+  "formations": [
+    "libre",
+    "ligne",
+    "colonne",
+    "carre"
+  ],
+  "espacement_formation_cases": 1.2,
+  "distance_charge_cases": 5,
+  "carte": {
+    "forme": "carree",
+    "tailles": [
+      {
+        "id": "petite",
+        "cases": 256
+      },
+      {
+        "id": "moyenne",
+        "cases": 384
+      },
+      {
+        "id": "grande",
+        "cases": 512
+      },
+      {
+        "id": "immense",
+        "cases": 768
+      }
+    ],
+    "par_defaut": "petite",
+    "_note": "1 case = 1 m. Les grandes tailles sont prévues pour beaucoup de joueurs (une cité par joueur, à venir)."
+  },
+  "brouillard_de_guerre_par_defaut": true,
+  "vue_strategique_a_partir_de_m": 150,
+  "vision_centre_ville_cases": 16
+}

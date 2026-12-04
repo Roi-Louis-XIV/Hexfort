@@ -1,0 +1,133 @@
+{
+  "_note": "Raccourcis par défaut (noms de l'énumération Key de Godot, positions physiques : W = Z sur un clavier AZERTY). Les choix du joueur sont enregistrés à part (user://touches.json) depuis Options. Ctrl, Alt et Maj gardent leur rôle : Ctrl+1..9 groupes, Alt+1..9 produire / rechercher, Maj = ×5, Ctrl + clic droit = charge.",
+  "touches": [
+    {
+      "action": "camera_haut",
+      "touche": "W"
+    },
+    {
+      "action": "camera_bas",
+      "touche": "S"
+    },
+    {
+      "action": "camera_gauche",
+      "touche": "A"
+    },
+    {
+      "action": "camera_droite",
+      "touche": "D"
+    },
+    {
+      "action": "rotation_gauche",
+      "touche": "Q"
+    },
+    {
+      "action": "rotation_droite",
+      "touche": "E"
+    },
+    {
+      "action": "fortifications",
+      "touche": "B"
+    },
+    {
+      "action": "batiments",
+      "touche": "V"
+    },
+    {
+      "action": "batiment_precedent",
+      "touche": "F1"
+    },
+    {
+      "action": "batiment_suivant",
+      "touche": "F2"
+    },
+    {
+      "action": "fortif_precedente",
+      "touche": "F5"
+    },
+    {
+      "action": "fortif_suivante",
+      "touche": "F6"
+    },
+    {
+      "action": "recherches",
+      "touche": "G"
+    },
+    {
+      "action": "page_precedente",
+      "touche": "F3"
+    },
+    {
+      "action": "page_suivante",
+      "touche": "F4"
+    },
+    {
+      "action": "age_suivant",
+      "touche": "X"
+    },
+    {
+      "action": "portes",
+      "touche": "L"
+    },
+    {
+      "action": "posture",
+      "touche": "T"
+    },
+    {
+      "action": "formation",
+      "touche": "F"
+    },
+    {
+      "action": "paysans_inactifs",
+      "touche": "Tab"
+    },
+    {
+      "action": "annuler",
+      "touche": "Escape"
+    },
+    {
+      "action": "menu",
+      "touche": "F10"
+    },
+    {
+      "action": "options",
+      "touche": "F11"
+    },
+    {
+      "action": "recommencer",
+      "touche": "R"
+    },
+    {
+      "action": "vague_suivante",
+      "touche": "N"
+    },
+    {
+      "action": "vagues_plus",
+      "touche": "Pageup"
+    },
+    {
+      "action": "vagues_moins",
+      "touche": "Pagedown"
+    },
+    {
+      "action": "test_ressources",
+      "touche": "F8"
+    },
+    {
+      "action": "test_perf",
+      "touche": "F9"
+    },
+    {
+      "action": "test_soldats",
+      "touche": "H"
+    },
+    {
+      "action": "test_archers",
+      "touche": "J"
+    },
+    {
+      "action": "test_paysans",
+      "touche": "K"
+    }
+  ]
+}

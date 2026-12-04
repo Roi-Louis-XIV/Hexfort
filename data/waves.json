@@ -1,0 +1,43 @@
+{
+  "_note": "Composition tirée au hasard selon poids_vague parmi les ennemis déjà apparus (premiere_vague). Dès vague_organisee_des, les ennemis arrivent par rangs (béliers et trolls devant, archers derrière, chefs à la fin). Un boss toutes les 10 vagues. PV et dégâts +2 % par vague.",
+  "premiere_vague_s": 60,
+  "intervalle_s": 45,
+  "etalement_apparition_s": 6,
+  "effectif_initial": 30,
+  "croissance_effectif_pourcent": 7,
+  "cotes_min": 1,
+  "cotes_max": 3,
+  "jamais_meme_cote_deux_fois": true,
+  "boss_toutes_les_n_vagues": 10,
+  "composition": [
+    {
+      "ennemi": "orque",
+      "des_la_vague": 4,
+      "part_pourcent": 25
+    },
+    {
+      "ennemi": "troll",
+      "des_la_vague": 8,
+      "part_pourcent": 1.5
+    }
+  ],
+  "premieres_vagues_par_ennemi": {
+    "gobelin": 1,
+    "loup_geant": 1,
+    "orque": 4,
+    "archer_orque": 6,
+    "belier": 10,
+    "echelle": 10,
+    "troll": 8,
+    "chef_de_guerre": 21,
+    "demon": 30,
+    "seigneur_demon": 30
+  },
+  "vague_organisee_des": 10,
+  "delai_par_rang_s": 5,
+  "boss": {
+    "ennemi": "seigneur_demon",
+    "toutes_les_n_vagues": 10
+  },
+  "croissance_stats_pourcent_par_vague": 2
+}
